@@ -1,9 +1,9 @@
-# Games
+# Home
 
-Free browser games. Play them at https://guernica4u.github.io/Games/
+Guernica4u's landing page: free browser games and web ports. Visit https://guernica4u.github.io/Home/
 
-- `index.html`: the page where you pick a game
+- `index.html`: the landing page
 - `heist-city/`: Heist City
 - `ashford-line/`: Ashford Line
 
-To run them on your own computer, run `python -m http.server` in this folder and open http://localhost:8000. Heist City won't load by double-clicking its file.
+To run it on your own computer, run `python -m http.server` in this folder and open http://localhost:8000. Heist City won't load by double-clicking its file.

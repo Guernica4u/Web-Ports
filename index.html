@@ -3,59 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Games</title>
-<meta name="description" content="Free browser games: Heist City and Ashford Line.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%230b0d10' d='M0 0h16v16H0z'/><path fill='%236d9bff' d='M5 3l8 5-8 5z'/></svg>">
+<title>Home</title>
+<meta name="description" content="Guernica4u's home: free browser games and web ports.">
+<link rel="icon" href="img/pfp.jpg">
 <style>
-  :root { --cond: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif; --acc: #2f62d6; --acc2: #6d9bff; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #07090b; color: #e9ecef; font: 16px/1.5 Bahnschrift, 'Segoe UI', system-ui, sans-serif; }
-  header { padding: 22px 28px 18px; }
-  h1 { margin: 0; font: 700 22px/1 var(--cond); font-stretch: condensed; letter-spacing: .08em; text-transform: uppercase; }
-  main { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2px; }
+  html { background: #000; }
+  body { margin: 0; color: #fff; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-  /* one game: the whole tile is the link (the title's link is stretched over it) */
-  .game { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 380px; overflow: hidden; }
-  .game > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .info { position: relative; padding: 22px 28px 26px; background: #07090be0; border-top: 3px solid transparent; }
-  h2 { margin: 0; font: 700 clamp(34px, 4.4vw, 60px)/1 var(--cond); font-stretch: condensed; text-transform: uppercase; }
-  h2 a { color: inherit; text-decoration: none; }
-  h2 a::after { content: ''; position: absolute; inset: -100vh 0 0; }
-  .info p { margin: 10px 0 0; max-width: 52ch; color: #c3c9d0; }
-  .info .note { color: #98a0a9; font-size: 14px; }
-  .play { display: inline-block; margin-top: 18px; padding: 9px 26px; background: var(--acc); font: 700 18px/1.2 var(--cond); font-stretch: condensed; }
-  .more { position: relative; z-index: 1; margin-left: 18px; color: var(--acc2); }
-  .game:hover .info, .game:focus-within .info { border-top-color: var(--acc2); }
-  .game:hover .play { background: #3b72ee; }
-  @media (max-width: 860px) {
-    .game { min-height: 0; justify-content: flex-start; }
-    .game > img { position: static; height: auto; }
-  }
-  a:focus-visible { outline: 2px solid var(--acc2); outline-offset: 4px; }
+  #hero { position: relative; height: 58vh; min-height: 300px; border-bottom: 1px solid #333; }
+  #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+
+  .me { display: flex; align-items: center; gap: 18px; padding: 28px 0; }
+  .me img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.1); border: 2px solid #fff; transition: filter .3s; }
+  .me img:hover { filter: none; }
+  .me h1 { margin: 0; font-size: 22px; line-height: 1.2; }
+  .me p { margin: 2px 0 0; color: #999; }
+  .gh { margin-left: auto; padding: 9px 18px; border: 1px solid #fff; border-radius: 4px; text-decoration: none; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+  .gh:hover { background: #fff; color: #000; }
+  .gh svg { width: 18px; height: 18px; fill: currentColor; }
+
+  h2 { margin: 36px 0 14px; padding-top: 14px; border-top: 1px solid #333; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #999; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .card { position: relative; border: 1px solid #333; background: #000; display: flex; flex-direction: column; }
+  .card:hover { border-color: #fff; }
+  .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; filter: grayscale(1); transition: filter .3s; }
+  .card:hover img { filter: none; }
+  .card .info { padding: 16px 18px 20px; }
+  .card h3 { margin: 0; font-size: 26px; line-height: 1.1; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a::after { content: ''; position: absolute; inset: 0; }
+  .card p { margin: 8px 0 0; color: #bbb; }
+  .card .note { color: #777; font-size: 14px; }
+  .card .more { position: relative; z-index: 1; display: inline-block; margin-top: 10px; color: #bbb; }
+  .empty { border: 1px dashed #444; padding: 28px; color: #777; }
+  footer { padding: 40px 0 50px; color: #666; font-size: 13px; }
 </style>
 </head>
 <body>
-<header><h1>Pick a game</h1></header>
-<!-- To add a game: put it in its own folder, add a 1600 x 1000 picture to img/, and copy one <article>. -->
-<main>
-  <article class="game">
-    <img src="img/heist-city.jpg" alt="The robber standing across the lot from a lit gas station at night" width="1600" height="1000">
-    <div class="info">
-      <h2><a href="heist-city/">Heist City</a></h2>
-      <p>Rob the gas station, get away before the police arrive, and spend the cash on cars, guns and masks.</p>
-      <p class="note">3D, first or third person. Needs a keyboard and mouse.</p>
-      <span class="play" aria-hidden="true">Play</span>
-    </div>
-  </article>
-  <article class="game">
-    <img src="img/ashford-line.jpg" alt="Top-down view of squads and a truck moving through fields, houses and woods" width="1600" height="1000">
-    <div class="info">
-      <h2><a href="ashford-line/ashford.html">Ashford Line</a></h2>
-      <p>Two armies fight over a town. Command your squads, or sit back and read what each soldier is thinking.</p>
-      <p class="note">Top-down battle. Needs a mouse. Bloody.</p>
-      <span class="play" aria-hidden="true">Play</span><a class="more" href="ashford-line/scenarios.html">Small staged fights</a>
-    </div>
-  </article>
-</main>
+<section id="hero" aria-label="Home"><canvas id="c" aria-label="Animated text that reads Home. Click to replay."></canvas></section>
+
+<div class="wrap">
+  <div class="me">
+    <img src="img/pfp.jpg" alt="Guernica4u's profile picture: an orange with an orangutan's face" width="72" height="72">
+    <div><h1>Guernica4u</h1><p>I make browser games.</p></div>
+    <a class="gh" href="https://github.com/Guernica4u" rel="me">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+      GitHub
+    </a>
+  </div>
+
+  <h2>Games</h2>
+  <!-- To add a game: put it in its own folder, add a 1600 x 1000 picture to img/, and copy one <article>. -->
+  <div class="grid">
+    <article class="card">
+      <img src="img/heist-city.jpg" alt="The robber standing across the lot from a lit gas station at night" width="1600" height="1000">
+      <div class="info">
+        <h3><a href="heist-city/">Heist City</a></h3>
+        <p>Rob the gas station, get away before the police arrive, and spend the cash on cars, guns and masks.</p>
+        <p class="note">3D, first or third person. Needs a keyboard and mouse.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/ashford-line.jpg" alt="Top-down view of squads and a truck moving through fields, houses and woods" width="1600" height="1000">
+      <div class="info">
+        <h3><a href="ashford-line/ashford.html">Ashford Line</a></h3>
+        <p>Two armies fight over a town. Command your squads, or sit back and read what each soldier is thinking.</p>
+        <p class="note">Top-down battle. Needs a mouse. Bloody.</p>
+        <a class="more" href="ashford-line/scenarios.html">Small staged fights</a>
+      </div>
+    </article>
+  </div>
+
+  <h2>Web ports</h2>
+  <!-- To add a port: copy a .card from above into this .grid and delete the .empty box. -->
+  <div class="grid">
+    <div class="empty">Nothing here yet.</div>
+  </div>
+
+  <footer>Made by <a href="https://github.com/Guernica4u">Guernica4u</a></footer>
+</div>
+
+<script>
+// Digits fly in and form the word, glitch, then snap to plain text. Click to replay.
+(() => {
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  const TEXT = 'HOME', CELLS = 80, LAND = 3.2, HOLD = .2, GLITCH = .35, SNAP = .16;
+  const SNAP_AT = LAND + HOLD + GLITCH, END = SNAP_AT + SNAP;
+  const MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
+  const rand = (a, b) => a + Math.random() * (b - a), clamp = t => Math.max(0, Math.min(1, t));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, cell, cols, rows, bits, art, start, run = 0;
+
+  function setup() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+    W = canvas.width = Math.max(50, r.width * dpr | 0);
+    H = canvas.height = Math.max(50, r.height * dpr | 0);
+    cell = Math.max(4, Math.round(Math.min(W, H) / CELLS * 1.6));
+    cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
+    art = document.createElement('canvas'); art.width = W; art.height = H;
+    const o = art.getContext('2d');
+    o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
+    let px = H * .8; o.font = '800 ' + px + 'px system-ui, "Segoe UI", sans-serif';
+    const w = o.measureText(TEXT).width; if (w > W * .9) px *= W * .9 / w;
+    o.font = '800 ' + (px | 0) + 'px system-ui, "Segoe UI", sans-serif';
+    o.fillText(TEXT, W / 2, H / 2);
+    const d = o.getImageData(0, 0, W, H).data;
+    bits = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const sx = Math.min(W - 1, (x + .5) * cell | 0), sy = Math.min(H - 1, (y + .5) * cell | 0);
+      if (d[(sy * W + sx) * 4 + 3] < 128) continue;
+      const side = Math.random() * 4 | 0, m = 3;
+      const s = side === 0 ? [rand(-m, cols + m), -rand(m, rows * .35)] : side === 1 ? [cols + rand(m, cols * .25), rand(-m, rows + m)]
+              : side === 2 ? [rand(-m, cols + m), rows + rand(m, rows * .35)] : [-rand(m, cols * .25), rand(-m, rows + m)];
+      const fly = rand(1.4, 2.4);
+      bits.push({ sx: s[0], sy: s[1], gx: x, gy: y, fly, delay: rand(0, LAND - fly - .1), ease: rand(1.4, 2.6),
+        curve: rand(-.4, .4), wob: rand(.5, 2), wf: rand(3, 9), ph: Math.random() * 6.3, v: Math.random() < .5 ? '0' : '1' });
+    }
+  }
+
+  function digits(t) {
+    ctx.font = 'bold ' + (cell * .95 | 0) + 'px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const b of bits) {
+      if (Math.random() < .05) b.v = b.v === '0' ? '1' : '0';
+      const raw = clamp((t - b.delay) / b.fly), p = 1 - Math.pow(1 - raw, b.ease);
+      let x = b.gx + Math.sin(t * 9 + b.ph) * .12, y = b.gy + Math.cos(t * 8 + b.ph) * .12, a = 1;
+      if (raw < 1) {
+        const dx = b.gx - b.sx, dy = b.gy - b.sy, bend = Math.sin(p * Math.PI) * b.curve, w = Math.sin(t * b.wf + b.ph) * b.wob * (1 - p);
+        x = b.sx + dx * p - dy * bend + w; y = b.sy + dy * p + dx * bend - w; a = .4 + .6 * p;
+      }
+      ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
+      ctx.fillText(b.v, (x + .5) * cell, (y + .5) * cell);
+    }
+  }
+  const plain = (alpha, scale, dx) => {
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(W / 2 + dx, H / 2); ctx.scale(scale, scale); ctx.drawImage(art, -W / 2, -H / 2); ctx.restore();
+  };
+  const scan = () => { ctx.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1); };
+  const clear = () => { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); };
+
+  function play() {
+    cancelAnimationFrame(run); setup(); clear();
+    if (still) { plain(1, 1, 0); return; }
+    start = performance.now();
+    const frame = now => {
+      const t = (now - start) / 1000;
+      if (t >= END) { clear(); plain(1, 1, 0); scan(); return; }
+      if (t >= SNAP_AT) {
+        const k = t - SNAP_AT; clear();
+        plain(1, 1 + .1 * Math.pow(1 - clamp(k / (SNAP * .75)), 3), k < SNAP * .62 ? rand(-1, 1) * 16 * (1 - k / (SNAP * .62)) : 0);
+        if (k < .04) { ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; }
+      } else {
+        ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(0, 0, W, H);
+        digits(t);
+        if (t > LAND + HOLD) {
+          const build = clamp((t - LAND - HOLD) / GLITCH);
+          if (Math.random() < .6) for (let i = 0, n = Math.round(5 * (.4 + .6 * build)); i < n; i++) {
+            const y = rand(.2, .8) * H | 0, h = rand(2, 10) | 0;
+            ctx.drawImage(canvas, 0, y, W, h, Math.round(rand(-1, 1) * 24 * (.25 + .75 * build)), y, W, h);
+          }
+          if (Math.random() < .35) plain(.2 + .4 * build, 1, 0);
+        }
+      }
+      scan();
+      run = requestAnimationFrame(frame);
+    };
+    run = requestAnimationFrame(frame);
+  }
+  canvas.addEventListener('click', play);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(play, 200); });
+  play();
+})();
+</script>
 </body>
 </html>
