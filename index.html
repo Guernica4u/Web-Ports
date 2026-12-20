@@ -7,7 +7,7 @@
 <meta name="description" content="Guernica4u's home: free browser games and web ports.">
 <link rel="icon" href="img/pfp.jpg">
 <style>
-  :root { --acc: #3d8bff; --dim: #9aa0a6; --line: #2c2c2c; }
+  :root { --acc: #fff; --dim: #9aa0a6; --line: #2c2c2c; }
   * { box-sizing: border-box; }
   html { background: #000; }
   body { margin: 0; color: #fff; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
@@ -21,8 +21,8 @@
   .gh:hover { background: var(--acc); border-color: var(--acc); color: #000; }
   .gh svg { width: 18px; height: 18px; fill: currentColor; }
 
-  #hero { position: relative; height: 34vh; min-height: 220px; }
-  #hero h1 { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 800 min(14vw, 20vh, 170px)/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; color: transparent; }
+  #hero { position: relative; height: 40vh; min-height: 240px; }
+  #hero h1 { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 800 min(17vw, 27vh, 260px)/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; color: transparent; }
   #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
 
   .layout { display: grid; grid-template-columns: 150px 1fr; gap: 28px; margin: 12px 0 0; align-items: start; }
@@ -44,11 +44,13 @@
   .card p { margin: 8px 0 0; color: #c4c8cc; }
   .card .note { color: var(--dim); font-size: 14px; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; position: relative; z-index: 1; }
-  .btn { padding: 9px 22px; border-radius: 4px; border: 1px solid var(--acc); text-decoration: none; font-weight: 700; }
-  .btn.play { background: var(--acc); color: #000; }
-  .btn.play:hover { background: #6aa8ff; }
-  .btn.dl { color: var(--acc); }
-  .btn.dl:hover { background: var(--acc); color: #000; }
+  .btn { display: inline-block; min-width: 110px; padding: 10px 24px; border: 1px solid #fff; text-align: center; text-decoration: none; font: 600 15px/1.2 inherit; color: #fff; }
+  .btn:hover { background: #fff; color: #000; }
+  .btn.play { background: #fff; color: #000; }
+  .btn.play:hover { background: #000; color: #fff; }
+  .stat { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--dim); font-size: 14px; }
+  .bar { height: 3px; background: #2c2c2c; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: #fff; }
   .card .more { position: relative; z-index: 1; display: inline-block; margin-top: 10px; color: var(--acc); }
   footer { padding: 50px 0; color: #666; font-size: 13px; }
 </style>
@@ -81,8 +83,8 @@
         <img src="img/stellar-drive.jpg" alt="Stellar Drive running in a browser tab" width="1600" height="1000">
         <div class="info">
           <h3>Stellar Drive</h3>
-          <p>The prototype version of the game, ported to the browser.</p>
-          <p class="note">Needs a browser with WebGPU.</p>
+          <div class="stat"><span>Game version 0.6.5 (prototype)</span><span>Done</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
           <div class="btns"><a class="btn play" href="stellar-drive/">Play</a><a class="btn dl" href="https://github.com/Guernica4u/Home/releases/download/ports/StellarDrive-web.zip">Download</a></div>
         </div>
       </article>
@@ -90,8 +92,8 @@
         <img src="img/worldbox.jpg" alt="WorldBox: a pixel world with land, creatures and villages" width="1600" height="1000">
         <div class="info">
           <h3>WorldBox</h3>
-          <p>God sandbox. Build land, drop creatures, watch the world go.</p>
-          <p class="note">Still in development.</p>
+          <div class="stat"><span>Game version 0.51.2</span><span>In development: 6 of 8 stages</span></div>
+          <div class="bar"><i style="width:75%"></i></div>
           <div class="btns"><a class="btn play" href="worldbox/">Play</a><a class="btn dl" href="https://github.com/Guernica4u/Home/releases/download/ports/WorldBox-web.zip">Download</a></div>
         </div>
       </article>
@@ -157,7 +159,7 @@
     const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
     W = canvas.width = Math.max(50, r.width * dpr | 0);
     H = canvas.height = Math.max(50, r.height * dpr | 0);
-    cell = Math.max(4, Math.round(Math.min(W, H) / CELLS * 1.6));
+    cell = Math.max(5, Math.round(parseFloat(getComputedStyle(nameEl).fontSize) * (W / canvas.getBoundingClientRect().width) / 18));   // bigger, fewer digits
     cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
     art = document.createElement('canvas'); art.width = W; art.height = H;
     const o = art.getContext('2d');
@@ -201,7 +203,7 @@
     let last = 0;
     const frame = now => {
       run = requestAnimationFrame(frame);
-      if (now - last < 33) return;   // about 30 frames a second is plenty for the shimmer
+      if (now - last < (now - start > LAND * 1000 + 300 ? 100 : 33)) return;   // once landed, a slow shimmer keeps it light
       last = now;
       const t = (now - start) / 1000;
       ctx.clearRect(0, 0, W, H);
