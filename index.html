@@ -22,7 +22,7 @@
   .gh svg { width: 18px; height: 18px; fill: currentColor; }
 
   #hero { position: relative; height: 34vh; min-height: 220px; }
-  #hero h1 { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 800 min(14vw, 20vh, 170px)/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; }
+  #hero h1 { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 800 min(14vw, 20vh, 170px)/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; color: transparent; }
   #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
 
   .layout { display: grid; grid-template-columns: 150px 1fr; gap: 28px; margin: 12px 0 0; align-items: start; }
@@ -34,12 +34,12 @@
   [role=tabpanel][hidden] { display: none; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
-  .card { position: relative; border: 1px solid var(--line); background: #0b0b0b; display: flex; flex-direction: column; }
-  .card:hover { border-color: var(--acc); }
+  .card { position: relative; display: flex; flex-direction: column; }
   .card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-  .card .info { padding: 16px 18px 20px; flex: 1; }
+  .card .info { padding: 12px 0 8px; flex: 1; }
   .card h3 { margin: 0; font-size: 26px; line-height: 1.1; }
   .card h3 a { text-decoration: none; }
+  .card:hover h3 { color: var(--acc); }
   .card.game h3 a::after { content: ''; position: absolute; inset: 0; }
   .card p { margin: 8px 0 0; color: #c4c8cc; }
   .card .note { color: var(--dim); font-size: 14px; }
@@ -143,10 +143,10 @@
 })();
 </script>
 <script>
-// Digits fly in and form the name, then fade into plain text. Click to replay.
+// Digits fly in and form the name, and stay as 1s and 0s. Click to replay.
 (() => {
   const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
-  const TEXT = 'Guernica4u', CELLS = 80, LAND = 3.2, FADE = .6, END = LAND + FADE;
+  const TEXT = 'Guernica4u', CELLS = 80, LAND = 3.2;
   const nameEl = document.getElementById('name');
   const MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
   const rand = (a, b) => a + Math.random() * (b - a), clamp = t => Math.max(0, Math.min(1, t));
@@ -190,20 +190,22 @@
         x = b.sx + dx * p - dy * bend + w; y = b.sy + dy * p + dx * bend - w; a = .4 + .6 * p;
       }
       a *= fade;
-      ctx.fillStyle = 'rgba(110,170,255,' + a.toFixed(2) + ')';
+      ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
       ctx.fillText(b.v, (x + .5) * cell, (y + .5) * cell);
     }
   }
   function play() {
     cancelAnimationFrame(run); setup(); ctx.clearRect(0, 0, W, H);
-    if (still) return;
+    if (still) { digits(LAND + 1, 1); return; }
     start = performance.now();
+    let last = 0;
     const frame = now => {
-      const t = (now - start) / 1000;
-      if (t >= END) { ctx.clearRect(0, 0, W, H); return; }
-      ctx.clearRect(0, 0, W, H);
-      digits(t, t > LAND ? 1 - (t - LAND) / FADE : 1);   // the digits swarm onto the name, then fade away
       run = requestAnimationFrame(frame);
+      if (now - last < 33) return;   // about 30 frames a second is plenty for the shimmer
+      last = now;
+      const t = (now - start) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      digits(t, 1);   // the digits swarm onto the name and stay there
     };
     run = requestAnimationFrame(frame);
   }
