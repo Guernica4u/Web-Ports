@@ -21,8 +21,8 @@
   .gh:hover { background: var(--acc); border-color: var(--acc); color: #000; }
   .gh svg { width: 18px; height: 18px; fill: currentColor; }
 
-  #hero { position: relative; height: 40vh; min-height: 240px; }
-  #hero h1 { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 800 min(17vw, 27vh, 260px)/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; color: transparent; }
+  #hero { position: relative; overflow: hidden; height: 58vh; min-height: 300px; }
+  #hero h1 { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 900 20vw/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; color: transparent; }
   #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
 
   .layout { display: grid; grid-template-columns: 150px 1fr; gap: 28px; margin: 12px 0 0; align-items: start; }
@@ -153,20 +153,26 @@
   const MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
   const rand = (a, b) => a + Math.random() * (b - a), clamp = t => Math.max(0, Math.min(1, t));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, cell, cols, rows, bits, art, start, run = 0;
+  let nameFont, W, H, cell, cols, rows, bits, art, start, run = 0;
 
   function setup() {
     const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
     W = canvas.width = Math.max(50, r.width * dpr | 0);
     H = canvas.height = Math.max(50, r.height * dpr | 0);
-    cell = Math.max(5, Math.round(parseFloat(getComputedStyle(nameEl).fontSize) * (W / canvas.getBoundingClientRect().width) / 18));   // bigger, fewer digits
+    cell = Math.max(6, Math.round(Math.min(W / 115, H / 60)));
     cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
     art = document.createElement('canvas'); art.width = W; art.height = H;
     const o = art.getContext('2d');
     o.fillStyle = '#fff'; o.textAlign = 'center'; o.textBaseline = 'middle';
-    const cs = getComputedStyle(nameEl), nr = nameEl.getBoundingClientRect(), hr = canvas.getBoundingClientRect(), k = W / hr.width;
-    o.font = cs.fontWeight + ' ' + parseFloat(cs.fontSize) * k + 'px ' + cs.fontFamily;
-    o.fillText(TEXT, (nr.left + nr.width / 2 - hr.left) * k, (nr.top + nr.height / 2 - hr.top) * k);
+    // the name as wide as the page allows, stretched up so it fills the tall hero
+    const cs = getComputedStyle(nameEl), hr = canvas.getBoundingClientRect(), k = W / hr.width;
+    let px = parseFloat(cs.fontSize) * k;
+    o.font = cs.fontWeight + ' ' + px + 'px ' + cs.fontFamily;
+    const tw = o.measureText(TEXT).width; if (tw > W * .94) px *= W * .94 / tw;
+    o.font = cs.fontWeight + ' ' + px + 'px ' + cs.fontFamily;
+    const sy = Math.min(1.6, H * .72 / (px * .75));
+    o.save(); o.translate(W / 2, H / 2); o.scale(1, sy); o.fillText(TEXT, 0, 0); o.restore();
+    nameFont = px;
     const d = o.getImageData(0, 0, W, H).data;
     bits = [];
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
