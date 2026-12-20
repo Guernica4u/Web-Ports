@@ -181,8 +181,17 @@
     }
   }
 
+  const glyph = {};
   function digits(t, fade) {
-    ctx.font = 'bold ' + (cell * .95 | 0) + 'px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (!glyph.size || glyph.size !== cell) {   // draw each digit once and stamp copies: much cheaper than text every frame
+      glyph.size = cell;
+      for (const v of '01') {
+        const g = document.createElement('canvas'), q = g.getContext('2d');
+        g.width = g.height = cell * 2; q.font = 'bold ' + (cell * .95 | 0) + 'px ' + MONO;
+        q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillStyle = '#fff'; q.fillText(v, cell, cell);
+        glyph[v] = g;
+      }
+    }
     for (const b of bits) {
       if (Math.random() < .05) b.v = b.v === '0' ? '1' : '0';
       const raw = clamp((t - b.delay) / b.fly), p = 1 - Math.pow(1 - raw, b.ease);
@@ -192,22 +201,21 @@
         x = b.sx + dx * p - dy * bend + w; y = b.sy + dy * p + dx * bend - w; a = .4 + .6 * p;
       }
       a *= fade;
-      ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
-      ctx.fillText(b.v, (x + .5) * cell, (y + .5) * cell);
+      ctx.globalAlpha = a;
+      ctx.drawImage(glyph[b.v], (x + .5) * cell - cell, (y + .5) * cell - cell);
     }
   }
   function play() {
     cancelAnimationFrame(run); setup(); ctx.clearRect(0, 0, W, H);
     if (still) { digits(LAND + 1, 1); return; }
     start = performance.now();
-    let last = 0;
     const frame = now => {
       run = requestAnimationFrame(frame);
-      if (now - last < (now - start > LAND * 1000 + 300 ? 100 : 33)) return;   // once landed, a slow shimmer keeps it light
-      last = now;
       const t = (now - start) / 1000;
-      ctx.clearRect(0, 0, W, H);
-      digits(t, 1);   // the digits swarm onto the name and stay there
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(0, 0, W, H);   // the trail, as in the first version
+      digits(t, 1);
+      ctx.globalAlpha = 1;
     };
     run = requestAnimationFrame(frame);
   }
