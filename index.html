@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home</title>
-<meta name="description" content="Guernica4u's home: free browser games and web ports.">
+<title>Web Ports</title>
+<meta name="description" content="Web ports by Guernica4u.">
 <link rel="icon" href="img/pfp.jpg">
 <style>
   :root { --acc: #fff; --dim: #9aa0a6; --line: #2c2c2c; }
@@ -27,18 +27,11 @@
   #hero canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; display: block; pointer-events: none; z-index: 0; }
   #hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.18) 3px 4px); }   /* scan lines */
 
-  .layout { display: grid; grid-template-columns: 150px 1fr; gap: 28px; margin: 12px 0 0; align-items: start; }
-  .tabs { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
-  .tabs button { background: none; border: 0; border-left: 3px solid transparent; margin-left: -1px; text-align: left; color: var(--dim); font: 600 14px/1.2 inherit; padding: 7px 12px; cursor: pointer; }
-  .tabs button:hover { color: #fff; }
-  .tabs button[aria-selected=true] { color: #fff; border-left-color: var(--acc); }
-  @media (max-width: 700px) { .layout { grid-template-columns: 1fr; gap: 14px; } .tabs { flex-direction: row; border-left: 0; } .tabs button { border-left: 0; border-bottom: 3px solid transparent; margin: 0; } .tabs button[aria-selected=true] { border-bottom-color: var(--acc); } }
-  [role=tabpanel][hidden] { display: none; }
-  [role=tabpanel]:not([hidden]) { animation: tabin .35s ease both; }
+  .more-btn { display: block; margin: 0 0 0 auto; background: none; border: 0; padding: 6px 8px; cursor: pointer; color: #444; font: 700 13px ui-monospace, Consolas, monospace; letter-spacing: .2em; }
+  .more-btn:hover, .more-btn:focus-visible, .more-btn[aria-expanded=true] { color: #fff; }
+  #games:not([hidden]) { animation: tabin .35s ease both; margin-top: 18px; }
   @keyframes tabin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .tabs button { transition: color .2s, border-color .2s, padding-left .2s; }
-  .tabs button[aria-selected=true] { padding-left: 16px; }
-  @media (prefers-reduced-motion: reduce) { [role=tabpanel]:not([hidden]) { animation: none; } .tabs button { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { #games:not([hidden]) { animation: none; } }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
   .card { position: relative; display: flex; flex-direction: column; }
@@ -59,21 +52,11 @@
   .bar { height: 3px; background: #2c2c2c; margin-top: 6px; }
   .bar i { display: block; height: 100%; background: #fff; }
   .card .more { position: relative; z-index: 1; display: inline-block; margin-top: 10px; color: var(--acc); }
-  .shot { width: 100%; height: auto; display: block; margin-bottom: 16px; }
-  .txt { max-width: 640px; }
-  .txt h3 { margin: 0; font-size: 26px; line-height: 1.1; }
-  .txt p { margin: 10px 0 0; color: #c4c8cc; }
-  .txt .btns { margin-top: 16px; }
-  .repos { list-style: none; margin: 0; padding: 0; }
-  .repos li { border-top: 1px solid var(--line); }
-  .repos a { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; text-decoration: none; }
-  .repos a:hover b { text-decoration: underline; }
-  .repos span { color: var(--dim); font-size: 14px; text-align: right; }
-  footer { padding: 50px 0; color: #666; font-size: 13px; }
+  footer { display: flex; align-items: center; justify-content: space-between; padding: 40px 0 10px; color: #666; font-size: 13px; }
 </style>
 </head>
 <body>
-<section id="hero" aria-label="Guernica4u">
+<section id="hero" aria-label="Web Ports">
   <div class="top">
     <a href="https://github.com/Guernica4u" rel="me" aria-label="Guernica4u on GitHub"><img src="img/pfp.jpg" alt="Guernica4u's profile picture: an orange with an orangutan's face" width="48" height="48"></a>
     <a class="gh" href="https://github.com/Guernica4u" rel="me">
@@ -81,23 +64,14 @@
       GitHub
     </a>
   </div>
-  <h1 id="name">Guernica4u</h1>
+  <h1 id="name">Web Ports</h1>
   <canvas id="c" aria-hidden="true"></canvas>
   <canvas id="c-rest" aria-hidden="true"></canvas>
 </section>
 
 <div class="wrap">
-  <div class="layout">
-  <div class="tabs" role="tablist" aria-orientation="vertical">
-    <button role="tab" id="t-ports" aria-controls="ports" aria-selected="true">Web ports</button>
-    <button role="tab" id="t-games" aria-controls="games" aria-selected="false">Browser games</button>
-    <button role="tab" id="t-chalk" aria-controls="chalk" aria-selected="false">ChalkBored</button>
-    <button role="tab" id="t-repos" aria-controls="repos" aria-selected="false">Other repos</button>
-  </div>
-  <div class="panels">
-
   <!-- To add a port: copy one <article> and change the picture, text and the two links. -->
-  <section id="ports" role="tabpanel" aria-labelledby="t-ports">
+  <section id="ports" aria-label="Web ports">
     <div class="grid">
       <article class="card">
         <img src="img/stellar-drive.jpg" alt="Stellar Drive running in a browser tab" width="1600" height="1000">
@@ -105,7 +79,7 @@
           <h3>Stellar Drive</h3>
           <div class="stat"><span>Game version 0.6.5 (prototype)</span><span>Done</span></div>
           <div class="bar"><i style="width:100%"></i></div>
-          <div class="btns"><a class="btn play" href="stellar-drive/">Play</a><a class="btn dl" href="https://github.com/Guernica4u/Home/releases/download/ports/StellarDrive-web.zip">Download</a></div>
+          <div class="btns"><a class="btn play" href="stellar-drive/">Play</a><a class="btn dl" href="https://github.com/Guernica4u/Web-Ports/releases/download/ports/StellarDrive-web.zip">Download</a></div>
         </div>
       </article>
       <article class="card">
@@ -114,14 +88,19 @@
           <h3>WorldBox</h3>
           <div class="stat"><span>Game version 0.51.2</span><span>In development: 6 of 8 stages</span></div>
           <div class="bar"><i style="width:75%"></i></div>
-          <div class="btns"><a class="btn play" href="worldbox/">Play</a><a class="btn dl" href="https://github.com/Guernica4u/Home/releases/download/ports/WorldBox-web.zip">Download</a></div>
+          <div class="btns"><a class="btn play" href="worldbox/">Play</a><a class="btn dl" href="https://github.com/Guernica4u/Web-Ports/releases/download/ports/WorldBox-web.zip">Download</a></div>
         </div>
       </article>
     </div>
   </section>
 
+  <footer>
+    <span>Made by <a href="https://github.com/Guernica4u">Guernica4u</a></span>
+    <button class="more-btn" type="button" aria-controls="games" aria-expanded="false" aria-label="Other browser games" title="Other browser games">01</button>
+  </footer>
+
   <!-- To add a game: put it in its own folder, add a 1600 x 1000 picture to img/, and copy one <article>. -->
-  <section id="games" role="tabpanel" aria-labelledby="t-games" hidden>
+  <section id="games" aria-label="Other browser games" hidden>
     <div class="grid">
       <article class="card game">
         <img src="img/heist-city.jpg" alt="The robber standing across the lot from a lit gas station at night" width="1600" height="1000">
@@ -142,70 +121,25 @@
       </article>
     </div>
   </section>
-
-
-  <section id="chalk" role="tabpanel" aria-labelledby="t-chalk" hidden>
-    <a href="https://chalkboredforall.vercel.app"><img class="shot" src="img/chalkbored.webp" alt="The ChalkBored home page: a game carousel, most played list, votes and announcements" width="1532" height="994"></a>
-    <div class="txt">
-      <h3>ChalkBored</h3>
-      <p>Game site for school.</p>
-      <p>It uses Tide, the proxy engine I made.</p>
-      <div class="btns">
-        <a class="btn play" href="https://chalkboredforall.vercel.app">Open ChalkBored</a>
-        <a class="btn" href="https://github.com/Guernica4u/ChalkBored">ChalkBored source</a>
-        <a class="btn" href="https://github.com/Guernica4u/chalkbored-lessons">Lessons (game files)</a>
-        <a class="btn" href="https://github.com/Guernica4u/chalkbored-lessons-2">Lessons 2</a>
-        <a class="btn" href="https://tide.guernica4u.workers.dev">Tide</a>
-        <a class="btn" href="https://github.com/Guernica4u/Tide">Tide source</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="repos" role="tabpanel" aria-labelledby="t-repos" hidden>
-    <ul class="repos" id="repo-list"><li><a href="https://github.com/Guernica4u?tab=repositories"><b>Loading…</b></a></li></ul>
-  </section>
-  </div>
-  </div>
-
-  <footer>Made by <a href="https://github.com/Guernica4u">Guernica4u</a></footer>
 </div>
 
 <script>
-// Tabs: Web ports first. #games, #chalk and #repos open the others.
+// The small "01" at the bottom shows the other browser games. #games opens them straight away.
 (() => {
-  const tabs = [...document.querySelectorAll('[role=tab]')];
-  const show = (id) => {
-    for (const t of tabs) {
-      const on = t.getAttribute('aria-controls') === id;
-      t.setAttribute('aria-selected', on);
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    }
-  };
-  for (const t of tabs) t.addEventListener('click', () => { show(t.getAttribute('aria-controls')); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); });
-  const fromHash = () => { const id = location.hash.slice(1); if (tabs.some(t => t.getAttribute('aria-controls') === id)) show(id); };
-  fromHash(); addEventListener('hashchange', fromHash);
-  // every public repo, newest first, straight from GitHub
-  const list = document.getElementById('repo-list');
-  const all = '<li><a href="https://github.com/Guernica4u?tab=repositories"><b>See them on GitHub</b></a></li>';
-  fetch('https://api.github.com/users/Guernica4u/repos?per_page=100&sort=pushed').then(r => r.ok ? r.json() : Promise.reject()).then(repos => {
-    list.innerHTML = '';
-    for (const r of repos.filter(r => !r.fork && r.name !== 'Home')) {
-      const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), d = document.createElement('span');
-      a.href = r.html_url; b.textContent = r.name; d.textContent = r.description || '';
-      a.append(b, d); li.append(a); list.append(li);
-    }
-    if (!list.children.length) list.innerHTML = all;
-  }).catch(() => { list.innerHTML = all; });
+  const btn = document.querySelector('.more-btn'), games = document.getElementById('games');
+  const show = (on) => { games.hidden = !on; btn.setAttribute('aria-expanded', on); };
+  btn.addEventListener('click', () => { show(games.hidden); if (!games.hidden) games.scrollIntoView({ behavior: 'smooth' }); });
+  if (location.hash === '#games') show(true);
 })();
 </script>
 <script>
-// The name in ones and zeros, the same animation as ChalkBored's version intro. Click to replay.
+// The page title in ones and zeros, the same animation as ChalkBored's version intro. Click to replay.
 // Kept cheap: one canvas pixel per screen pixel, each digit drawn once per brightness and stamped,
 // landed digits drawn once onto their own layer, and nothing redrawn after the last one lands.
 (() => {
   const hero = document.getElementById('hero'), canvas = document.getElementById('c'), rest = document.getElementById('c-rest');
   const ctx = canvas.getContext('2d'), rc = rest.getContext('2d');
-  const TEXT = 'Guernica4u', LANDED = 4.6, REST = LANDED + 0.4, LEVELS = 8;
+  const TEXT = 'Web Ports', LANDED = 4.6, REST = LANDED + 0.4, LEVELS = 8;
   const MONO = 'ui-monospace, "Cascadia Mono", Consolas, monospace';
   const PLAIN = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   const rand = (a, b) => a + Math.random() * (b - a);
