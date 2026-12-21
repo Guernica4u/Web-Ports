@@ -10,20 +10,21 @@
   :root { --acc: #fff; --dim: #9aa0a6; --line: #2c2c2c; }
   * { box-sizing: border-box; }
   html { background: #000; }
-  body { margin: 0; color: #fff; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  body { overflow-x: hidden; margin: 0; color: #fff; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
   a { color: inherit; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  #hero { cursor: pointer; }
 
-  .top { position: absolute; top: 14px; left: 16px; z-index: 2; display: flex; align-items: center; gap: 12px; }
+  .top { z-index: 2; position: absolute; top: 14px; left: 16px; z-index: 2; display: flex; align-items: center; gap: 12px; }
   .top img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--acc); display: block; }
   .gh { padding: 7px 14px; border: 1px solid #fff; border-radius: 4px; text-decoration: none; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; background: #000a; }
   .gh:hover { background: var(--acc); border-color: var(--acc); color: #000; }
   .gh svg { width: 18px; height: 18px; fill: currentColor; }
 
-  #hero { position: relative; overflow: hidden; height: 58vh; min-height: 300px; }
-  #hero h1 { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 900 20vw/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; color: transparent; }
-  #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; }
+  #hero { position: relative; height: 46vh; min-height: 260px; }
+  #hero h1 { overflow: hidden; position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 900 20vw/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; color: transparent; }
+  #hero canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 220px); display: block; pointer-events: none; z-index: 0; }
 
   .layout { display: grid; grid-template-columns: 150px 1fr; gap: 28px; margin: 12px 0 0; align-items: start; }
   .tabs { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
@@ -52,6 +53,15 @@
   .bar { height: 3px; background: #2c2c2c; margin-top: 6px; }
   .bar i { display: block; height: 100%; background: #fff; }
   .card .more { position: relative; z-index: 1; display: inline-block; margin-top: 10px; color: var(--acc); }
+  .txt { max-width: 560px; }
+  .txt h3 { margin: 0; font-size: 26px; line-height: 1.1; }
+  .txt p { margin: 10px 0 0; color: #c4c8cc; }
+  .txt .btns { margin-top: 16px; }
+  .repos { list-style: none; margin: 0; padding: 0; }
+  .repos li { border-top: 1px solid var(--line); }
+  .repos a { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; text-decoration: none; }
+  .repos a:hover b { text-decoration: underline; }
+  .repos span { color: var(--dim); font-size: 14px; text-align: right; }
   footer { padding: 50px 0; color: #666; font-size: 13px; }
 </style>
 </head>
@@ -73,6 +83,8 @@
   <div class="tabs" role="tablist" aria-orientation="vertical">
     <button role="tab" id="t-ports" aria-controls="ports" aria-selected="true">Web ports</button>
     <button role="tab" id="t-games" aria-controls="games" aria-selected="false">Browser games</button>
+    <button role="tab" id="t-chalk" aria-controls="chalk" aria-selected="false">ChalkBored</button>
+    <button role="tab" id="t-repos" aria-controls="repos" aria-selected="false">Other repos</button>
   </div>
   <div class="panels">
 
@@ -123,6 +135,23 @@
     </div>
   </section>
 
+
+  <section id="chalk" role="tabpanel" aria-labelledby="t-chalk" hidden>
+    <div class="txt">
+      <h3>ChalkBored</h3>
+      <p>Game site for school.</p>
+      <p>It runs on Tide, a very minimal proxy you're free to use in your own game site.</p>
+      <div class="btns">
+        <a class="btn play" href="https://chalkboredforall.vercel.app">ChalkBored</a>
+        <a class="btn" href="https://tide.guernica4u.workers.dev">Tide</a>
+        <a class="btn" href="https://github.com/Guernica4u/Tide">Tide source</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="repos" role="tabpanel" aria-labelledby="t-repos" hidden>
+    <ul class="repos" id="repo-list"><li><a href="https://github.com/Guernica4u?tab=repositories"><b>Loading…</b></a></li></ul>
+  </section>
   </div>
   </div>
 
@@ -130,7 +159,7 @@
 </div>
 
 <script>
-// Tabs: Web ports first. #games opens the other one.
+// Tabs: Web ports first. #games, #chalk and #repos open the others.
 (() => {
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const show = (id) => {
@@ -141,7 +170,20 @@
     }
   };
   for (const t of tabs) t.addEventListener('click', () => { show(t.getAttribute('aria-controls')); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); });
-  if (location.hash === '#games') show('games');
+  const fromHash = () => { const id = location.hash.slice(1); if (tabs.some(t => t.getAttribute('aria-controls') === id)) show(id); };
+  fromHash(); addEventListener('hashchange', fromHash);
+  // every public repo, newest first, straight from GitHub
+  const list = document.getElementById('repo-list');
+  const all = '<li><a href="https://github.com/Guernica4u?tab=repositories"><b>See them on GitHub</b></a></li>';
+  fetch('https://api.github.com/users/Guernica4u/repos?per_page=100&sort=pushed').then(r => r.ok ? r.json() : Promise.reject()).then(repos => {
+    list.innerHTML = '';
+    for (const r of repos.filter(r => !r.fork && r.name !== 'Home')) {
+      const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), d = document.createElement('span');
+      a.href = r.html_url; b.textContent = r.name; d.textContent = r.description || '';
+      a.append(b, d); li.append(a); list.append(li);
+    }
+    if (!list.children.length) list.innerHTML = all;
+  }).catch(() => { list.innerHTML = all; });
 })();
 </script>
 <script>
@@ -156,10 +198,11 @@
   let nameFont, W, H, cell, cols, rows, bits, art, start, run = 0;
 
   function setup() {
-    const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+    const dpr = 1, r = canvas.getBoundingClientRect();   // one pixel per pixel keeps it light
     W = canvas.width = Math.max(50, r.width * dpr | 0);
     H = canvas.height = Math.max(50, r.height * dpr | 0);
-    cell = Math.max(6, Math.round(Math.min(W / 115, H / 60)));
+    const hh = document.getElementById('hero').getBoundingClientRect().height * dpr;   // the name sits in the hero; the canvas runs on below it
+    cell = Math.max(6, Math.round(Math.min(W / 105, hh / 52)));
     cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
     art = document.createElement('canvas'); art.width = W; art.height = H;
     const o = art.getContext('2d');
@@ -168,10 +211,10 @@
     const cs = getComputedStyle(nameEl), hr = canvas.getBoundingClientRect(), k = W / hr.width;
     let px = parseFloat(cs.fontSize) * k;
     o.font = cs.fontWeight + ' ' + px + 'px ' + cs.fontFamily;
-    const tw = o.measureText(TEXT).width; if (tw > W * .94) px *= W * .94 / tw;
+    const tw = o.measureText(TEXT).width; if (tw > W * .88) px *= W * .88 / tw;
     o.font = cs.fontWeight + ' ' + px + 'px ' + cs.fontFamily;
-    const sy = Math.min(1.6, H * .72 / (px * .75));
-    o.save(); o.translate(W / 2, H / 2); o.scale(1, sy); o.fillText(TEXT, 0, 0); o.restore();
+    const sy = Math.min(1.2, hh * .72 / (px * .75));
+    o.save(); o.translate(W / 2, hh / 2); o.scale(1, sy); o.fillText(TEXT, 0, 0); o.restore();
     nameFont = px;
     const d = o.getImageData(0, 0, W, H).data;
     bits = [];
@@ -188,6 +231,8 @@
   }
 
   const glyph = {};
+  let onScreen = true;
+  new IntersectionObserver(e => { onScreen = e[0].isIntersecting; }).observe(document.getElementById('hero'));
   function digits(t, fade) {
     if (!glyph.size || glyph.size !== cell) {   // draw each digit once and stamp copies: much cheaper than text every frame
       glyph.size = cell;
@@ -215,17 +260,29 @@
     cancelAnimationFrame(run); setup(); ctx.clearRect(0, 0, W, H);
     if (still) { digits(LAND + 1, 1); return; }
     start = performance.now();
+    // some digits slip off the name and sink into the page below, so the name melts into the rest
+    const drips = Array.from({ length: Math.min(260, bits.length) }, () => ({ b: bits[Math.random() * bits.length | 0], age: rand(0, 4), life: rand(2, 4), speed: rand(3, 9) }));
+    let last = 0;
     const frame = now => {
       run = requestAnimationFrame(frame);
+      if (!onScreen || now - last < 33) return;   // 30 frames a second, and nothing while the name is scrolled away
+      const dt = Math.min(.1, (now - last) / 1000); last = now;
       const t = (now - start) / 1000;
       ctx.globalAlpha = 1;
       ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(0, 0, W, H);   // the trail, as in the first version
       digits(t, 1);
+      if (t > LAND) for (const d of drips) {
+        d.age += dt;
+        if (d.age > d.life) { d.b = bits[Math.random() * bits.length | 0]; d.age = 0; d.life = rand(2, 4); d.speed = rand(3, 9); }
+        const f = d.age / d.life;
+        ctx.globalAlpha = Math.round((1 - f) * 6) / 6;
+        ctx.drawImage(glyph[d.b.v], (d.b.gx + .5) * cell - cell, (d.b.gy + d.age * d.speed + .5) * cell - cell);
+      }
       ctx.globalAlpha = 1;
     };
     run = requestAnimationFrame(frame);
   }
-  canvas.addEventListener('click', play);
+  document.getElementById('hero').addEventListener('click', play);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(play, 200); });
   play();
 })();
