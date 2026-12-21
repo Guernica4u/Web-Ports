@@ -24,7 +24,7 @@
 
   #hero { position: relative; height: 46vh; min-height: 260px; }
   #hero h1 { overflow: hidden; position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 900 20vw/1 system-ui, "Segoe UI", sans-serif; white-space: nowrap; pointer-events: none; color: transparent; }
-  #hero canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 220px); display: block; pointer-events: none; z-index: 0; }
+  #hero canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0; }
 
   .layout { display: grid; grid-template-columns: 150px 1fr; gap: 28px; margin: 12px 0 0; align-items: start; }
   .tabs { display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
@@ -33,6 +33,11 @@
   .tabs button[aria-selected=true] { color: #fff; border-left-color: var(--acc); }
   @media (max-width: 700px) { .layout { grid-template-columns: 1fr; gap: 14px; } .tabs { flex-direction: row; border-left: 0; } .tabs button { border-left: 0; border-bottom: 3px solid transparent; margin: 0; } .tabs button[aria-selected=true] { border-bottom-color: var(--acc); } }
   [role=tabpanel][hidden] { display: none; }
+  [role=tabpanel]:not([hidden]) { animation: tabin .35s ease both; }
+  @keyframes tabin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .tabs button { transition: color .2s, border-color .2s, padding-left .2s; }
+  .tabs button[aria-selected=true] { padding-left: 16px; }
+  @media (prefers-reduced-motion: reduce) { [role=tabpanel]:not([hidden]) { animation: none; } .tabs button { transition: none; } }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
   .card { position: relative; display: flex; flex-direction: column; }
@@ -53,7 +58,8 @@
   .bar { height: 3px; background: #2c2c2c; margin-top: 6px; }
   .bar i { display: block; height: 100%; background: #fff; }
   .card .more { position: relative; z-index: 1; display: inline-block; margin-top: 10px; color: var(--acc); }
-  .txt { max-width: 560px; }
+  .shot { width: 100%; height: auto; display: block; margin-bottom: 16px; }
+  .txt { max-width: 640px; }
   .txt h3 { margin: 0; font-size: 26px; line-height: 1.1; }
   .txt p { margin: 10px 0 0; color: #c4c8cc; }
   .txt .btns { margin-top: 16px; }
@@ -137,12 +143,16 @@
 
 
   <section id="chalk" role="tabpanel" aria-labelledby="t-chalk" hidden>
+    <a href="https://chalkboredforall.vercel.app"><img class="shot" src="img/chalkbored.webp" alt="The ChalkBored home page: a game carousel, most played list, votes and announcements" width="1532" height="994"></a>
     <div class="txt">
       <h3>ChalkBored</h3>
       <p>Game site for school.</p>
-      <p>It runs on Tide, a very minimal proxy you're free to use in your own game site.</p>
+      <p>It uses Tide, the proxy engine I made.</p>
       <div class="btns">
-        <a class="btn play" href="https://chalkboredforall.vercel.app">ChalkBored</a>
+        <a class="btn play" href="https://chalkboredforall.vercel.app">Open ChalkBored</a>
+        <a class="btn" href="https://github.com/Guernica4u/ChalkBored">ChalkBored source</a>
+        <a class="btn" href="https://github.com/Guernica4u/chalkbored-lessons">Lessons (game files)</a>
+        <a class="btn" href="https://github.com/Guernica4u/chalkbored-lessons-2">Lessons 2</a>
         <a class="btn" href="https://tide.guernica4u.workers.dev">Tide</a>
         <a class="btn" href="https://github.com/Guernica4u/Tide">Tide source</a>
       </div>
@@ -231,9 +241,7 @@
   }
 
   const glyph = {};
-  let onScreen = true;
-  new IntersectionObserver(e => { onScreen = e[0].isIntersecting; }).observe(document.getElementById('hero'));
-  function digits(t, fade) {
+  function makeGlyphs() {
     if (!glyph.size || glyph.size !== cell) {   // draw each digit once and stamp copies: much cheaper than text every frame
       glyph.size = cell;
       for (const v of '01') {
@@ -243,6 +251,27 @@
         glyph[v] = g;
       }
     }
+  }
+  // Once landed, draw every digit still once, then only flip a few at a time: almost no work, so no lag.
+  let tickTimer = 0;
+  function settle() {
+    makeGlyphs(); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    for (const b of bits) ctx.drawImage(glyph[b.v], b.gx * cell + cell / 2 - cell, b.gy * cell + cell / 2 - cell);
+    clearInterval(tickTimer);
+    tickTimer = setInterval(() => {
+      if (!onScreen || document.hidden) return;
+      for (let i = 0; i < 24; i++) {
+        const b = bits[Math.random() * bits.length | 0];
+        b.v = b.v === '0' ? '1' : '0';
+        ctx.clearRect(b.gx * cell, b.gy * cell, cell, cell);
+        ctx.drawImage(glyph[b.v], b.gx * cell + cell / 2 - cell, b.gy * cell + cell / 2 - cell);
+      }
+    }, 120);
+  }
+  let onScreen = true;
+  new IntersectionObserver(e => { onScreen = e[0].isIntersecting; }).observe(document.getElementById('hero'));
+  function digits(t, fade) {
+    makeGlyphs();
     for (const b of bits) {
       if (Math.random() < .05) b.v = b.v === '0' ? '1' : '0';
       const raw = clamp((t - b.delay) / b.fly), p = 1 - Math.pow(1 - raw, b.ease);
@@ -257,27 +286,19 @@
     }
   }
   function play() {
-    cancelAnimationFrame(run); setup(); ctx.clearRect(0, 0, W, H);
-    if (still) { digits(LAND + 1, 1); return; }
+    cancelAnimationFrame(run); clearInterval(tickTimer); setup(); ctx.clearRect(0, 0, W, H);
+    if (still) { digits(LAND + 1, 1); settle(); clearInterval(tickTimer); return; }
     start = performance.now();
-    // some digits slip off the name and sink into the page below, so the name melts into the rest
-    const drips = Array.from({ length: Math.min(260, bits.length) }, () => ({ b: bits[Math.random() * bits.length | 0], age: rand(0, 4), life: rand(2, 4), speed: rand(3, 9) }));
     let last = 0;
     const frame = now => {
-      run = requestAnimationFrame(frame);
-      if (!onScreen || now - last < 33) return;   // 30 frames a second, and nothing while the name is scrolled away
-      const dt = Math.min(.1, (now - last) / 1000); last = now;
       const t = (now - start) / 1000;
+      if (t > LAND + .6) { settle(); return; }   // landed: stop redrawing the whole thing
+      run = requestAnimationFrame(frame);
+      if (!onScreen || now - last < 33) return;
+      last = now;
       ctx.globalAlpha = 1;
       ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(0, 0, W, H);   // the trail, as in the first version
       digits(t, 1);
-      if (t > LAND) for (const d of drips) {
-        d.age += dt;
-        if (d.age > d.life) { d.b = bits[Math.random() * bits.length | 0]; d.age = 0; d.life = rand(2, 4); d.speed = rand(3, 9); }
-        const f = d.age / d.life;
-        ctx.globalAlpha = Math.round((1 - f) * 6) / 6;
-        ctx.drawImage(glyph[d.b.v], (d.b.gx + .5) * cell - cell, (d.b.gy + d.age * d.speed + .5) * cell - cell);
-      }
       ctx.globalAlpha = 1;
     };
     run = requestAnimationFrame(frame);
