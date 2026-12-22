@@ -1,7 +1,9 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
+using Assets.Scripts.Inventory__Items__Pickups;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+using System.Collections;
+using System.Linq;
 using UnityEngine.Localization;
 using UnityEngine.UIElements.Experimental;
 using Assets.Scripts.Actors.Enemies;
@@ -9,8 +11,6 @@ using Assets.Scripts.Camera;
 using Assets.Scripts.Game.Combat;
 using Assets.Scripts.Game.Spawning.New;
 using Assets.Scripts.Inventory.Stats;
-using Assets.Scripts.Inventory__Items__Pickups;
-using Assets.Scripts.Inventory__Items__Pickups.Items;
 using Assets.Scripts.Saves___Serialization.Progression.Achievements;
 using Assets.Scripts.Saves___Serialization.Progression.Stats;
 using Assets.Scripts.UI;
@@ -203,85 +203,21 @@ public partial class CrosshairUi : MonoBehaviour
     // RVA: 0x52FE40 VA: 0x18052FE40
     public void CheckVisible()
     {
-        object obj7;
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        if (myPlayer1 == null)
-        {
-            return;
-        }
-        if (myPlayer1.inventory == null)
-        {
-            var obj2 = myPlayer1.inventory;
-            return;
-        }
-        WeaponInventory weaponInventory1 = myPlayer1.inventory.weaponInventory;
-        if (weaponInventory1 == null)
-        {
-            return;
-        }
-        if (myPlayer1.inventory.weaponInventory.weapons == null)
-        {
-            return;
-        }
-        bool flag1 = this.isVisible;
+        MyPlayer player = MyPlayer.Instance;
+        if (player == null) return;
+        if (player.inventory == null) return;
+        if (player.inventory.weaponInventory == null) return;
+        if (player.inventory.weaponInventory.weapons == null) return;
+        bool wasVisible = this.isVisible;
         this.isVisible = false;
-        MyPlayer myPlayer2 = MyPlayer.Instance;
-        if (myPlayer2 != null)
+        if (player.inventory.weaponInventory.hasAimableWeapon)
         {
-            goto L_18052ffaf;
+            this.isVisible = player.playerInput.aiming;
         }
-        L_18052ffae:
-        throw new NullReferenceException();
-        L_18052ffaf:
-        if (myPlayer2.inventory == null)
+        if (this.isVisible != wasVisible)
         {
-            throw new NullReferenceException();
-        }
-        WeaponInventory weaponInventory2 = myPlayer2.inventory.weaponInventory;
-        if (weaponInventory2 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (myPlayer2.inventory.weaponInventory.hasAimableWeapon)
-        {
-            MyPlayer myPlayer3 = MyPlayer.Instance;
-            if (myPlayer3 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (myPlayer3.playerInput == null)
-            {
-                throw new NullReferenceException();
-            }
-            bool flag2 = myPlayer3.playerInput.aiming;
-            this.isVisible = flag2;
-        }
-        if (this.isVisible != flag1)
-        {
-            object obj10;
-            if (this.crosshairInner == null)
-            {
-                throw new NullReferenceException();
-            }
-            GameObject gameObject1 = this.crosshairInner.gameObject;
-            if (gameObject1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            bool flag3 = this.isVisible;
-            gameObject1.SetActive(flag3);
-            if (this.crosshairOuter == null)
-            {
-                throw new NullReferenceException();
-            }
-            GameObject gameObject2 = this.crosshairOuter.gameObject;
-            if (gameObject2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            bool flag4 = this.isVisible;
-            gameObject2.SetActive(flag4);
+            this.crosshairInner.gameObject.SetActive(this.isVisible);
+            this.crosshairOuter.gameObject.SetActive(this.isVisible);
         }
     }
     // RVA: 0x530CC0 VA: 0x180530CC0
@@ -378,40 +314,13 @@ public partial class CrosshairUi : MonoBehaviour
     // RVA: 0x530400 VA: 0x180530400
     public static Vector3 GetCrosshairRaycastPosition()
     {
-        Vector3 __ret = default;
-        int num1 = Screen.height;
-        float real1 = (float)(num1) * 0.5f;
-        RuntimeHelpers.RunClassConstructor(typeof(CrosshairUi).TypeHandle);
-        float real2 = CrosshairUi.yMin;
-        float real3 = CrosshairUi.yMax;
-        RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-        SaveManager saveManager1 = SaveManager.__field_Instance;
-        if (saveManager1 != null)
-        {
-            object obj8;
-            if (saveManager1.config == null)
-            {
-                obj8 = saveManager1.config;
-            }
-            else
-            {
-                CFGameSettings cfGameSettings1 = saveManager1.config.cfGameSettings;
-                if (cfGameSettings1 == null)
-                {
-                    obj8 = saveManager1.config;
-                }
-                else
-                {
-                    float real4 = (0f > cfGameSettings1.crosshair_height) == true ? 0f : ((cfGameSettings1.crosshair_height) > (1.0f)) == false ? cfGameSettings1.crosshair_height : 1.0f;
-                    int num2 = Screen.width;
-                    __ret.z = 0.0f;
-                    __ret.x = (float)(num2) * 0.5f;
-                    __ret.y = ((real3 - real2) * real4 + real2) * ((float)(num1) * 0.5f) + real1;
-                    return __ret;
-                }
-            }
-        }
-        throw new NullReferenceException();
+        int screenHeight = Screen.height;
+        float halfHeight = (float)screenHeight * 0.5f;
+        float min = CrosshairUi.yMin;
+        float max = CrosshairUi.yMax;
+        SaveManager saveManager = SaveManager.__field_Instance;
+        float height = Mathf.Clamp01(saveManager.config.cfGameSettings.crosshair_height);
+        return new Vector3((float)Screen.width * 0.5f, ((max - min) * height + min) * ((float)screenHeight * 0.5f) + halfHeight, 0f);
     }
     // RVA: 0x530590 VA: 0x180530590
     public static Vector3 GetCrosshairUiPosition()

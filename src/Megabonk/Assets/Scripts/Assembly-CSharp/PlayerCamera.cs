@@ -418,7 +418,7 @@ public partial class PlayerCamera : MonoBehaviour
         if (this.isPortalCameraFocusingPlayer || this.portal == null)
         {
             this.transform.position = Vector3.Lerp(this.transform.position, this.GetCameraPosition(), Time.deltaTime * 5f);
-            this.transform.rotation = Quaternion.Lerp(this.transform.rotation, Quaternion.Euler(MyPlayer.Instance.playerInput.cameraRotation), Time.deltaTime * 5f);
+            this.transform.rotation = Quaternion.Lerp(this.transform.rotation, Quaternion.Euler(MyPlayer.Instance.playerInput.cameraRotation), Time.deltaTime * 3f);
             return;
         }
         Vector3 goal = this.portal.position + this.portal.forward * (this.offset3rdPerson.z + 3f) + Vector3.up * this.offset3rdPerson.y;
@@ -496,75 +496,28 @@ public partial class PlayerCamera : MonoBehaviour
     {
         Transform player = MyPlayer.Instance.transform;
         Vector3 focus = player.position + MyPlayer.Instance.playerRenderer.transform.up * 0.55f;
-        this.transform.rotation = Quaternion.Lerp(this.transform.rotation, Quaternion.LookRotation(focus - this.transform.position, player.up), Time.deltaTime * 5f);
+        this.transform.rotation = Quaternion.Lerp(this.transform.rotation, Quaternion.LookRotation(focus - this.transform.position, player.up), Time.deltaTime);
         this.transform.position = Vector3.Lerp(this.transform.position, focus + Vector3.up * 4.5f, Time.deltaTime * 0.5f);
     }
     // RVA: 0x35C8E0 VA: 0x18035C8E0
     public Vector3 GetPlayerHeadPosition()
     {
-        Vector3 __ret = default;
         if (this.useCenter)
         {
-            RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-            MyPlayer myPlayer1 = MyPlayer.Instance;
-            if (myPlayer1 != null)
-            {
-                Transform transform1 = myPlayer1.transform;
-                if (transform1 != null)
-                {
-                    Vector3 vector31 = transform1.position;
-                    float real1 = vector31.x;
-                    float real2 = vector31.x;
-                    float real3 = vector31.y;
-                    float real4 = vector31.y;
-                    __ret.x = real2;
-                    __ret.y = real4;
-                    float real5 = vector31.z;
-                    __ret.z = real5;
-                    return __ret;
-                }
-            }
+            return MyPlayer.Instance.transform.position;
         }
-        else if (GameManager.Instance == null)
-        {
-            var obj6 = GameManager.Instance;
-        }
-        else
-        {
-            MyPlayer myPlayer2 = GameManager.Instance.GetPlayer();
-            if (myPlayer2 != null)
-            {
-                if (myPlayer2.head == null)
-                {
-                    var obj8 = myPlayer2.head;
-                }
-                else
-                {
-                    Vector3 vector32 = myPlayer2.head.position;
-                    Vector3 vector33 = Vector3.up;
-                    float real6 = this.offset3rdPerson.y * vector33.x + ((Vector3.down * 0.5f).x + vector32.x);
-                    float real7 = Vector3.up.x;
-                    __ret.x = real6;
-                    float real8 = vector32.z;
-                    float real9 = this.offset3rdPerson.y * Vector3.up.z + (Vector3.down.z * 0.5f + vector32.z);
-                    __ret.z = real9;
-                    float real10 = this.offset3rdPerson.y * Vector3.up.y + (Vector3.down.y * 0.5f + vector32.y);
-                    float real11 = Vector3.up.y;
-                    __ret.y = real10;
-                    return __ret;
-                }
-            }
-        }
-        throw new NullReferenceException();
+        MyPlayer player = GameManager.Instance.GetPlayer();
+        return this.offset3rdPerson.y * Vector3.up + (Vector3.down * 0.5f + player.head.position);
     }
     // RVA: 0x35C060 VA: 0x18035C060
     public Vector3 GetCameraPosition()
     {
         Vector3 head = this.GetPlayerHeadPosition();
-        float zoomOut = Mathf.Clamp(MyTime.runTimer / 1320f, 0f, 1.5f);   // the camera backs off as the run goes on
+        float zoomOut = Mathf.Clamp(MyTime.runTimer / 1320f, 0f, 1.5f);
         if (MapController.isFinalBossStage && !GameManager.Instance.IsFinalBossDead()) zoomOut *= 0.5f;
         float fov = this.camera.fieldOfView;
-        float distance = zoomOut * this.maxExtraZoomoutDistance + this.offset3rdPerson.z + (fov < 90f ? (90f - fov) / 5f : (90f - fov) / 10f);
+        float distance = zoomOut * this.maxExtraZoomoutDistance + this.offset3rdPerson.z
+            + (fov < 90f ? (90f - fov) / 5f : (90f - fov) / 10f);
         Vector3 back = -this.transform.forward * distance;
         Ray ray = new Ray(head, back.normalized);
         float length = back.magnitude - this.cameraRadius, nearest = float.MaxValue;

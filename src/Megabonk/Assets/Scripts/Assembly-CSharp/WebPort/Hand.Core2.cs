@@ -22,35 +22,12 @@ using Assets.Scripts._Data.Tomes;
 using Utility;
 
 // Hand-ported: run progression (weapon stats, offers, random items), timers and small display helpers.
-public partial class DataManager
-{
-}
-
-public partial class QuickQuestsWindow
-{
-}
-
 public partial class ShopItemData
-{
-}
-
-public partial class CharacterDisplay
-{
-}
-
-public partial class StatsUi
 {
 }
 
 public partial class GameTimer
 {
-}
-
-namespace Assets.Scripts.Saves___Serialization.Progression.Stats
-{
-    public static partial class TrackStats
-    {
-    }
 }
 
 namespace Assets.Scripts.Utility

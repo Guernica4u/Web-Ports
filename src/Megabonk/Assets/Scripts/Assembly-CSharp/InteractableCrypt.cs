@@ -1,3 +1,4 @@
+
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4762
 
@@ -25,99 +26,26 @@ public partial class InteractableCrypt : BaseInteractable
     // RVA: 0x4C8D20 VA: 0x1804C8D20 Slot: 4
     public override bool Interact()
     {
-        if (this.isDone)
+        if (this.isDone) return false;
+
+        MyPlayer player = MyPlayer.Instance;
+        if (player.inventory.itemInventory.GetAmount(EItem.CryptKey) >= 4)
         {
-            return false;
+            this.isDone = true;
+            MyPlayer.Instance.isTeleporting = true;
+            TransitionUI.Instance.StartTransition(new Action(this.Teleport), 0.25f, 0f);
+            AudioManager.Instance.PlayDungeonDoorEnter();
+            MyPlayer.Instance.minimapCameraScript.RemoveArrow(this.transform);
+            return true;
         }
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        if (myPlayer1 != null)
-        {
-            object obj10;
-            if (myPlayer1.inventory == null)
-            {
-                obj10 = myPlayer1.inventory;
-            }
-            else
-            {
-                ItemInventory itemInventory1 = myPlayer1.inventory.itemInventory;
-                if (itemInventory1 == null)
-                {
-                    obj10 = myPlayer1.inventory;
-                }
-                else
-                {
-                    object obj12;
-                    int num7;
-                    int num1 = itemInventory1.GetAmount(EItem.CryptKey);
-                    if (!(num1 < 4))
-                    {
-                        this.isDone = true;
-                        MyPlayer myPlayer2 = MyPlayer.Instance;
-                        if (myPlayer2 != null)
-                        {
-                            myPlayer2.isTeleporting = true;
-                            TransitionUI transitionUi1 = TransitionUI.Instance;
-                            Action action1 = new Action(this.Teleport);
-                            if (transitionUi1 != null)
-                            {
-                                transitionUi1.StartTransition(action1, 0.25f, 0f);
-                                if (AudioManager.Instance == null)
-                                {
-                                    obj12 = AudioManager.Instance;
-                                }
-                                else
-                                {
-                                    AudioManager.Instance.PlayDungeonDoorEnter();
-                                    MyPlayer myPlayer3 = MyPlayer.Instance;
-                                    if (myPlayer3 != null)
-                                    {
-                                        MinimapCamera minimapCamera1 = myPlayer3.minimapCameraScript;
-                                        Transform transform1 = this.transform;
-                                        if (minimapCamera1 != null)
-                                        {
-                                            minimapCamera1.RemoveArrow(transform1);
-                                            num7 = 1;
-                                            return unchecked((byte)(num7)) != 0;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    else if (AlwaysUi.Instance == null)
-                    {
-                        obj10 = AlwaysUi.Instance;
-                    }
-                    else if (this.stringFailed == null)
-                    {
-                        obj10 = AlwaysUi.Instance;
-                        obj12 = this.stringFailed;
-                    }
-                    else
-                    {
-                        UiTextPopup uiTextPopup1 = AlwaysUi.Instance.UiTextPopup;
-                        string text1 = this.stringFailed.GetLocalizedString();
-                        int num2 = Screen.width;
-                        int num3 = Screen.height;
-                        float real1 = (float)(num2) * 0.55f;
-                        float real2 = (float)(num3) * 0.55f;
-                        RuntimeHelpers.RunClassConstructor(typeof(MyColorUtility).TypeHandle);
-                        if (uiTextPopup1 != null)
-                        {
-                            Color color1 = MyColorUtility.interactDisabledOutlineColor;
-                            long num6 = ((long)(0.75f));
-                            uiTextPopup1.SetText(text1, new Vector3 { x = (float)(num2) * 0.55f, y = (float)(num3) * 0.55f, z = 0.0f }, color1, num6);
-                            float real5 = (float)(num3) * 0.55f;
-                            float real6 = (float)(num2) * 0.55f;
-                            num7 = 0;
-                            return unchecked((byte)(num7)) != 0;
-                        }
-                    }
-                }
-            }
-        }
-        throw new NullReferenceException();
+
+        // RVA 0x4C8F56: the decompiler had turned the popup's 0.75f scale into (long)(0.75f) == 0,
+        // which made the "need 4 crypt keys" popup invisible.
+        AlwaysUi.Instance.UiTextPopup.SetText(
+            this.stringFailed.GetLocalizedString(),
+            new Vector3(Screen.width * 0.55f, Screen.height * 0.55f, 0f),
+            MyColorUtility.interactDisabledOutlineColor, 0.75f);
+        return false;
     }
     // RVA: 0x4C90E0 VA: 0x1804C90E0
     public void Teleport()

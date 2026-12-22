@@ -1,3 +1,4 @@
+using Assets.Scripts.Saves___Serialization.Progression.Unlocks;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4946
 
@@ -33,70 +34,18 @@ public partial class DynamicWindows : MonoBehaviour
     // RVA: 0x517930 VA: 0x180517930
     public void Update()
     {
-        Transform transform1;
-        if (this.contentParent == null)
+        if (this.contentParent == null) return;        // binary: NRE on missing content parent
+        int childCount = this.contentParent.childCount;
+        if (this.overlay == null) return;              // binary: NRE on missing overlay
+        // more than the base child means there is a window: show the overlay, otherwise hide it
+        if (childCount > 1)
         {
-            transform1 = this.contentParent;
+            if (!this.overlay.gameObject.activeSelf) this.overlay.gameObject.SetActive(true);
         }
         else
         {
-            Transform transform2 = this.contentParent.transform;
-            if (transform2 != null)
-            {
-                int num1 = transform2.childCount;
-                if (this.overlay == null)
-                {
-                    transform1 = this.overlay;
-                }
-                else if (num1 > 1)
-                {
-                    GameObject gameObject1 = this.overlay.gameObject;
-                    if (gameObject1 != null)
-                    {
-                        if (gameObject1.activeSelf)
-                        {
-                            return;
-                        }
-                        if (this.overlay == null)
-                        {
-                            transform1 = this.overlay;
-                        }
-                        else
-                        {
-                            GameObject gameObject2 = this.overlay.gameObject;
-                            if (gameObject2 != null)
-                            {
-                                gameObject2.SetActive(true); return;
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    GameObject gameObject3 = this.overlay.gameObject;
-                    if (gameObject3 != null)
-                    {
-                        if (!(gameObject3.activeSelf))
-                        {
-                            return;
-                        }
-                        if (this.overlay == null)
-                        {
-                            transform1 = this.overlay;
-                        }
-                        else
-                        {
-                            GameObject gameObject4 = this.overlay.gameObject;
-                            if (gameObject4 != null)
-                            {
-                                gameObject4.SetActive(false); return;
-                            }
-                        }
-                    }
-                }
-            }
+            if (this.overlay.gameObject.activeSelf) this.overlay.gameObject.SetActive(false);
         }
-        throw new NullReferenceException();
     }
     // RVA: 0x517630 VA: 0x180517630
     public bool HasWindows()

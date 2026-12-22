@@ -487,102 +487,33 @@ namespace Assets.Scripts.UI.InGame.Levelup
                 this.currentLevel = level;
                 return;
             }
-            int num1 = this.currentLevel;
-            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-            SaveManager saveManager1 = SaveManager.__field_Instance;
-            if (saveManager1 != null)
+
+            int prevLevel = this.currentLevel;
+            bool autoSelect;
+            if (SaveManager.__field_Instance.config.cfGameSettings.auto_select_upgrades == 1)
+                autoSelect = (float)this.currentLevel >= SaveManager.__field_Instance.config.cfGameSettings.auto_select_after_level;
+            else
+                autoSelect = false;
+
+            int levelsGained = level - prevLevel;
+            for (int i = 0; i < levelsGained; i++)
             {
-                object obj8;
-                if (saveManager1.config == null)
+                if (!autoSelect)
                 {
-                    obj8 = saveManager1.config;
+                    this.AddEncounter(EEncounter.Levelup);
+                }
+                else if (this.activeEncounterWindow != this.levelupScreen)
+                {
+                    this.AddEncounter(EEncounter.Levelup);
                 }
                 else
                 {
-                    CFGameSettings cfGameSettings1 = saveManager1.config.cfGameSettings;
-                    if (cfGameSettings1 != null)
-                    {
-                        if (saveManager1.config.cfGameSettings.auto_select_upgrades != 1)
-                        {
-                            goto L_1803e0425;
-                        }
-                        int num2 = this.currentLevel;
-                        SaveManager saveManager2 = SaveManager.__field_Instance;
-                        if (saveManager2 != null)
-                        {
-                            goto L_1803e0427;
-                        }
-                        goto L_1803e0428;
-                        L_1803e0427:
-                        if (saveManager2.config != null)
-                        {
-                            goto L_1803e0429;
-                        }
-                        obj8 = saveManager2.config;
-                        goto L_1803e042a;
-                        L_1803e0429:
-                        CFGameSettings cfGameSettings2 = saveManager2.config.cfGameSettings;
-                        if (cfGameSettings2 != null)
-                        {
-                            goto L_1803e042b;
-                        }
-                        obj8 = saveManager2.config;
-                        goto L_1803e042c;
-                        L_1803e042b:
-                        object obj12 = (((float)(num2) >= saveManager2.config.cfGameSettings.auto_select_after_level) == true ? 1 : 0);
-                        var obj13 = saveManager2.config;
-                        float real1 = (float)(num2);
-                        L_1803e0424:
-                        if (!(level - num1 <= 0))
-                        {
-                            int num3 = level - num1;
-                            object obj18 = obj12;
-                            int num4 = 0;
-                            while (true)
-                            {
-                                if (unchecked((sbyte)(obj18)) == 0)
-                                {
-                                    this.AddEncounter(EEncounter.Levelup);
-                                }
-                                else
-                                {
-                                    BaseEncounterWindow baseEncounterWindow1 = this.levelupScreen;
-                                    BaseEncounterWindow baseEncounterWindow2 = this.activeEncounterWindow;
-                                    RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                                    if (!(baseEncounterWindow2 != baseEncounterWindow1))
-                                    {
-                                        this.AddEncounter(EEncounter.Levelup);
-                                    }
-                                    else
-                                    {
-                                        if (this.IsPlayerMaxed())
-                                        {
-                                            break;
-                                        }
-                                        UpgradePicker.AutoSelectUpgrade();
-                                    }
-                                }
-                                if (!(num4 + 1 < num3))
-                                {
-                                    break;
-                                }
-                                num4 += 1;
-                            }
-                        }
-                        this.currentLevel = level;
-                        return;
-                        L_1803e042c:
-                        L_1803e042a:
-                        L_1803e0428:
-                        goto L_1803e0426;
-                        L_1803e0425:
-                        obj12 = 0;
-                        goto L_1803e0424;
-                        L_1803e0426: ;
-                    }
+                    if (this.IsPlayerMaxed()) break;
+                    UpgradePicker.AutoSelectUpgrade();
                 }
             }
-            throw new NullReferenceException();
+
+            this.currentLevel = level;
         }
         // RVA: 0x3DFCC0 VA: 0x1803DFCC0
         public bool IsPlayerMaxed()

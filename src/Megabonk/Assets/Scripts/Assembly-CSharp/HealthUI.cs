@@ -1,5 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+using System.Collections;
 using System.Linq;
 using UnityEngine.Localization;
 using UnityEngine.UIElements.Experimental;
@@ -9,7 +10,6 @@ using Assets.Scripts.Game.Combat;
 using Assets.Scripts.Game.Spawning.New;
 using Assets.Scripts.Inventory.Stats;
 using Assets.Scripts.Inventory__Items__Pickups.AbilitiesPassive.Implementations;
-using Assets.Scripts.Inventory__Items__Pickups.Items;
 using Assets.Scripts.Inventory__Items__Pickups.Weapons;
 using Assets.Scripts.Managers;
 using Assets.Scripts.Movement;
@@ -450,29 +450,12 @@ public partial class HealthUI : MonoBehaviour
     // RVA: 0x389A20 VA: 0x180389A20
     public void Start()
     {
-        if (GameManager.Instance != null)
+        PlayerInventory playerInventory = GameManager.Instance.GetPlayerInventory();
+        if (playerInventory != null)
         {
-            goto L_180389aa8;
+            this.UpdateBars(playerInventory.playerHealth);
         }
-        GameManager gameManager1 = GameManager.Instance;
-        L_180389aa7:
-        throw new NullReferenceException();
-        L_180389aa8:
-        PlayerInventory playerInventory1 = GameManager.Instance.GetPlayerInventory();
-        if (playerInventory1 != null)
-        {
-            if (GameManager.Instance == null)
-            {
-                throw new NullReferenceException();
-            }
-            PlayerInventory playerInventory2 = GameManager.Instance.GetPlayerInventory();
-            if (playerInventory2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.UpdateBars(playerInventory2.playerHealth);
-        }
-        this.RefreshHud(); return;
+        this.RefreshHud();
     }
     // RVA: 0x389E90 VA: 0x180389E90
     public void Update()
@@ -490,140 +473,29 @@ public partial class HealthUI : MonoBehaviour
     // RVA: 0x389AB0 VA: 0x180389AB0
     public void UpdateBars(PlayerHealth ph)
     {
-        object obj7;
-        float real2;
-        float num4;
-        float num6;
-        if (ph != null)
+        this.healthBar.transform.localScale = new Vector3((float)ph.hp / (float)ph.maxHp, 1f, 1f);
+        if (this.t_hp != null)
         {
-            goto L_180389e03;
+            this.t_hp.text = string.Format("{0:N0}/{1:N0}", ph.GetCombinedHp(), ph.GetCombinedMaxHp());
         }
-        L_180389e02:
-        throw new NullReferenceException();
-        L_180389e03:
-        float real1 = (float)(ph.maxHp);
-        if (this.healthBar == null)
+        if (0f >= ph.maxShield)
         {
-            obj7 = this.healthBar;
-            real2 = (float)(ph.hp) / (float)(ph.maxHp);
-            throw new NullReferenceException();
-        }
-        float real3 = (float)(ph.hp) / (float)(ph.maxHp);
-        Transform transform1 = this.healthBar.transform;
-        if (transform1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        transform1.localScale = new Vector3 { x = real3, y = 1.0f, z = 1.0f };
-        TextMeshProUGUI textMeshProUgui1 = this.t_hp;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (textMeshProUgui1 != null)
-        {
-            TextMeshProUGUI textMeshProUgui2 = this.t_hp;
-            int num3 = ph.GetCombinedHp();
-            num4 = num3;
-            object obj11 = (object)(num3);
-            int num5 = ph.GetCombinedMaxHp();
-            num6 = num5;
-            object obj12 = (object)(num5);
-            string text1 = string.Format("{0:N0}/{1:N0}", obj11, obj12);
-            if (textMeshProUgui2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            textMeshProUgui2.text = text1;
-        }
-        if (this.shieldBar == null)
-        {
-            throw new NullReferenceException();
-        }
-        if ((0f >= ph.maxShield) == true)
-        {
-            Transform transform2 = (Transform)(((Transform)(object)(this.shieldBar)).parent);
-            if (transform2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            GameObject gameObject1 = transform2.gameObject;
-            if (gameObject1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            gameObject1.SetActive(false);
+            this.shieldBar.transform.parent.gameObject.SetActive(false);
         }
         else
         {
-            Transform transform3 = (Transform)(((Transform)(object)(this.shieldBar)).parent);
-            if (transform3 == null)
+            Transform shieldParent = this.shieldBar.transform.parent;
+            if (!shieldParent.gameObject.activeInHierarchy)
             {
-                throw new NullReferenceException();
+                shieldParent.gameObject.SetActive(true);
             }
-            GameObject gameObject2 = transform3.gameObject;
-            if (gameObject2 == null)
+            this.shieldBar.transform.localScale = new Vector3(ph.shield / ph.maxShield, 1f, 1f);
+            if (this.t_shield != null)
             {
-                throw new NullReferenceException();
-            }
-            if (!(gameObject2.activeInHierarchy))
-            {
-                if (this.shieldBar == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Transform transform4 = (Transform)(((Transform)(object)(this.shieldBar)).parent);
-                if (transform4 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                GameObject gameObject3 = transform4.gameObject;
-                if (gameObject3 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                gameObject3.SetActive(true);
-            }
-            if (this.shieldBar == null)
-            {
-                obj7 = this.shieldBar;
-                real2 = ph.shield / ph.maxShield;
-                throw new NullReferenceException();
-            }
-            float real5 = ph.shield / ph.maxShield;
-            Transform transform5 = this.shieldBar.transform;
-            if (transform5 == null)
-            {
-                throw new NullReferenceException();
-            }
-            transform5.localScale = new Vector3 { x = real5, y = 1.0f, z = 1.0f };
-            TextMeshProUGUI textMeshProUgui3 = this.t_shield;
-            if (textMeshProUgui3 != null)
-            {
-                num4 = ph.shield;
-                TextMeshProUGUI textMeshProUgui4 = this.t_shield;
-                object obj23 = (object)(num4);
-                num6 = ph.maxShield;
-                object obj24 = (object)(num6);
-                string text2 = string.Format("{0:N0}/{1:N0}", obj23, obj24);
-                if (textMeshProUgui4 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                textMeshProUgui4.text = text2;
+                this.t_shield.text = string.Format("{0:N0}/{1:N0}", ph.shield, ph.maxShield);
             }
         }
-        float real6 = (float)(ph.maxHp) + ph.maxOverheal;
-        if (this.overhealBar == null)
-        {
-            obj7 = this.overhealBar;
-            real2 = ph.overheal / ((float)(ph.maxHp) + ph.maxOverheal);
-            throw new NullReferenceException();
-        }
-        float real7 = ph.overheal / ((float)(ph.maxHp) + ph.maxOverheal);
-        Transform transform6 = this.overhealBar.transform;
-        if (transform6 == null)
-        {
-            throw new NullReferenceException();
-        }
-        transform6.localScale = new Vector3 { x = real7, y = 1.0f, z = 1.0f };
+        this.overhealBar.transform.localScale = new Vector3(ph.overheal / ((float)ph.maxHp + ph.maxOverheal), 1f, 1f);
     }
     // RVA: 0x389E20 VA: 0x180389E20
     public void UpdateHealthBar(Transform bar, float value, float max)
@@ -695,26 +567,13 @@ public partial class HealthUI : MonoBehaviour
     // RVA: 0x3896C0 VA: 0x1803896C0
     public void OnSettingUpdated(string settingName, object oldValue, object newValue)
     {
-        unsafe
+        if (settingName == "hp_bar_color")
         {
-            if (settingName == "hp_bar_color")
-            {
-                if (newValue == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (!(newValue is EHpBarColor))
-                {
-                    throw new InvalidCastException();
-                }
-                EHpBarColor obj5 = (EHpBarColor)newValue;
-                this.SetHealthBarColor((EHpBarColor)(((int)obj5)));
-            }
-            if (settingName == "show_hud")
-            {
-                this.RefreshHud();
-            }
-            return;
+            this.SetHealthBarColor((EHpBarColor)newValue);
+        }
+        if (settingName == "show_hud")
+        {
+            this.RefreshHud();
         }
     }
     // RVA: 0x389790 VA: 0x180389790
@@ -769,30 +628,9 @@ public partial class HealthUI : MonoBehaviour
     // RVA: 0x389920 VA: 0x180389920
     public void SetHealthBarColor(EHpBarColor color)
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MyColorUtility).TypeHandle);
-        Color color1 = MyColorUtility.GetHealthBarColor(color);
-        if (this.healthBar == null)
-        {
-            float real1 = color1.a;
-            float real2 = color1.b;
-            float real3 = color1.g;
-            float real4 = color1.r;
-            Transform transform1 = this.healthBar;
-        }
-        else
-        {
-            float real5 = color1.a;
-            float real6 = color1.b;
-            float real7 = color1.g;
-            float real8 = color1.r;
-            RawImage rawImage1 = this.healthBar.GetComponent<RawImage>();
-            if (rawImage1 != null)
-            {
-                rawImage1.color = new Color { r = real8, g = real7, b = real6, a = 0.75f };
-                return;
-            }
-        }
-        throw new NullReferenceException();
+        Color c = MyColorUtility.GetHealthBarColor(color);
+        RawImage image = this.healthBar.GetComponent<RawImage>();
+        image.color = new Color(c.r, c.g, c.b, 0.75f);
     }
     // RVA: 0x38A1F0 VA: 0x18038A1F0
     public HealthUI() : base()

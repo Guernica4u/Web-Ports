@@ -27,32 +27,6 @@ using Assets.Scripts._Data.Tomes;
 using Utility;
 
 // Hand-ported: enemy scaling, spawning cards, gold, items, targeting and status effects.
-namespace Assets.Scripts.Game.Combat
-{
-    public static partial class CombatScaling
-    {
-        private static float Base(float perMinute) => PlayerStats.GetStat(EStat.EnemyScalingMultiplier) * (perMinute * (MyTime.difficultyTimer / 60f));
-    }
-}
-
-namespace Assets.Scripts.Game.Spawning.New
-{
-    public partial class BaseSummoner
-    {
-    }
-
-    public partial class SummonerController
-    {
-    }
-}
-
-namespace Assets.Scripts.Game.Spawning.New.Summoners
-{
-    public partial class StageSummoner
-    {
-    }
-}
-
 namespace Assets.Scripts.Inventory__Items__Pickups.GoldAndMoney
 {
     public partial class MoneyUtility
@@ -109,6 +83,7 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
 
     public static partial class StatUtility
     {
+
     }
 }
 
@@ -125,10 +100,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
 
         private static bool Blocked(Vector3 pos, Vector3 d, float dist)
             => Physics.RaycastNonAlloc(pos, d / dist, raycastBuffer, dist, GameManager.Instance.whatIsProjectileObstruction, QueryTriggerInteraction.Ignore) > 0;
-    }
-
-    public partial class WeaponInventory
-    {
     }
 
     public static partial class WeaponUtility

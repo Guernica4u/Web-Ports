@@ -21,6 +21,11 @@ using MsAchievements = Assets.Scripts.Saves___Serialization.Progression.Unlocks.
 using MsChallengeSummoner = Assets.Scripts.Game.Spawning.New.Summoners.ChallengeSummoner;
 using MsRaycastUtility = Utility.RaycastUtility;
 using MsChallengesTracker = Assets.Scripts.Saves___Serialization.Progression.Challenges.ChallengesTracker;
+using Assets.Scripts._Data.MapsAndStages;
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Audio.Music;
+using Assets.Scripts.Managers;
+using Assets.Scripts.Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4771
 
@@ -79,49 +84,13 @@ public partial class InteractableShadyGuy : BaseInteractable
     // RVA: 0x4CD230 VA: 0x1804CD230
     public void FindItems()
     {
-        List<ItemData> list13;
-        List<ItemData> list11 = InventoryUtility.GetRandomItemsShadyGuy(this.rarity);
-        this.items = list11;
-        if (this.items != null)
+        this.items = InventoryUtility.GetRandomItemsShadyGuy(this.rarity);
+        this.pricesMultipliers = new float[this.items.Count];
+        for (int i = 0; i < this.items.Count; i++)
         {
-            goto L_1804cd359;
+            this.pricesMultipliers[i] = UnityEngine.Random.Range(0.5f, 1.5f);
         }
-        List<ItemData> list12 = this.items;
-        L_1804cd352:
-        throw new NullReferenceException();
-        L_1804cd359:
-        int num1 = global::WebPort.Raw.L(this.items)._size;
-        float[] floatArray1 = new float[num1];
-        this.pricesMultipliers = floatArray1;
-        if (this.items == null)
-        {
-            throw new NullReferenceException();
-        }
-        int num2 = 0;
-        float real1 = 1.5f;
-        float real2 = 0.5f;
-        while (!(num2 >= global::WebPort.Raw.L(this.items)._size))
-        {
-            float[] floatArray2 = this.pricesMultipliers;
-            float real3 = UnityEngine.Random.Range(real2, real1);
-            if (floatArray2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (unchecked((uint)(num2)) >= unchecked((uint)(floatArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            floatArray2[unchecked((long)(int)(num2))] = real3;
-            if (this.items == null)
-            {
-                throw new NullReferenceException();
-            }
-            num2 += 1;
-        }
-        this.UpdatePrices(); return;
-        L_1804cd358:
-        throw new IndexOutOfRangeException();
+        this.UpdatePrices();
     }
     // RVA: 0x4CD980 VA: 0x1804CD980
     public void UpdatePrices()
@@ -139,48 +108,16 @@ public partial class InteractableShadyGuy : BaseInteractable
     public void OnDestroy()
     {
         base.OnDestroy();
-        Action action1 = UpgradePicker.A_ShadyGuyDone;
-        Action action2 = new Action(this.OnShadyGuyDone);
-        Delegate delegate1 = Delegate.Remove(action1, action2);
-        if (delegate1 != null)
-        {
-            Action action = delegate1 as Action;
-            if (action == null)
-            {
-                throw new InvalidCastException();
-            }
-            UpgradePicker.A_ShadyGuyDone = action;
-            Action action3 = delegate1 as Action;
-            if (action3 == null)
-            {
-                throw new InvalidCastException();
-            }
-        }
-        else
-        {
-            UpgradePicker.A_ShadyGuyDone = null;
-        }
+        UpgradePicker.A_ShadyGuyDone -= this.OnShadyGuyDone;
     }
     // RVA: 0x4CD400 VA: 0x1804CD400 Slot: 4
     public override bool Interact()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(InteractableShadyGuy).TypeHandle);
         InteractableShadyGuy.currentlyInteracting = this;
         this.UpdatePrices();
-        if (UiManager.Instance == null)
-        {
-            var obj1 = UiManager.Instance;
-        }
-        else
-        {
-            EncounterWindows encounterWindows1 = UiManager.Instance.encounterWindows;
-            if (encounterWindows1 != null)
-            {
-                encounterWindows1.AddEncounter(EEncounter.ShadyGuy);
-                return false;
-            }
-        }
-        throw new NullReferenceException();
+        // Original dereferences UiManager.Instance.encounterWindows (NRE if unbound).
+        UiManager.Instance.encounterWindows.AddEncounter(EEncounter.ShadyGuy);
+        return false;
     }
     // RVA: 0x4CD3B0 VA: 0x1804CD3B0 Slot: 5
     public override string GetInteractString()
@@ -190,163 +127,32 @@ public partial class InteractableShadyGuy : BaseInteractable
     // RVA: 0x4CD5F0 VA: 0x1804CD5F0
     public void OnShadyGuyDone()
     {
-        unsafe
+        if (InteractableShadyGuy.currentlyInteracting != this) return;
+        AudioManager.Instance.purchaseSfx.Play(0f, 1f);
+        this.done = true;
+        this.Invoke("Disappear", 1f);
+        foreach (GameObject gameObject in this.hideAfterPurchase)
         {
-            RuntimeHelpers.RunClassConstructor(typeof(InteractableShadyGuy).TypeHandle);
-            InteractableShadyGuy interactableShadyGuy1 = InteractableShadyGuy.currentlyInteracting;
-            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-            if (!(interactableShadyGuy1 == this))
-            {
-                return;
-            }
-            if (AudioManager.Instance != null)
-            {
-                goto L_1804cd7b5;
-            }
-            var obj6 = AudioManager.Instance;
-            L_1804cd7ae:
-            throw new NullReferenceException();
-            L_1804cd7b5:
-            RandomSfx randomSfx1 = AudioManager.Instance.purchaseSfx;
-            if (randomSfx1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            randomSfx1.Play(0f, 1.0f);
-            this.done = true;
-            this.Invoke("Disappear", 1.0f);
-            if (this.hideAfterPurchase == null)
-            {
-                throw new NullReferenceException();
-            }
-            int num1 = 0;
-            GameObject[] gameObjectArray2 = this.hideAfterPurchase;
-            while (!(num1 >= gameObjectArray2.Length))
-            {
-                if (unchecked((uint)(num1)) >= unchecked((uint)(gameObjectArray2.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                long num2 = unchecked((long)(int)(num1));
-                GameObject gameObject1 = gameObjectArray2[num2];
-                if (gameObject1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                gameObject1.SetActive(false);
-                num1 += 1;
-            }
-            InteractableShadyGuy.currentlyInteracting = null;
-            Action<InteractableShadyGuy> action11 = InteractableShadyGuy.A_ShadyGuyDone;
-            if (action11 == null)
-            {
-                return;
-            }
-            action11.Invoke(this);
-            return;
-            L_1804cd7b4:
-            throw new IndexOutOfRangeException();
+            gameObject.SetActive(false);
         }
+        InteractableShadyGuy.currentlyInteracting = null;
+        Action<InteractableShadyGuy> action = InteractableShadyGuy.A_ShadyGuyDone;
+        if (action != null) action(this);
     }
     // RVA: 0x4CCFE0 VA: 0x1804CCFE0
     public void Disappear()
     {
-        GameObject gameObject1 = this.gameObject;
-        if (gameObject1 != null)
-        {
-            Transform transform1 = gameObject1.transform;
-            if (transform1 != null)
-            {
-                Transform transform2 = (Transform)(((Transform)(object)(transform1)).parent);
-                if (transform2 != null)
-                {
-                    object obj9;
-                    GameObject gameObject2 = transform2.gameObject;
-                    RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                    UnityEngine.Object.Destroy(gameObject2);
-                    if (this.smokeFx == null)
-                    {
-                        obj9 = this.smokeFx;
-                    }
-                    else
-                    {
-                        Transform transform3 = this.smokeFx.transform;
-                        if (transform3 != null)
-                        {
-                            global::WebPort.Raw.SetParent(transform3, null);
-                            GameObject gameObject3 = this.smokeFx;
-                            if (gameObject3 != null)
-                            {
-                                AudioSource audioSource1 = gameObject3.GetComponent<AudioSource>();
-                                if (audioSource1 != null)
-                                {
-                                    audioSource1.enabled = true;
-                                    if (this.smokeFx == null)
-                                    {
-                                        obj9 = this.smokeFx;
-                                    }
-                                    else
-                                    {
-                                        this.smokeFx.SetActive(true);
-                                        GameObject gameObject4 = this.smokeFx;
-                                        if (gameObject4 != null)
-                                        {
-                                            DestroyObject destroyObject1 = gameObject4.AddComponent<DestroyObject>();
-                                            if (destroyObject1 != null)
-                                            {
-                                                destroyObject1.time = 2.0f;
-                                                RuntimeHelpers.RunClassConstructor(typeof(EffectManager).TypeHandle);
-                                                EffectManager effectManager1 = EffectManager.Instance;
-                                                string text1 = LocalizationUtility.GetLocalizedString("Game_Interactables", "SHADY_GUY_LEAVE");
-                                                if (this.hideAfterPurchase == null)
-                                                {
-                                                    obj9 = this.hideAfterPurchase;
-                                                }
-                                                else
-                                                {
-                                                    if (unchecked((uint)(this.hideAfterPurchase.Length)) <= 1)
-                                                    {
-                                                        throw new IndexOutOfRangeException();
-                                                    }
-                                                    GameObject gameObject5 = this.hideAfterPurchase[0x1];
-                                                    if (gameObject5 != null)
-                                                    {
-                                                        Transform transform4 = gameObject5.transform;
-                                                        if (transform4 != null)
-                                                        {
-                                                            Vector3 vector31 = transform4.position;
-                                                            if (effectManager1 == null)
-                                                            {
-                                                                float real1 = vector31.z;
-                                                                float real2 = vector31.y;
-                                                                float real3 = vector31.x;
-                                                            }
-                                                            else
-                                                            {
-                                                                Color color1 = Color.white;
-                                                                float real4 = vector31.z;
-                                                                float real5 = vector31.x;
-                                                                float real6 = vector31.y;
-                                                                float real7 = vector31.z;
-                                                                float real8 = vector31.x;
-                                                                float real9 = vector31.y;
-                                                                effectManager1.PopupText(text1, color1, new Vector3 { x = real5, y = real6, z = real7 }, 22);
-                                                                return;
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        throw new NullReferenceException();
+        UnityEngine.Object.Destroy(this.transform.parent.gameObject);
+        this.smokeFx.transform.SetParent(null);
+        this.smokeFx.GetComponent<AudioSource>().enabled = true;
+        this.smokeFx.SetActive(true);
+        DestroyObject destroyObject = this.smokeFx.AddComponent<DestroyObject>();
+        destroyObject.time = 2f;
+        EffectManager.Instance.PopupText(
+            LocalizationUtility.GetLocalizedString("Game_Interactables", "SHADY_GUY_LEAVE"),
+            Color.white,
+            this.hideAfterPurchase[1].transform.position,
+            22);
     }
     // RVA: 0x4CCFD0 VA: 0x1804CCFD0 Slot: 7
     public override bool CanInteract()

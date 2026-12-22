@@ -1,3 +1,12 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text;
+using Rewired.Utils.Libraries.TinyJson;
+using TMPro;
+using UnityEngine;
+using UnityEngine.TextCore;
+using UnityEngine.UI;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5277
 
@@ -33,8 +42,16 @@ namespace Rewired.Internal
             }
         }
         // RVA: 0x3A1360 VA: 0x1803A1360
-        public static unsafe IControllerTemplate Create(Guid typeGuid, object payload)
-{ global::WebPort.NotPorted.Hit("Rewired.Internal.ControllerTemplateFactory.Create(Guid,object)"); return default; }
+        public static IControllerTemplate Create(Guid typeGuid, object payload)
+        {
+            if (typeGuid == GamepadTemplate.typeGuid) return new GamepadTemplate(payload);
+            if (typeGuid == RacingWheelTemplate.typeGuid) return new RacingWheelTemplate(payload);
+            if (typeGuid == HOTASTemplate.typeGuid) return new HOTASTemplate(payload);
+            if (typeGuid == FlightYokeTemplate.typeGuid) return new FlightYokeTemplate(payload);
+            if (typeGuid == FlightPedalsTemplate.typeGuid) return new FlightPedalsTemplate(payload);
+            if (typeGuid == SixDofControllerTemplate.typeGuid) return new SixDofControllerTemplate(payload);
+            return null;
+        }
         // RVA: 0x3A16D0 VA: 0x1803A16D0
         static ControllerTemplateFactory()
         {

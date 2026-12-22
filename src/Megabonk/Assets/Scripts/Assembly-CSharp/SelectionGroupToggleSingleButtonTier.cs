@@ -25,6 +25,7 @@ using Assets.Scripts.UI;
 using Assets.Scripts.UI.Localization;
 using Assets.Scripts.UI.Mouse;
 using Assets.Scripts.Utility;
+using Assets.Scripts.Actors.Player;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5109
 
@@ -57,92 +58,16 @@ public partial class SelectionGroupToggleSingleButtonTier : SelectionGroupToggle
     // RVA: 0x372700 VA: 0x180372700 Slot: 7
     public override void OnClick()
     {
-        unsafe
+        if (this.alert == null || !this.alert.activeSelf) return;
+        MapProgress progress;
+        SaveManager save = SaveManager.__field_Instance;
+        if (save != null && save.progression != null && save.progression.menuMeta != null && this.runConfig != null && this.runConfig.mapData != null
+            && save.progression.menuMeta.mapsProgress.TryGetValue(this.runConfig.mapData.eMap, out progress)
+            && progress != null && progress.tierNotifications != null)
         {
-            object obj3;
-            if (this.alert == null)
-            {
-                obj3 = this.alert;
-            }
-            else
-            {
-                if (!(this.alert.activeSelf))
-                {
-                    return;
-                }
-                RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-                SaveManager saveManager1 = SaveManager.__field_Instance;
-                if (saveManager1 != null)
-                {
-                    object obj5;
-                    if (saveManager1.progression == null)
-                    {
-                        obj5 = saveManager1.progression;
-                    }
-                    else
-                    {
-                        MapData mapData1;
-                        MenuMeta menuMeta1 = saveManager1.progression.menuMeta;
-                        if (menuMeta1 == null)
-                        {
-                            obj5 = saveManager1.progression;
-                        }
-                        else if (this.runConfig == null)
-                        {
-                            obj5 = this.runConfig;
-                        }
-                        else if (this.runConfig.mapData == null)
-                        {
-                            obj5 = this.runConfig;
-                            mapData1 = this.runConfig.mapData;
-                        }
-                        else if (menuMeta1.mapsProgress == null)
-                        {
-                            obj5 = this.runConfig;
-                            obj3 = menuMeta1.mapsProgress;
-                            mapData1 = this.runConfig.mapData;
-                        }
-                        else
-                        {
-                            var obj8 = menuMeta1.mapsProgress[this.runConfig.mapData.eMap];
-                            if (obj8 != null)
-                            {
-                                object obj10;
-                                Transform transform1 = this.transform;
-                                if (transform1 == null)
-                                {
-                                    obj10 = obj8.tierNotifications;
-                                }
-                                else
-                                {
-                                    int num1 = transform1.GetSiblingIndex();
-                                    if (obj8.tierNotifications == null)
-                                    {
-                                        obj10 = obj8.tierNotifications;
-                                    }
-                                    else
-                                    {
-                                        bool flag2 = (obj8.tierNotifications).Remove(num1);
-                                        if (this.alert == null)
-                                        {
-                                            obj3 = this.alert;
-                                            obj10 = obj8.tierNotifications;
-                                        }
-                                        else
-                                        {
-                                            this.alert.SetActive(false);
-                                            var obj11 = obj8.tierNotifications;
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            throw new NullReferenceException();
+            progress.tierNotifications.Remove(this.transform.GetSiblingIndex());
         }
+        this.alert.SetActive(false);
     }
     // RVA: 0x3726A0 VA: 0x1803726A0
     public SelectionGroupToggleSingleButtonTier() : base()

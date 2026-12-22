@@ -1,9 +1,11 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Batch-mode WebGL builder for the browser port.
@@ -29,8 +31,10 @@ public static class WebPortBuild
         PlayerSettings.WebGL.initialMemorySize = 2048;
         PlayerSettings.WebGL.maximumMemorySize = 4096;
         PlayerSettings.WebGL.memoryGrowthMode = WebGLMemoryGrowthMode.Geometric;
-        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
-        PlayerSettings.WebGL.decompressionFallback = false;
+        // Gzip + JS decompression fallback: GitHub Pages cannot send Content-Encoding, and the raw
+        // data/wasm files are over GitHub's 100 MB per-file limit. The loader decompresses in JS.
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+        PlayerSettings.WebGL.decompressionFallback = true;
         PlayerSettings.WebGL.template = TemplateName;
         PlayerSettings.WebGL.dataCaching = true;
         PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.FullWithStacktrace;
@@ -55,6 +59,40 @@ public static class WebPortBuild
         // its .meta in tools/exclude-plugins (see docs/PORT_PLAN.md).
         AssetDatabase.Refresh();
         ConfigureSpeed(Environment.GetCommandLineArgs().Contains("-webglFast"));
+        ConfigureInstancingStripping();
+    }
+
+    /// <summary>
+    /// Shader variant stripping is separate from managed stripping. GraphicsSettings "Instancing
+    /// Variants" is Strip Unused (0) in the shipped project: a shader's INSTANCING_ON variants are
+    /// dropped unless a material included in the build uses that shader with GPU instancing enabled.
+    /// GrassChunkManager.RenderGrass switches material.enableInstancing on at runtime, which the
+    /// build-time analysis cannot see, so keep every instancing variant (2 = Keep All). The mapping
+    /// is 0 = Strip Unused, 1 = Strip All, 2 = Keep All (com.unity.scriptablebuildpipeline
+    /// GraphicsSettingsApi.cs maps m_ForceInstancingStrip to 1 and m_ForceInstancingKeep to 2).
+    /// </summary>
+    private static void ConfigureInstancingStripping()
+    {
+        var getGraphicsSettings = typeof(GraphicsSettings).GetMethod("GetGraphicsSettings", BindingFlags.Static | BindingFlags.NonPublic);
+        UnityEngine.Object graphicsSettings = getGraphicsSettings?.Invoke(null, null) as UnityEngine.Object;
+        if (graphicsSettings == null)
+            graphicsSettings = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset").FirstOrDefault();
+        if (graphicsSettings == null)
+        {
+            Debug.LogWarning("[WebPortBuild] GraphicsSettings not found; INSTANCING_ON variants may be stripped");
+            return;
+        }
+        var settings = new SerializedObject(graphicsSettings);
+        var instancing = settings.FindProperty("m_InstancingStripping");
+        if (instancing == null)
+        {
+            Debug.LogWarning("[WebPortBuild] m_InstancingStripping not found; INSTANCING_ON variants may be stripped");
+            return;
+        }
+        int before = instancing.intValue;
+        instancing.intValue = 2;   // Keep All
+        settings.ApplyModifiedPropertiesWithoutUndo();
+        Debug.Log($"[WebPortBuild] instancing shader stripping {before} -> {instancing.intValue} (Keep All)");
     }
 
     /// <summary>-webglFast: quick to build, slow to run, with function names in stack traces. For testing only.</summary>

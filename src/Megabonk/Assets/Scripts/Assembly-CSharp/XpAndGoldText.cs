@@ -1,3 +1,8 @@
+using System.Collections.Generic;
+using UnityEngine.UI;
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Inventory__Items__Pickups;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4973
 
@@ -21,72 +26,20 @@ public partial class XpAndGoldText : MonoBehaviour
     // RVA: 0x5471D0 VA: 0x1805471D0
     public void Add(int amount)
     {
-        if (amount < 0)
+        if (amount < 0) return;
+        if (!this.gameObject.activeInHierarchy)
         {
-            return;
-        }
-        GameObject gameObject1 = this.gameObject;
-        if (gameObject1 != null)
-        {
-            goto L_180547370;
-        }
-        L_18054736f:
-        throw new NullReferenceException();
-        L_180547370:
-        if (!(gameObject1.activeInHierarchy))
-        {
-            GameObject gameObject2 = this.gameObject;
-            if (gameObject2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            gameObject2.SetActive(true);
+            this.gameObject.SetActive(true);
             this.amount = 0;
         }
-        Transform transform1 = this.transform;
-        if (transform1 == null)
+        Vector3 scale = this.transform.localScale;
+        if (scale.x < 2f)
         {
-            throw new NullReferenceException();
+            this.transform.localScale = new Vector3(scale.x * 1.3f, scale.y * 1.3f, scale.z * 1.3f);
         }
-        Vector3 vector31 = transform1.localScale;
-        if ((2.0f > vector31.x) == false)
-        {
-            float real1 = vector31.z;
-            float real2 = vector31.y;
-            float real3 = vector31.x;
-        }
-        else
-        {
-            float real4 = vector31.z;
-            float real5 = vector31.y;
-            float real6 = vector31.x;
-            Transform transform2 = this.transform;
-            if (transform2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            Vector3 vector32 = transform2.localScale;
-            float real7 = vector32.x * 1.3f;
-            float real8 = vector32.z * 1.3f;
-            float real9 = vector32.y * 1.3f;
-            float real10 = vector32.x;
-            float real11 = vector32.y;
-            float real12 = vector32.z;
-            transform2.localScale = new Vector3 { x = real7, y = real9, z = real8 };
-        }
-        this.amount = this.amount + amount;
-        string text1 = this.prefix;
-        TextMeshProUGUI textMeshProUgui1 = this.text;
-        string text2 = this.amount.ToString();
-        string text3 = string.Concat(text1, text2);
-        if (textMeshProUgui1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        textMeshProUgui1.text = text3;
-        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-        float real13 = MyTime.time + this.timeToFade;
-        this.startFadeTime = real13;
+        this.amount += amount;
+        this.text.text = this.prefix + this.amount.ToString();
+        this.startFadeTime = MyTime.time + this.timeToFade;
     }
     // RVA: 0x547380 VA: 0x180547380
     public void Update()

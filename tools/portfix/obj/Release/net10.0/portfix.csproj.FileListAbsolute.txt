@@ -42,3 +42,4 @@ C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\portfix\obj\Release
 C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\portfix\obj\Release\net10.0\portfix.pdb
 C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\portfix\obj\Release\net10.0\portfix.genruntimeconfig.cache
 C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\portfix\obj\Release\net10.0\ref\portfix.dll
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\portfix\obj\Release\net10.0\portfix.sourcelink.json

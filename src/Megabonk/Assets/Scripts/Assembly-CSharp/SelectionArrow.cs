@@ -25,6 +25,7 @@ using Assets.Scripts.UI;
 using Assets.Scripts.UI.Localization;
 using Assets.Scripts.UI.Mouse;
 using Assets.Scripts.Utility;
+using Assets.Scripts.Actors.Player;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5104
 
@@ -241,94 +242,26 @@ public partial class SelectionArrow : MonoBehaviour
     // RVA: 0x5787F0 VA: 0x1805787F0
     public void OnButtonHover(RectTransform button)
     {
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (button == null)
-        {
-            return;
-        }
+        if (button == null) return;
         this.selectedRect = button;
         this.UpdatePosition();
-        if (this.rectTransform == null)
-        {
-            throw new NullReferenceException();
-        }
+        if (this.rectTransform == null) return;
         this.rectTransform.sizeDelta = this.newSize;
     }
     // RVA: 0x578C40 VA: 0x180578C40
     public void UpdatePosition()
     {
-        unsafe
-        {
-            RectTransform rectTransform2;
-            RectTransform rectTransform1 = this.selectedRect;
-            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-            if (rectTransform1 == null)
-            {
-                return;
-            }
-            if (this.selectedRect == null)
-            {
-                rectTransform2 = this.selectedRect;
-            }
-            else
-            {
-                Vector2 vector21 = this.selectedRect.sizeDelta;
-                Vector2 vector22 = vector21;
-                if (this.selectedRect == null)
-                {
-                    RectTransform rectTransform3 = this.selectedRect;
-                }
-                else
-                {
-                    Vector3 vector31 = this.selectedRect.localScale;
-                    RectTransform rectTransform4 = this.selectedRect;
-                    float real1 = vector31.x * vector22.y + this.sizeOffset;
-                    float real2 = vector31.x * vector21.x + this.sizeOffset;
-                    this.newSize.y = real1;
-                    this.newSize.x = real2;
-                    if (rectTransform4 == null)
-                    {
-                        var obj12 = vector31.z;
-                        float real3 = vector31.y;
-                        float real4 = vector31.x;
-                    }
-                    else
-                    {
-                        float real5 = vector31.z;
-                        float real6 = vector31.y;
-                        float real7 = vector31.x;
-                        Rect rect1 = rectTransform4.rect;
-                        float num1 = 0;
-                        float real8 = rect1.width * 0.5f + rect1.xMin;
-                        float real9 = rect1.height * 0.5f + rect1.yMin;
-                        float real11 = rect1.xMin;
-                        float real12 = rect1.yMin;
-                        float real13 = rect1.width;
-                        float real14 = rect1.height;
-                        Vector3 vector32 = rectTransform4.TransformPoint(new Vector3 { x = real8, y = real9, z = 0.0f });
-                        if (this.rectTransform == null)
-                        {
-                            float real15 = vector32.z;
-                            float real16 = vector32.y;
-                            float real17 = vector32.x;
-                            rectTransform2 = this.rectTransform;
-                        }
-                        else
-                        {
-                            num1 = vector32.z;
-                            float real18 = vector32.z;
-                            float real19 = vector32.y;
-                            float real20 = vector32.x;
-                            float real21 = vector32.x;
-                            float real22 = vector32.y;
-                            this.rectTransform.position = new Vector3 { x = real20, y = real19, z = real18 };
-                            return;
-                        }
-                    }
-                }
-            }
-            throw new NullReferenceException();
-        }
+        if (this.selectedRect == null) return;
+        Vector2 size = this.selectedRect.sizeDelta;
+        Vector3 scale = this.selectedRect.localScale;
+        // the asm writes newSize.y first, then newSize.x, both scaled by localScale.x
+        this.newSize.y = scale.x * size.y + this.sizeOffset;
+        this.newSize.x = scale.x * size.x + this.sizeOffset;
+        Rect rect = this.selectedRect.rect;
+        Vector3 center = new Vector3(rect.xMin + rect.width * 0.5f, rect.yMin + rect.height * 0.5f, 0f);
+        Vector3 world = this.selectedRect.TransformPoint(center);
+        if (this.rectTransform == null) return;
+        this.rectTransform.position = world;
     }
     // RVA: 0x578DA0 VA: 0x180578DA0
     public void Update()
@@ -343,87 +276,34 @@ public partial class SelectionArrow : MonoBehaviour
     // RVA: 0x578370 VA: 0x180578370
     public void CheckVisibility()
     {
-        Image image1 = this.renderer;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (image1 == null)
+        if (this.renderer == null) return;
+        if (this.selectedRect == null)
         {
+            if (this.renderer.enabled) this.renderer.enabled = false;
             return;
         }
-        RectTransform rectTransform1 = this.selectedRect;
-        if (!(rectTransform1 == null))
-        {
-            RectTransform rectTransform2 = this.selectedRect;
-            if (!(rectTransform2 != null))
-            {
-                return;
-            }
-            if (this.renderer != null)
-            {
-                if (this.renderer.enabled)
-                {
-                    return;
-                }
-                if (this.renderer != null)
-                {
-                    this.renderer.enabled = true; return;
-                }
-            }
-        }
-        else if (this.renderer == null)
-        {
-        }
-        else
-        {
-            if (!(this.renderer.enabled))
-            {
-                var obj6 = this.selectedRect;
-                if (!(obj6 != null))
-                {
-                    return;
-                }
-                if (this.renderer != null)
-                {
-                    if (this.renderer.enabled)
-                    {
-                        return;
-                    }
-                    if (this.renderer != null)
-                    {
-                        this.renderer.enabled = true; return;
-                    }
-                }
-            }
-            else if (this.renderer == null)
-            {
-            }
-            else
-            {
-                this.renderer.enabled = false;
-                return;
-            }
-        }
-        throw new NullReferenceException();
+        if (!this.renderer.enabled) this.renderer.enabled = true;
     }
     // RVA: 0x578BE0 VA: 0x180578BE0
     public void Refresh()
     {
-        this.OnButtonHover(this.selectedRect); return;
+        this.OnButtonHover(this.selectedRect);
     }
     // RVA: 0x578520 VA: 0x180578520
     public void Hide()
     {
         this.selectedRect = null;
-        this.CheckVisibility(); return;
+        this.CheckVisibility();
     }
     // RVA: 0x578BE0 VA: 0x180578BE0
     public void OnResolutionChanged(int i)
     {
-        this.OnButtonHover(this.selectedRect); return;
+        this.OnButtonHover(this.selectedRect);
     }
     // RVA: 0x578BE0 VA: 0x180578BE0
     public void OnWindowOpened(Window window)
     {
-        this.OnButtonHover(this.selectedRect); return;
+        this.OnButtonHover(this.selectedRect);
     }
     // RVA: 0x578EE0 VA: 0x180578EE0
     public SelectionArrow() : base()

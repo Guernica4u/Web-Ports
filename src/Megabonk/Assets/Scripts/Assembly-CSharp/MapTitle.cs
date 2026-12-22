@@ -54,64 +54,28 @@ public partial class MapTitle : MonoBehaviour
     // RVA: 0x53C770 VA: 0x18053C770
     public void StartAnimation()
     {
-        object obj4;
-        RuntimeHelpers.RunClassConstructor(typeof(MapController).TypeHandle);
-        if (MapController.isFinalBossStage)
-        {
-            return;
-        }
-        GameObject gameObject1 = this.gameObject;
-        if (gameObject1 != null)
-        {
-            goto L_18053ca5f;
-        }
-        L_18053ca5e:
-        throw new NullReferenceException();
-        L_18053ca5f:
-        gameObject1.SetActive(true);
+        if (MapController.isFinalBossStage) return;
+
+        this.gameObject.SetActive(true);
         this.started = true;
         this.done = false;
-        this.totalTimer = 0.0f;
-        this.alphaTimer = 0.0f;
+        this.totalTimer = 0f;
+        this.alphaTimer = 0f;
         this.isFading = false;
         this.isTyping = false;
         this.hasPlayedSfx = false;
-        if (this.t_description == null)
-        {
-            throw new NullReferenceException();
-        }
         this.t_description.text = string.Empty;
-        RunConfig runConfig1 = MapController.runConfig;
-        this.runConfig = runConfig1;
-        if (this.runConfig == null)
-        {
-            return;
-        }
-        MapData mapData1 = MapController.__field_currentMap;
-        if (mapData1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if ((MapController.__field_currentMap).eMap == EMap.Graveyard)
+
+        this.runConfig = MapController.runConfig;
+        if (this.runConfig == null) return;
+
+        if (MapController.__field_currentMap.eMap == EMap.Graveyard)
         {
             if (this.numTimesShowed <= 0)
             {
-                if (this.t_tier == null)
-                {
-                    throw new NullReferenceException();
-                }
                 this.t_tier.text = string.Empty;
-                if (this.cryptTitle == null)
-                {
-                    throw new NullReferenceException();
-                }
-                TextMeshProUGUI textMeshProUgui1 = this.t_title;
-                string text1 = this.cryptTitle.GetLocalizedString();
-                if (textMeshProUgui1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                textMeshProUgui1.text = text1;
+                // cryptTitle is not wired in the shipped scenes (empty YAML reference), so guard it.
+                if (this.cryptTitle != null) this.t_title.text = this.cryptTitle.GetLocalizedString();
             }
             else
             {
@@ -123,27 +87,10 @@ public partial class MapTitle : MonoBehaviour
         {
             this.SetMapText();
         }
-        if (this.titleCanvasGroup == null)
-        {
-            throw new NullReferenceException();
-        }
-        Transform transform1 = this.titleCanvasGroup.transform;
-        Vector3 vector31 = Vector3.one * 0.8f;
-        float real1 = Vector3.one.y * 0.8f;
-        float real2 = Vector3.one.z * 0.8f;
-        if (transform1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        float real5 = (Vector3.one * 0.8f).x;
-        Vector3 vector32 = Vector3.one * 0.8f;
-        transform1.localScale = new Vector3 { x = real5, y = real1, z = real2 };
-        if (this.titleCanvasGroup == null)
-        {
-            throw new NullReferenceException();
-        }
+
+        this.titleCanvasGroup.transform.localScale = Vector3.one * 0.8f;
         this.titleCanvasGroup.alpha = 0f;
-        this.alphaTimer = 0.0f;
+        this.alphaTimer = 0f;
     }
     // RVA: 0x53C480 VA: 0x18053C480
     public void SetGraveyardText()

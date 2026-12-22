@@ -264,172 +264,44 @@ namespace Assets.Scripts.Saves___Serialization.Progression.Challenges
         // RVA: 0x3FEBA0 VA: 0x1803FEBA0
         public static ChallengeData GetCurrentChallenge()
         {
-            RuntimeHelpers.RunClassConstructor(typeof(MapController).TypeHandle);
-            if (MapController.runConfig == null)
-            {
-                return null;
-            }
-            RunConfig runConfig1 = MapController.runConfig;
-            if (runConfig1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            return runConfig1.challenge;
+            if (global::Assets.Scripts.Managers.MapController.runConfig == null) return null;
+            return global::Assets.Scripts.Managers.MapController.runConfig.challenge;
         }
         // RVA: 0x4005E0 VA: 0x1804005E0
         public static void Tick()
         {
-            RuntimeHelpers.RunClassConstructor(typeof(ChallengesTracker).TypeHandle);
-            if (ChallengesTracker.challengeModifiers == null)
-            {
-                return;
-            }
-            ChallengeModifier[] challengeModifierArray1 = ChallengesTracker.challengeModifiers;
-            if (challengeModifierArray1 != null)
-            {
-                goto L_1804006d3;
-            }
-            L_1804006d2:
-            throw new NullReferenceException();
-            L_1804006d3:
-            if (unchecked((long)(uint)(ChallengesTracker.challengeModifiers.Length)) != 0)
-            {
-                ChallengeModifier[] challengeModifierArray2 = ChallengesTracker.challengeModifiers;
-                if (challengeModifierArray2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                int num1 = 0;
-                ChallengeModifier[] challengeModifierArray3 = challengeModifierArray2;
-                while (!(num1 >= challengeModifierArray3.Length))
-                {
-                    if (unchecked((uint)(num1)) >= unchecked((uint)(challengeModifierArray3.Length)))
-                    {
-                        throw new IndexOutOfRangeException();
-                    }
-                    ChallengeModifier challengeModifier1 = challengeModifierArray3[unchecked((long)(int)(num1))];
-                    if (challengeModifier1 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    challengeModifier1.Tick();
-                    num1 += 1;
-                }
-            }
-            return;
-            L_1804006cc:
-            throw new IndexOutOfRangeException();
+            if (ChallengesTracker.challengeModifiers == null) return;
+            foreach (ChallengeModifier modifier in ChallengesTracker.challengeModifiers) modifier.Tick();
         }
         // RVA: 0x3FE340 VA: 0x1803FE340
         public static void CleanupChallengeModifiers()
         {
-            RuntimeHelpers.RunClassConstructor(typeof(ChallengesTracker).TypeHandle);
             if (ChallengesTracker.challengeModifiers != null)
             {
-                goto L_1803fe517;
+                foreach (ChallengeModifier modifier in ChallengesTracker.challengeModifiers) modifier.Cleanup();
+                ChallengesTracker.challengeModifiers = null;
             }
-            L_1803fe45d:
-            ChallengeWinCondition challengeWinCondition1 = ChallengesTracker.winCondition;
-            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-            if (challengeWinCondition1 != null)
+            if (ChallengesTracker.winCondition != null)
             {
-                goto L_1803fe519;
+                ChallengesTracker.winCondition.Cleanup();
+                ChallengesTracker.winCondition = null;
             }
-            return;
-            L_1803fe519:
-            ChallengeWinCondition challengeWinCondition2 = ChallengesTracker.winCondition;
-            if (challengeWinCondition2 != null)
-            {
-                goto L_1803fe51b;
-            }
-            L_1803fe510:
-            throw new NullReferenceException();
-            L_1803fe51b:
-            challengeWinCondition2.Cleanup();
-            ChallengesTracker.winCondition = null;
-            return;
-            throw new IndexOutOfRangeException();
-            L_1803fe517:
-            ChallengeModifier[] challengeModifierArray1 = ChallengesTracker.challengeModifiers;
-            if (challengeModifierArray1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            int num1 = 0;
-            ChallengeModifier[] challengeModifierArray2 = challengeModifierArray1;
-            while (!(num1 >= challengeModifierArray2.Length))
-            {
-                if (unchecked((uint)(num1)) >= unchecked((uint)(challengeModifierArray2.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                ChallengeModifier challengeModifier1 = challengeModifierArray2[unchecked((long)(int)(num1))];
-                if (challengeModifier1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                challengeModifier1.Cleanup();
-                num1 += 1;
-            }
-            ChallengesTracker.challengeModifiers = null;
-            goto L_1803fe45d;
-            L_1803fe518:
-            L_1803fe516:
-            throw new IndexOutOfRangeException();
         }
         // RVA: 0x3FE990 VA: 0x1803FE990
         public static void CompleteChallenge()
         {
-            RuntimeHelpers.RunClassConstructor(typeof(MapController).TypeHandle);
-            RunConfig runConfig1 = MapController.runConfig;
-            if (runConfig1 != null)
-            {
-                ChallengeData challengeData1 = runConfig1.challenge;
-                RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                if (challengeData1 == null)
-                {
-                    return;
-                }
-                RunConfig runConfig2 = MapController.runConfig;
-                if (runConfig2 != null)
-                {
-                    if (runConfig2.challenge == null)
-                    {
-                        var obj6 = runConfig2.challenge;
-                    }
-                    else
-                    {
-                        string text1 = runConfig2.challenge.internalName;
-                        RuntimeHelpers.RunClassConstructor(typeof(MyAchievements).TypeHandle);
-                        bool flag2 = MyAchievements.TryUnlock(text1);
-                        RuntimeHelpers.RunClassConstructor(typeof(ChallengesTracker).TypeHandle);
-                        Action<ChallengeData> action11 = ChallengesTracker.A_ChallengeCompleted;
-                        if (action11 == null)
-                        {
-                            return;
-                        }
-                        Action<ChallengeData> action12 = ChallengesTracker.A_ChallengeCompleted;
-                        RunConfig runConfig3 = MapController.runConfig;
-                        if (runConfig3 != null)
-                        {
-                            action12.Invoke(runConfig3.challenge);
-                            return;
-                        }
-                    }
-                }
-            }
-            throw new NullReferenceException();
+            global::Assets.Scripts.Game.Other.RunConfig runConfig = global::Assets.Scripts.Managers.MapController.runConfig;
+            if (runConfig == null) throw new NullReferenceException();
+            if (runConfig.challenge == null) return;
+            global::Assets.Scripts.Saves___Serialization.Progression.Unlocks.MyAchievements.TryUnlock(runConfig.challenge.internalName);
+            Action<ChallengeData> action = ChallengesTracker.A_ChallengeCompleted;
+            if (action == null) return;
+            action(global::Assets.Scripts.Managers.MapController.runConfig.challenge);
         }
         // RVA: 0x3FEC30 VA: 0x1803FEC30
         public static bool HasChallengeModifier(string internalName)
         {
-            RuntimeHelpers.RunClassConstructor(typeof(ChallengesTracker).TypeHandle);
-            HashSet<string> hashSet11 = ChallengesTracker.modifierNames;
-            if (hashSet11 == null)
-            {
-                throw new NullReferenceException();
-            }
-            return hashSet11.Contains(internalName);
+            return ChallengesTracker.modifierNames.Contains(internalName);
         }
         // RVA: 0x3FEB30 VA: 0x1803FEB30
         public static List<string> GetChallengeModifiers()

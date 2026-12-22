@@ -1,4 +1,17 @@
-
+using UnityEngine.UI;
+using TMPro;
+using Assets.Scripts.Inventory__Items__Pickups.Weapons;
+using Assets.Scripts.Inventory__Items__Pickups.Upgrades;
+using Assets.Scripts.Saves___Serialization.Progression;
+using Assets.Scripts.Saves___Serialization.SaveFiles;
+using Assets.Scripts.UI;
+using Assets.Scripts.UI.HUD;
+using Assets.Scripts.UI.InGame.Levelup;
+using Assets.Scripts.UI.Localization;
+using Assets.Scripts.UI.Menu.Windows;
+using Assets.Scripts._Data;
+using Assets.Scripts._Data.ShopItems;
+using Assets.Scripts._Data.Tomes;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4839
 
@@ -1000,53 +1013,9 @@ public partial class EffectManager : MonoBehaviour
     // RVA: 0x4FB490 VA: 0x1804FB490
     public void BanishItem(UnlockableBase unlockable)
     {
-        GameObject gameObject1 = this.banishFx;
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        if (myPlayer1 != null)
-        {
-            Transform transform1 = myPlayer1.transform;
-            if (transform1 != null)
-            {
-                Vector3 vector31 = transform1.position;
-                MyPlayer myPlayer2 = MyPlayer.Instance;
-                if (myPlayer2 == null)
-                {
-                    float real1 = vector31.y;
-                    float real2 = vector31.x;
-                    float real3 = vector31.z;
-                }
-                else
-                {
-                    float real4 = vector31.y;
-                    float real5 = vector31.x;
-                    float real6 = vector31.z;
-                    Transform transform2 = myPlayer2.transform;
-                    if (transform2 != null)
-                    {
-                        vector31 = transform2.up;
-                        float real7 = vector31.y;
-                        float real8 = vector31.x;
-                        float real9 = vector31.z;
-                        float real10 = vector31.x * 1.5f + real5;
-                        float real11 = vector31.y * 1.5f + real4;
-                        float real12 = vector31.z * 1.5f + real6;
-                        Quaternion quaternion1 = Quaternion.identity;
-                        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                        GameObject gameObject2 = UnityEngine.Object.Instantiate<GameObject>(gameObject1, new Vector3 { x = real10, y = real11, z = real12 }, quaternion1);
-                        if (gameObject2 != null)
-                        {
-                            BanishItem banishItem1 = gameObject2.GetComponent<BanishItem>();
-                            if (banishItem1 != null)
-                            {
-                                banishItem1.Set(unlockable); return;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        throw new NullReferenceException();
+        GameObject gameObject = UnityEngine.Object.Instantiate<GameObject>(this.banishFx,
+            MyPlayer.Instance.transform.position + MyPlayer.Instance.transform.up * 1.5f, Quaternion.identity);
+        gameObject.GetComponent<BanishItem>().Set(unlockable);
     }
     // RVA: 0x501AF0 VA: 0x180501AF0
     public void SpawnRockets(int num, float damage, float procCoefficient, string damageSource)

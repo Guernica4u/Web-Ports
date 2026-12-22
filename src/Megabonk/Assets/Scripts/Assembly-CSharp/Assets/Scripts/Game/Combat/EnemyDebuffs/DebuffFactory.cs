@@ -1,11 +1,15 @@
+using System.Linq;
 using UnityEngine;
-using Actors.Enemies;
 using Assets.Scripts.Actors.Player;
 using Assets.Scripts.Game.Combat.EnemyDebuffs;
+using Assets.Scripts.Inventory__Items__Pickups;
+using Assets.Scripts.Inventory__Items__Pickups.Pickups;
+using Assets.Scripts.Inventory__Items__Pickups.Stats;
+using Assets.Scripts.Utility;
+using Actors.Enemies;
 using Assets.Scripts.Game.Spawning;
 using Assets.Scripts.Inventory.Stats;
 using Assets.Scripts.Saves___Serialization.Progression;
-using Assets.Scripts.Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5768
 
@@ -35,102 +39,19 @@ namespace Assets.Scripts.Game.Combat.EnemyDebuffs
         // RVA: 0x4A79C0 VA: 0x1804A79C0
         public static void Init()
         {
-            Action action1 = GameManager.A_StageStarted;
-            Action action2 = new Action(DebuffFactory.Reset);
-            Delegate delegate1 = Delegate.Combine(action1, action2);
-            if (delegate1 != null)
-            {
-                Action action = delegate1 as Action;
-                if (action == null)
-                {
-                    throw new InvalidCastException();
-                }
-                GameManager.A_StageStarted = action;
-                Action action3 = delegate1 as Action;
-                if (action3 == null)
-                {
-                    throw new InvalidCastException();
-                }
-            }
-            else
-            {
-                GameManager.A_StageStarted = null;
-            }
+            GameManager.A_StageStarted += Reset;
         }
         // RVA: 0x4A6E30 VA: 0x1804A6E30
         public static void Cleanup()
         {
-            Action action1 = GameManager.A_StageStarted;
-            Action action2 = new Action(DebuffFactory.Reset);
-            Delegate delegate1 = Delegate.Remove(action1, action2);
-            if (delegate1 != null)
-            {
-                Action action = delegate1 as Action;
-                if (action == null)
-                {
-                    throw new InvalidCastException();
-                }
-                GameManager.A_StageStarted = action;
-                Action action3 = delegate1 as Action;
-                if (action3 == null)
-                {
-                    throw new InvalidCastException();
-                }
-            }
-            else
-            {
-                GameManager.A_StageStarted = null;
-            }
+            GameManager.A_StageStarted -= Reset;
         }
         // RVA: 0x4A7B00 VA: 0x1804A7B00
         public static void Reset()
         {
-            RuntimeHelpers.RunClassConstructor(typeof(DebuffFactory).TypeHandle);
-            Dictionary<EDebuff, ObjectPool<EnemyDebuff>> dictionary21 = DebuffFactory.debuffPools;
-            if (dictionary21 != null)
-            {
-                var obj2 = (dictionary21.Values);
-                if (obj2 != null)
-                {
-                    long num1;
-                    var __e3478_0 = dictionary21.Values.GetEnumerator();
-                    ;
-                    ;
-                    num1 = 0;
-                    object obj7 = null;
-                    try
-                    {
-                        while (true)
-                        {
-                            if (!((bool)__e3478_0.MoveNext()))
-                            {
-                                break;
-                            }
-                            if (__e3478_0.Current == null)
-                            {
-                                throw new NullReferenceException();
-                            }
-                            __e3478_0.Current.Clear();
-                        }
-                    }
-                    catch (System.Exception __ex)
-                    {
-                        object obj8 = null;
-                        throw;
-                    }
-                    object obj9 = null;
-                    RuntimeHelpers.RunClassConstructor(typeof(DebuffFactory).TypeHandle);
-                    Dictionary<EDebuff, ObjectPool<EnemyDebuff>> dictionary22 = DebuffFactory.debuffPools;
-                    if (dictionary22 != null)
-                    {
-                        dictionary22.Clear();
-                        return;
-                    }
-                }
-            }
-            throw new NullReferenceException();
-            L_1804a7ca3:
-            throw new NullReferenceException();
+            foreach (ObjectPool<EnemyDebuff> pool in debuffPools.Values)
+                pool.Clear();
+            debuffPools.Clear();
         }
         // RVA: 0x4A7530 VA: 0x1804A7530
         public static EnemyDebuff GetDebuff(EDebuff eDebuff, Enemy enemy, DamageContainer dc, float duration, int stacks)

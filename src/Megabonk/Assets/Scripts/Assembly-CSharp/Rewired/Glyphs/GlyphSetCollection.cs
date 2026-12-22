@@ -61,37 +61,9 @@ namespace Rewired.Glyphs
         // RVA: 0x3A3450 VA: 0x1803A3450 Slot: 4
         public virtual IEnumerable<GlyphSet> IterateSetsRecursively()
         {
-            List<GlyphSetCollection> list11 = new List<GlyphSetCollection>();
-            if (list11 != null)
-            {
-                object obj4 = null;
-                global::WebPort.Raw.L(list11)._version += 1;
-                if (global::WebPort.Raw.L(list11)._items == null)
-                {
-                    object[] objectArray1 = global::WebPort.Raw.L(list11)._items;
-                }
-                else
-                {
-                    int num1 = global::WebPort.Raw.L(list11)._size;
-                    long num2 = unchecked((long)(int)(num1));
-                    if (unchecked((uint)(unchecked((int)(num2)))) < unchecked((uint)(global::WebPort.Raw.L(list11)._items.Length)))
-                    {
-                        global::WebPort.Raw.L(list11)._size = unchecked((int)(num2)) + 0x1;
-                        if (unchecked((uint)(unchecked((int)(num2)))) >= unchecked((uint)(global::WebPort.Raw.L(list11)._items.Length)))
-                        {
-                            throw new IndexOutOfRangeException();
-                        }
-                        global::WebPort.Raw.L(list11)._items[num2] = this;
-                    }
-                    else
-                    {
-                        list11.Add(this);
-                    }
-                    IEnumerable<GlyphSet> enumerable11 = this.IterateSetsRecursively(list11);
-                    return enumerable11;
-                }
-            }
-            throw new NullReferenceException();
+            List<GlyphSetCollection> processedCollections = new List<GlyphSetCollection>();
+            processedCollections.Add(this);
+            return this.IterateSetsRecursively(processedCollections);
         }
         // RVA: 0x3A33C0 VA: 0x1803A33C0 Slot: 5
         public virtual IEnumerable<GlyphSet> IterateSetsRecursively(List<GlyphSetCollection> processedCollections)

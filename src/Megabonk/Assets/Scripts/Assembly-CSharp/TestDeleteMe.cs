@@ -12,6 +12,8 @@ using Assets.Scripts.Utility;
 using Assets.Scripts._Data.MapsAndStages;
 using Rewired;
 using Steamworks;
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Inventory__Items__Pickups.Stats;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4920
 
@@ -46,176 +48,49 @@ public partial class TestDeleteMe : MonoBehaviour
     // RVA: 0x52B420 VA: 0x18052B420
     public void SetColorBleed()
     {
-        if (this.activeMaterials != null)
+        Material[] materials = this.activeMaterials;
+        if (materials == null) throw new NullReferenceException();
+        for (int i = 0; i < materials.Length; i++)
         {
-            goto L_18052b57a;
+            Material material = materials[i];
+            Pr2_SetIridescence(Properties.iridescence, material, Iridescence.On);
+            Pr2_SetColor(Properties.iridescenceColor, material, Color.red);
+            Pr2_SetRange(Properties.iridescenceSize, material, 0.18f);
         }
-        Material[] materialArray1 = this.activeMaterials;
-        L_18052b579:
-        throw new NullReferenceException();
-        L_18052b57a:
-        int num1 = 0;
-        Material[] materialArray2 = this.activeMaterials;
-        float real1 = 0.18f;
-        while (!(num1 >= materialArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(materialArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            Material material1 = materialArray2[unchecked((long)(int)(num1))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            EnumProperty<Iridescence> enumProperty11 = Properties.iridescence;
-            if (enumProperty11 == null)
-            {
-                throw new NullReferenceException();
-            }
-            enumProperty11.SetValue(material1, Iridescence.On);
-            ColorProperty colorProperty1 = Properties.iridescenceColor;
-            if (colorProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            Color color1 = Color.red;
-            colorProperty1.SetValue(material1, color1);
-            RangeProperty rangeProperty1 = Properties.iridescenceSize;
-            if (rangeProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            rangeProperty1.SetValue(material1, real1);
-            num1 += 1;
-        }
-        return;
-        L_18052b573:
-        throw new IndexOutOfRangeException();
     }
     // RVA: 0x52B6E0 VA: 0x18052B6E0
     public void SetNothing()
     {
-        if (this.activeMaterials != null)
-        {
-            goto L_18052b797;
-        }
-        Material[] materialArray1 = this.activeMaterials;
-        L_18052b796:
-        throw new NullReferenceException();
-        L_18052b797:
-        int num1 = 0;
-        Material[] materialArray2 = this.activeMaterials;
-        while (!(num1 >= materialArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(materialArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            Material material1 = materialArray2[unchecked((long)(int)(num1))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            EnumProperty<Iridescence> enumProperty11 = Properties.iridescence;
-            if (enumProperty11 == null)
-            {
-                throw new NullReferenceException();
-            }
-            enumProperty11.SetValue(material1, Iridescence.Off);
-            num1 += 1;
-        }
-        return;
-        L_18052b790:
-        throw new IndexOutOfRangeException();
+        Material[] materials = this.activeMaterials;
+        if (materials == null) throw new NullReferenceException();
+        for (int i = 0; i < materials.Length; i++)
+            Pr2_SetIridescence(Properties.iridescence, materials[i], Iridescence.Off);
     }
     // RVA: 0x52B580 VA: 0x18052B580
     public void SetColorFreeze()
     {
-        if (this.activeMaterials != null)
+        Material[] materials = this.activeMaterials;
+        if (materials == null) throw new NullReferenceException();
+        for (int i = 0; i < materials.Length; i++)
         {
-            goto L_18052b6cf;
+            Material material = materials[i];
+            Pr2_SetIridescence(Properties.iridescence, material, Iridescence.On);
+            Pr2_SetColor(Properties.iridescenceColor, material, this.colorFreeze);
+            Pr2_SetRange(Properties.iridescenceSize, material, 0.18f);
         }
-        Material[] materialArray1 = this.activeMaterials;
-        L_18052b6ce:
-        throw new NullReferenceException();
-        L_18052b6cf:
-        int num1 = 0;
-        Material[] materialArray2 = this.activeMaterials;
-        float real1 = 0.18f;
-        while (!(num1 >= materialArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(materialArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            Material material1 = materialArray2[unchecked((long)(int)(num1))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            EnumProperty<Iridescence> enumProperty11 = Properties.iridescence;
-            if (enumProperty11 == null)
-            {
-                throw new NullReferenceException();
-            }
-            enumProperty11.SetValue(material1, Iridescence.On);
-            ColorProperty colorProperty1 = Properties.iridescenceColor;
-            if (colorProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            Color color1 = this.colorFreeze;
-            colorProperty1.SetValue(material1, color1);
-            RangeProperty rangeProperty1 = Properties.iridescenceSize;
-            if (rangeProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            rangeProperty1.SetValue(material1, real1);
-            num1 += 1;
-        }
-        return;
-        L_18052b6c8:
-        throw new IndexOutOfRangeException();
     }
     // RVA: 0x52B7A0 VA: 0x18052B7A0
     public void SetPoison()
     {
-        if (this.activeMaterials != null)
+        Material[] materials = this.activeMaterials;
+        if (materials == null) throw new NullReferenceException();
+        for (int i = 0; i < materials.Length; i++)
         {
-            goto L_18052b8ef;
+            Material material = materials[i];
+            Pr2_SetIridescence(Properties.iridescence, material, Iridescence.On);
+            Pr2_SetColor(Properties.iridescenceColor, material, this.poisonColor);
+            Pr2_SetRange(Properties.iridescenceSize, material, 0.5f);
         }
-        Material[] materialArray1 = this.activeMaterials;
-        L_18052b8ee:
-        throw new NullReferenceException();
-        L_18052b8ef:
-        int num1 = 0;
-        Material[] materialArray2 = this.activeMaterials;
-        float real1 = 0.5f;
-        while (!(num1 >= materialArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(materialArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            Material material1 = materialArray2[unchecked((long)(int)(num1))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            EnumProperty<Iridescence> enumProperty11 = Properties.iridescence;
-            if (enumProperty11 == null)
-            {
-                throw new NullReferenceException();
-            }
-            enumProperty11.SetValue(material1, Iridescence.On);
-            ColorProperty colorProperty1 = Properties.iridescenceColor;
-            if (colorProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            Color color1 = this.poisonColor;
-            colorProperty1.SetValue(material1, color1);
-            RangeProperty rangeProperty1 = Properties.iridescenceSize;
-            if (rangeProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            rangeProperty1.SetValue(material1, real1);
-            num1 += 1;
-        }
-        return;
-        L_18052b8e8:
-        throw new IndexOutOfRangeException();
     }
     // RVA: 0x3321F0 VA: 0x1803321F0
     public TestDeleteMe() : base()

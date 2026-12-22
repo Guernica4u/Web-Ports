@@ -228,14 +228,6 @@ public partial class MapSelectionWindow
 }
 public partial class UiAnimation
 {
-    public void CrossFadeAndScaleIn(float time, EEasing easing = (EEasing)0)
-    {
-        if (!this.checkedChildren) { this.checkedChildren = true; this.subElements = this.GetComponentsInChildren<MaskableGraphic>(); }
-        foreach (MaskableGraphic g in this.subElements) g.CrossFadeAlpha(0f, 0f, true);
-        foreach (MaskableGraphic g in this.subElements) g.CrossFadeAlpha(1f, time, true);
-        this.Scale(0f, 0f, easing);
-        this.Scale(1f, time, easing);
-    }
     public void Update()
     {
         if (!(this.scaleTimer < 1f)) return;

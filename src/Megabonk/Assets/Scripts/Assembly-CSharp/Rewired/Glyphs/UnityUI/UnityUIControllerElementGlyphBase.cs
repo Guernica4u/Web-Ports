@@ -1,3 +1,11 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text;
+using Rewired;
+using Rewired.Utils.Libraries.TinyJson;
+using TMPro;
+using UnityEngine.TextCore;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5311
 
@@ -57,7 +65,47 @@ namespace Rewired.Glyphs.UnityUI
         }
         // RVA: 0x3B02E0 VA: 0x1803B02E0
         public static GameObject CreateDefaultGlyphOrTextPrefab()
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUIControllerElementGlyphBase.CreateDefaultGlyphOrTextPrefab()"); return default; }
+        {
+            if (UnityUIControllerElementGlyphBase.s_defaultGlyphOrTextPrefabProvider != null)
+                return UnityUIControllerElementGlyphBase.s_defaultGlyphOrTextPrefabProvider.Invoke();
+            GameObject root = new GameObject("Glyph or text prefab");
+            root.hideFlags = HideFlags.HideAndDontSave;
+            UnityEngine.Object.DontDestroyOnLoad(root);
+            UnityUIGlyphOrText glyphOrText = root.AddComponent<UnityUIGlyphOrText>();
+            VerticalLayoutGroup layout = root.AddComponent<VerticalLayoutGroup>();
+            if (layout != null)
+            {
+                layout.childControlHeight = true;
+                layout.childControlWidth = true;
+                layout.childForceExpandHeight = true;
+                layout.childForceExpandWidth = true;
+            }
+            GameObject glyphGo = new GameObject("Glyph");
+            glyphGo.hideFlags = HideFlags.HideAndDontSave;
+            glyphGo.transform.SetParent(root.transform, false);
+            Image image = glyphGo.AddComponent<Image>();
+            if (image != null)
+            {
+                image.preserveAspect = true;
+                if (glyphOrText != null) glyphOrText._glyphComponent = image;
+            }
+            GameObject textGo = new GameObject("Text");
+            textGo.hideFlags = HideFlags.HideAndDontSave;
+            textGo.transform.SetParent(root.transform, false);
+            Text text = textGo.AddComponent<Text>();
+            if (text != null)
+            {
+                text.alignment = TextAnchor.MiddleCenter;
+                text.fontSize = 32;
+                text.resizeTextForBestFit = true;
+                text.resizeTextMinSize = 10;
+                text.resizeTextMaxSize = 32;
+                text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                text.raycastTarget = false;
+                if (glyphOrText != null) glyphOrText._textComponent = text;
+            }
+            return root;
+        }
         // RVA: 0x3A1310 VA: 0x1803A1310
         public UnityUIControllerElementGlyphBase() : base()
         {

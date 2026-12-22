@@ -1,3 +1,4 @@
+using Assets.Scripts.Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4804
 
@@ -18,88 +19,20 @@ public partial class AttackHit : MonoBehaviour
     // RVA: 0x4DA9B0 VA: 0x1804DA9B0
     public void Play(bool hitEnemy, bool useSfx)
     {
-        object obj10;
-        GameObject gameObject1 = this.gameObject;
-        if (gameObject1 != null)
+        this.gameObject.SetActive(true);
+        if (this.timeout <= 0f) throw new Exception("Need a timeout on projectile hit effect");
+        if (useSfx && this.randomSfx.s.enabled)
         {
-            goto L_1804daae0;
-        }
-        L_1804daadf:
-        throw new NullReferenceException();
-        L_1804daae0:
-        gameObject1.SetActive(true);
-        if ((0f >= this.timeout) == true)
-        {
-            Exception exception1 = new Exception("Need a timeout on projectile hit effect");
-            throw exception1;
-        }
-        if (useSfx)
-        {
-            object obj9;
-            if (this.randomSfx == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (this.randomSfx.s == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (this.randomSfx.s.enabled)
-            {
-                AudioClip audioClip1;
-                if (this.randomSfx == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (hitEnemy)
-                {
-                    if (this.randomSfx.sounds == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (unchecked((uint)(this.randomSfx.sounds.Length)) <= 0)
-                    {
-                        throw new IndexOutOfRangeException();
-                    }
-                    audioClip1 = this.enemyHitSfx;
-                }
-                else
-                {
-                    if (this.randomSfx.sounds == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (unchecked((uint)(this.randomSfx.sounds.Length)) <= 0)
-                    {
-                        throw new IndexOutOfRangeException();
-                    }
-                    audioClip1 = this.wallHitSfx;
-                }
-                this.randomSfx.sounds[0x0] = audioClip1;
-                if (this.randomSfx == null)
-                {
-                    throw new NullReferenceException();
-                }
-                this.randomSfx.Play(0f, 1.0f);
-            }
-        }
-        if (this.ps == null)
-        {
-            throw new NullReferenceException();
+            this.randomSfx.sounds[0] = hitEnemy ? this.enemyHitSfx : this.wallHitSfx;
+            this.randomSfx.Play(0f, 1f);
         }
         this.ps.Play();
-        this.Invoke("ReleaseToPool", this.timeout); return;
+        this.Invoke("ReleaseToPool", this.timeout);
     }
     // RVA: 0x4DAB40 VA: 0x1804DAB40
     public void ReleaseToPool()
     {
-        ObjectPool<GameObject> objectPool11 = this.pool;
-        GameObject gameObject1 = this.gameObject;
-        if (objectPool11 == null)
-        {
-            throw new NullReferenceException();
-        }
-        objectPool11.Release(gameObject1); return;
+        this.pool.Release(this.gameObject);
     }
     // RVA: 0x4DA930 VA: 0x1804DA930
     public void OnValidate()

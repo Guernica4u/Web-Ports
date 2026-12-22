@@ -1,3 +1,17 @@
+using System.Collections;
+using System.Linq;
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Inventory__Items__Pickups;
+using Assets.Scripts.Inventory__Items__Pickups.Chests;
+using Assets.Scripts.Inventory__Items__Pickups.GoldAndMoney;
+using Assets.Scripts.Inventory__Items__Pickups.Interactables;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+using Assets.Scripts.Managers;
+using Assets.Scripts.Saves___Serialization.Progression.Challenges;
+using Assets.Scripts.UI.InGame.Rewards;
+using Assets.Scripts.UI.Localization;
+using Assets.Scripts.Utility;
+using Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5176
 
@@ -18,52 +32,14 @@ public partial class ChestItem : MonoBehaviour
     // RVA: 0x381B10 VA: 0x180381B10
     public void Set(ItemData itemData, int amount)
     {
-        object obj3;
-        int num1 = amount;
-        if (itemData != null)
-        {
-            goto L_180381c11;
-        }
-        L_180381c10:
-        throw new NullReferenceException();
-        L_180381c11:
-        if (this.icon == null)
-        {
-            throw new NullReferenceException();
-        }
         this.icon.texture = itemData.icon;
-        if (this.t_amountText == null)
+        this.t_amountText.color = Color.white;
+        if (amount < 0)
         {
-            throw new NullReferenceException();
+            this.t_amountText.color = Color.red;
         }
-        Color color1 = Color.white;
-        this.t_amountText.color = color1;
-        if (!(amount >= 0))
-        {
-            if (this.t_amountText == null)
-            {
-                throw new NullReferenceException();
-            }
-            color1 = Color.red;
-            this.t_amountText.color = color1;
-        }
-        TextMeshProUGUI textMeshProUgui1 = this.t_amountText;
-        string text1 = num1.ToString();
-        if (textMeshProUgui1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        textMeshProUgui1.text = text1;
-        if (this.audioSource == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (amount > 0)
-        {
-            this.audioSource.clip = this.clipPositive;
-            return;
-        }
-        this.audioSource.clip = this.clipNegative;
+        this.t_amountText.text = amount.ToString();
+        this.audioSource.clip = amount > 0 ? this.clipPositive : this.clipNegative;
     }
     // RVA: 0x3321F0 VA: 0x1803321F0
     public ChestItem() : base()

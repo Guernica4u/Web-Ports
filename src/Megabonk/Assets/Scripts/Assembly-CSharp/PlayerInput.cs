@@ -410,9 +410,16 @@ public partial class PlayerInput : MonoBehaviour
     public void ManualRotation()
     {
         var controls = SaveManager.__field_Instance.config.cfControlSettings;
-        float sensitivity = controls.sensitivity, pad = controls.controller_sensitivity * Time.deltaTime * 50f;
-        float yaw = Input.GetAxis(this.stringMouseX) * sensitivity + MyInputManager.GetPlayer().GetAxis(MyInputManager.LookHorizontal) * pad;
-        float pitch = -Input.GetAxis(this.stringMouseY) * sensitivity + MyInputManager.GetPlayer().GetAxis(MyInputManager.LookVertical) * pad;
+        float sensitivity = controls.sensitivity;
+        float yaw = Input.GetAxis(this.stringMouseX) * sensitivity;
+        float pitch = -Input.GetAxis(this.stringMouseY) * sensitivity;
+        Rewired.Player pad = MyInputManager.GetPlayer();
+        if (pad != null)
+        {
+            float padScale = controls.controller_sensitivity * Time.deltaTime * 50f;
+            yaw += pad.GetAxis(MyInputManager.LookHorizontal) * padScale;
+            pitch += pad.GetAxis(MyInputManager.LookVertical) * padScale;
+        }
         if (controls.rotate_camera_with_arrow_keys == 1)
         {
             yaw += Input.GetKey(KeyCode.LeftArrow) ? -3f : Input.GetKey(KeyCode.RightArrow) ? 3f : 0f;

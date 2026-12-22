@@ -1,3 +1,11 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Managers;
+using Assets.Scripts.Saves___Serialization.Progression;
+using Assets.Scripts.Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5107
 
@@ -41,65 +49,17 @@ public partial class SelectionGroupToggleSingleButton : MyButton
     public void Select()
     {
         this.__field_isSelected = true;
-        if (this.enableOnSelect != null)
-        {
-            goto L_180372c09;
-        }
-        GameObject[] gameObjectArray1 = this.enableOnSelect;
-        L_180372c08:
-        throw new NullReferenceException();
-        L_180372c09:
-        int num1 = 0;
-        GameObject[] gameObjectArray2 = this.enableOnSelect;
-        while (!(num1 >= gameObjectArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(gameObjectArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            GameObject gameObject1 = gameObjectArray2[unchecked((long)(int)(num1))];
-            if (gameObject1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            gameObject1.SetActive(true);
-            num1 += 1;
-        }
-        return;
-        L_180372c02:
-        throw new IndexOutOfRangeException();
+        if (this.enableOnSelect == null) return;
+        foreach (GameObject go in this.enableOnSelect)
+            if (go != null) go.SetActive(true);
     }
     // RVA: 0x372B50 VA: 0x180372B50
     public void Deselect()
     {
         this.__field_isSelected = false;
-        if (this.enableOnSelect != null)
-        {
-            goto L_180372ba9;
-        }
-        GameObject[] gameObjectArray1 = this.enableOnSelect;
-        L_180372ba8:
-        throw new NullReferenceException();
-        L_180372ba9:
-        int num1 = 0;
-        GameObject[] gameObjectArray2 = this.enableOnSelect;
-        while (!(num1 >= gameObjectArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(gameObjectArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            GameObject gameObject1 = gameObjectArray2[unchecked((long)(int)(num1))];
-            if (gameObject1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            gameObject1.SetActive(false);
-            num1 += 1;
-        }
-        return;
-        L_180372ba2:
-        throw new IndexOutOfRangeException();
+        if (this.enableOnSelect == null) return;
+        foreach (GameObject go in this.enableOnSelect)
+            if (go != null) go.SetActive(false);
     }
     // RVA: 0x372C10 VA: 0x180372C10 Slot: 5
     public override void StartHover()
@@ -119,18 +79,8 @@ public partial class SelectionGroupToggleSingleButton : MyButton
     public void CanSelect(bool b)
     {
         this.__field_canSelect = b;
-        GameObject gameObject1 = this.unselectableOverlay;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (!(gameObject1 != null))
-        {
-            return;
-        }
-        GameObject gameObject2 = this.unselectableOverlay;
-        if (gameObject2 == null)
-        {
-            throw new NullReferenceException();
-        }
-        gameObject2.SetActive(!(b));
+        if (this.unselectableOverlay == null) return;
+        this.unselectableOverlay.SetActive(!b);
     }
     // RVA: 0x3726A0 VA: 0x1803726A0
     public SelectionGroupToggleSingleButton() : base()

@@ -1,3 +1,10 @@
+using System.Collections;
+using System.Reflection;
+using System.Text;
+using Rewired.Utils.Libraries.TinyJson;
+using TMPro;
+using UnityEngine.TextCore;
+using UnityEngine.UI;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5293
 
@@ -220,7 +227,19 @@ namespace Rewired.Glyphs
         }
         // RVA: 0x3A0340 VA: 0x1803A0340 Slot: 18
         public virtual void EvaluateObjectVisibility(Transform transform, List<ControllerElementGlyphBase.GlyphOrTextObject> entries)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.ControllerElementGlyphBase.EvaluateObjectVisibility(Transform,List<ControllerElementGlyphBase.GlyphOrTextObject>)"); }
+        {
+            if (transform == this.transform) return;
+            if (entries == null) throw new NullReferenceException();
+            bool anyVisible = false;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                ControllerElementGlyphBase.GlyphOrTextObject entry = entries[i];
+                if (entry == null) throw new NullReferenceException();
+                if (entry.isVisible) anyVisible = true;
+            }
+            if (transform.gameObject.activeSelf == anyVisible) return;
+            transform.gameObject.SetActive(anyVisible);
+        }
         // RVA: 0x3A0770 VA: 0x1803A0770 Slot: 19
         public virtual int ShowGlyphsOrText(ActionElementMap actionElementMap, Transform parent, List<ControllerElementGlyphBase.GlyphOrTextObject> entries)
         {
@@ -506,7 +525,47 @@ namespace Rewired.Glyphs
         public abstract GameObject GetDefaultGlyphOrTextPrefab();
         // RVA: 0x39FFF0 VA: 0x18039FFF0 Slot: 26
         public virtual bool CreateObjectsAsNeeded(Transform parent, List<ControllerElementGlyphBase.GlyphOrTextObject> entries, int count)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.ControllerElementGlyphBase.CreateObjectsAsNeeded(Transform,List<ControllerElementGlyphBase.GlyphOrTextObject>,int)"); return default; }
+        {
+            if (count <= 0) return false;
+            GameObject prefab = this.GetGlyphOrTextPrefabOrDefault();
+            if (prefab == null) { Debug.LogError("Rewired: Default prefab is null."); return false; }
+            if (entries == null) return false;
+            int current = entries.Count;
+            if (current >= count) return true;
+            Transform transform = parent;
+            int num = current;
+            do
+            {
+                GameObject go = UnityEngine.Object.Instantiate<GameObject>(prefab);
+                if (go == null) break;
+                go.name = "Object";
+                go.hideFlags = HideFlags.DontSave;
+                Transform goTransform = go.transform;
+                if (goTransform == null) break;
+                goTransform.SetParent(transform, false);
+                GlyphOrTextBase glyphOrText = go.GetComponent<GlyphOrTextBase>();
+                if (glyphOrText == null)
+                {
+                    Debug.LogError(string.Concat("Rewired: Prefab does not contain a ", typeof(GlyphOrTextBase).ToString(), " component."));
+                    UnityEngine.Object.Destroy(go);
+                }
+                else
+                {
+                    ControllerElementGlyphBase.GlyphOrTextObject entry = new ControllerElementGlyphBase.GlyphOrTextObject(glyphOrText);
+                    entries.Add(entry);
+                    if (entries != this._entries)
+                    {
+                        if (this._entries == null) throw new NullReferenceException();
+                        this._entries.Add(entry);
+                    }
+                }
+                if (!(num + 1 < count)) return true;
+                transform = parent;
+                num++;
+            }
+            while (true);
+            throw new NullReferenceException();
+        }
         // RVA: 0x3A0740 VA: 0x1803A0740 Slot: 27
         public virtual bool IsAllowed(ControllerElementGlyphBase.AllowedTypes allowedType)
         {

@@ -97,37 +97,11 @@ public partial class ProceduralTile : MonoBehaviour
     // RVA: 0x522450 VA: 0x180522450
     public void SetPosY(int y, StageData stageData, bool isFlat, Vector3 dir, Vector3 parentDir)
     {
-        unsafe
-        {
-            this.posY = y;
-            this.isFlat = isFlat;
-            float real1 = dir.x;
-            float real2 = dir.y;
-            this.__field_dir.x = real1;
-            this.__field_dir.y = real2;
-            float real3 = dir.z;
-            this.__field_dir.z = real3;
-            float real4 = parentDir.x;
-            float real5 = parentDir.y;
-            this.__field_parentDir.x = real4;
-            this.__field_parentDir.y = real5;
-            float real6 = parentDir.z;
-            this.__field_parentDir.z = real6;
-            if (stageData == null)
-            {
-                var obj1 = parentDir.x;
-            }
-            else
-            {
-                Renderer renderer1 = this.renderer;
-                Material material1 = stageData.GetTopMaterial();
-                if (renderer1 != null)
-                {
-                    ((Renderer)(object)(renderer1)).material = (Material)(object)(material1); return;
-                }
-            }
-            throw new NullReferenceException();
-        }
+        this.posY = y;
+        this.isFlat = isFlat;
+        this.__field_dir = dir;
+        this.__field_parentDir = parentDir;
+        this.renderer.material = stageData.GetTopMaterial();
     }
     // RVA: 0x522340 VA: 0x180522340
     public int GetY()

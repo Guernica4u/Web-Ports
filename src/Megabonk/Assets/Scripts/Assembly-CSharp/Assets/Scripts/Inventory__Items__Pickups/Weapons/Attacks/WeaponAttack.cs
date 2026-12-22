@@ -1,3 +1,6 @@
+using Assets.Scripts.Inventory.Stats;
+using Assets.Scripts.Inventory__Items__Pickups.Stats;
+using Assets.Scripts.Menu.Shop;
 using System.Linq;
 using TMPro;
 using UnityEngine.EventSystems;
@@ -242,292 +245,41 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Weapons.Attacks
         // RVA: 0x4506F0 VA: 0x1804506F0 Slot: 4
         public virtual void SpawnProjectile(int projectileIndex)
         {
-            unsafe
+            float weaponRange = WeaponUtility.GetWeaponRange(this.weaponBase);
+            if (this.weaponBase.weaponData.onlySpawnWhenCloseEnemies)
             {
-                Vector3 vector32;
-                float real11;
-                object obj17;
-                float real24;
-                float real25;
-                float real26;
-                float real34;
-                float real35;
-                float real37;
-                float real46;
-                object obj39;
-                float real47;
-                UnityEngine.Collider[] num1 = default;
-                WeaponBase obj3;
-                if (1 != 0)
+                this.reuseContainer.Set(this.transform.position, MyTime.time, weaponRange);
+                if (!this.reuseContainer.IsEqual(this.lastCheckSphere))
                 {
-                    obj3 = this.weaponBase;
-                }
-                else
-                {
-                    WeaponBase weaponBase1 = this.weaponBase;
-                    RuntimeHelpers.RunClassConstructor(typeof(WeaponUtility).TypeHandle);
-                    obj3 = weaponBase1;
-                }
-                float real1 = WeaponUtility.GetWeaponRange(obj3);
-                if (this.weaponBase != null)
-                {
-                    goto L_180450c24;
-                }
-                object obj11 = this.weaponBase;
-                L_180450c23:
-                throw new NullReferenceException();
-                L_180450c24:
-                WeaponData weaponData1 = this.weaponBase.weaponData;
-                if (weaponData1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (this.weaponBase.weaponData.onlySpawnWhenCloseEnemies)
-                {
-                    EnemyScanContainer enemyScanContainer1 = this.reuseContainer;
-                    Transform transform1 = this.transform;
-                    if (transform1 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    Vector3 vector31 = transform1.position;
-                    float real5;
-                    float real4;
-                    if (1 != 0)
-                    {
-                        float real2 = vector31.y;
-                        float real3 = vector31.x;
-                        real4 = vector31.z;
-                        real5 = vector31.x;
-                    }
-                    else
-                    {
-                        float real6 = vector31.y;
-                        float real7 = vector31.x;
-                        float real8 = vector31.z;
-                        float real9 = vector31.x;
-                        float real10 = vector31.y;
-                        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-                        real4 = real8;
-                        real5 = real9;
-                    }
-                    if (enemyScanContainer1 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    vector32 = vector31;
-                    real11 = real4;
-                    enemyScanContainer1.Set(vector31, MyTime.time, real1);
-                    if (this.reuseContainer == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (!(this.reuseContainer.IsEqual(this.lastCheckSphere)))
-                    {
-                        if (this.reuseContainer == null)
-                        {
-                            throw new NullReferenceException();
-                        }
-                        if (this.lastCheckSphere == null)
-                        {
-                            throw new NullReferenceException();
-                        }
-                        Vector3 vector33 = this.reuseContainer.position;
-                        vector32 = vector33;
-                        real11 = vector33.z;
-                        float real12 = this.reuseContainer.position.x;
-                        float real13 = this.reuseContainer.position.y;
-                        Vector3 vector34 = this.reuseContainer.position;
-                        this.lastCheckSphere.Set(new Vector3 { x = real12, y = real13, z = real11 }, this.reuseContainer.time, this.reuseContainer.range);
-                        Transform transform2 = this.transform;
-                        if (transform2 == null)
-                        {
-                            throw new NullReferenceException();
-                        }
-                        vector31 = transform2.position;
-                        Vector3 obj21;
-                        float real16;
-                        if (1 != 0)
-                        {
-                            float real14 = vector31.y;
-                            float real15 = vector31.x;
-                            real16 = vector31.z;
-                            obj21 = vector32;
-                        }
-                        else
-                        {
-                            float real17 = vector31.y;
-                            float real18 = vector31.x;
-                            float real19 = vector31.z;
-                            float real20 = vector31.x;
-                            float real21 = vector31.y;
-                            RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                            real16 = real19;
-                            obj21 = vector32;
-                        }
-                        vector32 = obj21;
-                        real11 = real16;
-                        float real22 = obj21.x;
-                        float real23 = obj21.y;
-                        int num3 = EnemyTargeting.GetEnemiesInRadiusSafe(this, new Vector3 { x = real22, y = real23, z = real16 }, real1, out num1);
-                        this.lastWasSkip = num3 == 0;
-                        if (num3 == 0)
-                        {
-                            return;
-                        }
-                    }
-                    else if (this.lastWasSkip)
+                    this.lastCheckSphere.Set(this.reuseContainer.position, this.reuseContainer.time, this.reuseContainer.range);
+                    int enemiesInRadius = EnemyTargeting.GetEnemiesInRadiusSafe(this, this.transform.position, weaponRange, out Collider[] _);
+                    this.lastWasSkip = enemiesInRadius == 0;
+                    if (enemiesInRadius == 0)
                     {
                         return;
                     }
                 }
-                RuntimeHelpers.RunClassConstructor(typeof(PoolManager).TypeHandle);
-                PoolManager poolManager1 = PoolManager.Instance;
-                if (poolManager1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                ProjectileBase projectileBase1 = poolManager1.GetProjectile(this);
-                RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                if (projectileBase1 == null)
+                else if (this.lastWasSkip)
                 {
                     return;
                 }
-                if (projectileBase1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                GameObject gameObject1 = projectileBase1.gameObject;
-                if (gameObject1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                gameObject1.SetActive(true);
-                Transform transform3 = projectileBase1.transform;
-                if (this.prefabProjectile == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Transform transform4 = this.prefabProjectile.transform;
-                if (transform4 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Vector3 vector35 = transform4.localScale;
-                WeaponBase obj30;
-                if (1 != 0)
-                {
-                    real24 = vector35.y;
-                    real25 = vector35.x;
-                    real26 = vector35.z;
-                    obj30 = this.weaponBase;
-                }
-                else
-                {
-                    float real27 = vector35.y;
-                    float real28 = vector35.x;
-                    float real29 = vector35.z;
-                    WeaponBase weaponBase2 = this.weaponBase;
-                    RuntimeHelpers.RunClassConstructor(typeof(WeaponUtility).TypeHandle);
-                    real24 = real27;
-                    real25 = real28;
-                    real26 = real29;
-                    obj30 = weaponBase2;
-                }
-                float real30 = WeaponUtility.GetAttackSizeMultiplier(obj30);
-                float real31 = real30 * this.projectileSizeMultiplier - this.projectileSizeMultiplier + 1.0f;
-                float real32 = (real30 * this.projectileSizeMultiplier - this.projectileSizeMultiplier + 1.0f) * real25;
-                if (transform3 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                vector32.x = real32;
-                real11 = real31 * real26;
-                transform3.localScale = new Vector3 { x = vector32.x, y = real31 * real24, z = real31 * real26 };
-                Transform transform5 = projectileBase1.transform;
-                if (this.player == null)
-                {
-                    throw new NullReferenceException();
-                }
-                PlayerMovement playerMovement1 = this.player.playerMovement;
-                if (playerMovement1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (playerMovement1.orientation == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Quaternion quaternion1 = playerMovement1.orientation.rotation;
-                if (transform5 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                float real38 = quaternion1.x;
-                float real39 = quaternion1.y;
-                float real40 = quaternion1.z;
-                float real41 = quaternion1.w;
-                float real42 = quaternion1.x;
-                float real43 = quaternion1.y;
-                float real44 = quaternion1.z;
-                float real45 = quaternion1.w;
-                transform5.rotation = new Quaternion { x = real38, y = real39, z = real40, w = real41 };
-                Transform transform6 = projectileBase1.transform;
-                if (this.player == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Transform transform7 = this.player.transform;
-                if (transform7 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Vector3 vector36 = transform7.position;
-                if (this.weaponBase == null)
-                {
-                    real34 = vector36.y;
-                    real35 = vector36.x;
-                    real37 = vector36.z;
-                    obj11 = this.weaponBase;
-                    real46 = vector36.x;
-                    obj39 = vector36.y;
-                    real47 = vector36.z;
-                    throw new NullReferenceException();
-                }
-                WeaponData weaponData2 = this.weaponBase.weaponData;
-                if (weaponData2 == null)
-                {
-                    real34 = vector36.y;
-                    real35 = vector36.x;
-                    real37 = vector36.z;
-                    obj11 = this.weaponBase;
-                    real46 = vector36.x;
-                    obj39 = vector36.y;
-                    real47 = vector36.z;
-                    throw new NullReferenceException();
-                }
-                float real48 = this.weaponBase.weaponData.spawnOffset.y;
-                float real49 = this.weaponBase.weaponData.spawnOffset.y * Vector3.up.z + vector36.z;
-                float real50 = this.weaponBase.weaponData.spawnOffset.y * Vector3.up.x + vector36.x;
-                float real51 = this.weaponBase.weaponData.spawnOffset.y * Vector3.up.y + vector36.y;
-                if (transform6 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                vector32.x = real50;
-                float real52 = vector36.x;
-                float real53 = vector36.y;
-                float real54 = vector36.z;
-                transform6.position = new Vector3 { x = vector32.x, y = real51, z = real49 };
-                projectileBase1.Set(this.weaponBase, this, projectileIndex);
-                Action action1 = this.A_SpawnedProjectile;
-                if (action1 == null)
-                {
-                    return;
-                }
-                action1.Invoke();
+            }
+
+            ProjectileBase projectile = PoolManager.Instance.GetProjectile(this);
+            if (projectile == null)
+            {
                 return;
             }
+
+            projectile.gameObject.SetActive(true);
+            Vector3 prefabScale = this.prefabProjectile.transform.localScale;
+            float sizeMultiplier = WeaponUtility.GetAttackSizeMultiplier(this.weaponBase) * this.projectileSizeMultiplier - this.projectileSizeMultiplier + 1f;
+            projectile.transform.localScale = prefabScale * sizeMultiplier;
+            projectile.transform.rotation = this.player.playerMovement.orientation.rotation;
+            projectile.transform.position = this.player.transform.position + Vector3.up * this.weaponBase.weaponData.spawnOffset.y;
+
+            projectile.Set(this.weaponBase, this, projectileIndex);
+            this.A_SpawnedProjectile?.Invoke();
         }
         // RVA: 0x4503A0 VA: 0x1804503A0
         public float GetSize()

@@ -22,6 +22,7 @@ using Assets.Scripts.Saves___Serialization.Progression.Stats;
 using Assets.Scripts.Saves___Serialization.Progression.Unlocks;
 using Assets.Scripts.UI.Mouse;
 using Assets.Scripts.Utility;
+using System.Runtime.InteropServices;
 using Assets.Scripts.Menu.Shop.Leaderboards;
 using Assets.Scripts.Steam.LeaderboardsNew;
 using Steamworks;
@@ -204,6 +205,7 @@ public partial class ConfigWarning : MonoBehaviour
         {
             File.Delete(this.configFilePath);
         }
+        Sv2_SyncPersistentData();
         if (this.overlay == null)
         {
             var obj1 = this.overlay;

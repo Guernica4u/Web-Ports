@@ -262,28 +262,10 @@ public partial class MyInputManager : MonoBehaviour
     {
         this.CheckCurrentController();
         this.WindowUpdate();
-        Vector3 vector31 = Input.mousePositionDelta;
-        float real1 = vector31.z;
-        float real2 = vector31.x;
-        float real3 = vector31.y;
-        float real4 = vector31.z;
-        float real5 = vector31.x;
-        float real6 = vector31.y;
-        Vector3 vector32 = new Vector3 { x = real2, y = real3, z = real4 };
-        float real7 = vector32.magnitude;
-        if ((real7 > 2.0f) == false)
-        {
-            return;
-        }
-        RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-        ReInput.TimeHelper timeHelper1 = ReInput.time;
-        if (timeHelper1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        double real8 = timeHelper1.unscaledTime;
-        RuntimeHelpers.RunClassConstructor(typeof(MyInputManager).TypeHandle);
-        MyInputManager.mouseLastActiveTime = real8;
+        Vector3 mouseDelta = Input.mousePositionDelta;
+        if (!(mouseDelta.magnitude > 2f)) return;
+
+        MyInputManager.mouseLastActiveTime = If_MouseTime();
     }
     // RVA: 0x4D5230 VA: 0x1804D5230
     public static bool IsUsingController() => false;

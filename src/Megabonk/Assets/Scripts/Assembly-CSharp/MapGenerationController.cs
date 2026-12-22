@@ -104,20 +104,11 @@ public partial class MapGenerationController : MonoBehaviour
     // RVA: 0x49A000 VA: 0x18049A000
     public void Awake()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MapController).TypeHandle);
-        StageData stageData1 = MapController.__field_currentStage;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (stageData1 == null)
+        if (MapController.__field_currentStage == null)
         {
-            object obj6 = null;
-            MapData mapData1 = this.testMapData;
-            StageData stageData2 = this.testStageData;
-            MapController.TestMap(mapData1, stageData2);
+            MapController.TestMap(this.testMapData, this.testStageData);
         }
-        MapGenerationController._GenerateMap_d__39 obj9 = (global::MapGenerationController._GenerateMap_d__39)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(global::MapGenerationController._GenerateMap_d__39));
-        obj9.__1__state = 0;
-        obj9.__4__this = this;
-        ((MonoBehaviour)(object)(this)).StartCoroutine((System.Collections.IEnumerator)(object)(obj9)); return;
+        this.StartCoroutine(new _GenerateMap_d__39(0) { __4__this = this });
     }
     // RVA: 0x49A170 VA: 0x18049A170
     public void CryptGeneration(int seed, out Vector3 spawnPos, out Vector3 spawnDir)
@@ -136,12 +127,9 @@ public partial class MapGenerationController : MonoBehaviour
         spawnDir = spawn.forward;
     }
     // RVA: 0x49A640 VA: 0x18049A640
-    public IEnumerator GenerateMap()
+    public System.Collections.IEnumerator GenerateMap()
     {
-        MapGenerationController._GenerateMap_d__39 obj3 = (global::MapGenerationController._GenerateMap_d__39)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(global::MapGenerationController._GenerateMap_d__39));
-        obj3.__1__state = 0;
-        obj3.__4__this = this;
-        return obj3;
+        return new _GenerateMap_d__39(0) { __4__this = this };
     }
     // RVA: 0x3321F0 VA: 0x1803321F0
     public MapGenerationController() : base()

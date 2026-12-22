@@ -357,83 +357,11 @@ namespace Assets.Scripts.Camera
         // RVA: 0x4B3450 VA: 0x1804B3450
         public void UpdateEnemyMinimapIcons()
         {
-            unsafe
+            foreach (KeyValuePair<Enemy, GameObject> pair in this.enemyIconDictionary)
             {
-                Dictionary<Enemy, GameObject> dictionary21 = this.enemyIconDictionary;
-                if (dictionary21 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Dictionary<Enemy, GameObject>.Enumerator dictionary22 = dictionary21.GetEnumerator();
-                Dictionary<Enemy, GameObject>.Enumerator dictionary23 = dictionary22;
-                ;
-                long num1 = 0;
-                object obj10 = null;
-                try
-                {
-                    while (true)
-                    {
-                        if (!(dictionary23.MoveNext()))
-                        {
-                            break;
-                        }
-                        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                        if (!(dictionary23.Current.Value == null))
-                        {
-                            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                            if (!(dictionary23.Current.Key == null))
-                            {
-                                if (dictionary23.Current.Value == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                Transform transform1 = dictionary23.Current.Value.transform;
-                                if (dictionary23.Current.Key == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                if (dictionary23.Current.Key.renderer == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                Transform transform2 = (dictionary23.Current.Key.renderer).transform;
-                                if (transform2 == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                Vector3 vector31 = transform2.position;
-                                if (transform1 == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                float real1 = vector31.z;
-                                float real2 = vector31.z;
-                                float real3 = vector31.y;
-                                float real4 = vector31.x;
-                                float real5 = vector31.x;
-                                float real6 = vector31.y;
-                                transform1.position = new Vector3 { x = real4, y = real3, z = real2 };
-                            }
-                        }
-                    }
-                }
-                catch (System.Exception __ex)
-                {
-                    ;
-                    throw;
-                }
-                dictionary23.Dispose();
-                return;
-                L_1804b364d:
-                throw new NullReferenceException();
-                L_1804b3653:
-                throw new NullReferenceException();
-                L_1804b3658:
-                throw new NullReferenceException();
-                L_1804b365d:
-                throw new NullReferenceException();
-                L_1804b3662:
-                throw new NullReferenceException();
+                if (pair.Value == null) continue;
+                if (pair.Key == null) continue;
+                pair.Value.transform.position = pair.Key.renderer.transform.position;
             }
         }
         // RVA: 0x4B2AE0 VA: 0x1804B2AE0

@@ -1,3 +1,8 @@
+using UnityEngine.EventSystems;
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Managers;
+using Assets.Scripts.Saves___Serialization.Progression;
+using Assets.Scripts.Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5106
 
@@ -73,374 +78,100 @@ public partial class SelectionGroupToggleSingle : MonoBehaviour
     // RVA: 0x579060 VA: 0x180579060
     public void FindButtons()
     {
-        SelectionGroupToggleSingleButton[] valueArray1 = this.GetComponentsInChildren<SelectionGroupToggleSingleButton>();
-        List<SelectionGroupToggleSingleButton> list11 = Enumerable.ToList<SelectionGroupToggleSingleButton>(valueArray1);
-        this.buttons = list11;
-        if (this.buttons == null)
+        this.buttons = this.GetComponentsInChildren<SelectionGroupToggleSingleButton>().ToList();
+        if (this.registeredButtons == null) this.registeredButtons = new HashSet<SelectionGroupToggleSingleButton>();
+        foreach (SelectionGroupToggleSingleButton b in this.buttons)
         {
-            throw new NullReferenceException();
+            if (this.registeredButtons.Contains(b)) continue;
+            this.registeredButtons.Add(b);
+            Button button = b.GetComponent<Button>();
+            if (button != null && button.onClick != null) button.onClick.AddListener(() => this.OnButtonSelect(b));
+            if (b != this.lastButton) b.Deselect();
         }
-        List<SelectionGroupToggleSingleButton>.Enumerator list12 = this.buttons.GetEnumerator();
-        List<SelectionGroupToggleSingleButton>.Enumerator list13 = list12;
-        ;
-        long num1 = 0;
-        object obj6 = null;
-        try
-        {
-            while (true)
-            {
-                if (!(list13.MoveNext()))
-                {
-                    break;
-                }
-                SelectionGroupToggleSingle.__c__DisplayClass14_0 obj7 = new SelectionGroupToggleSingle.__c__DisplayClass14_0();
-                if (obj7 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                obj7.__4__this = this;
-                obj7.b = list13.Current;
-                if (this.registeredButtons == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (!(this.registeredButtons.Contains(obj7.b)))
-                {
-                    if (this.registeredButtons == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    bool flag3 = this.registeredButtons.Add(obj7.b);
-                    if (obj7.b == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    Button button1 = obj7.b.GetComponent<Button>();
-                    if (button1 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    Button.ButtonClickedEvent buttonClickedEvent1 = button1.onClick;
-                    UnityAction unityAction1 = new UnityAction(obj7._FindButtons_b__0);
-                    if (buttonClickedEvent1 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    buttonClickedEvent1.AddListener(unityAction1);
-                    SelectionGroupToggleSingleButton selectionGroupToggleSingleButton1 = obj7.b;
-                    SelectionGroupToggleSingleButton selectionGroupToggleSingleButton2 = this.lastButton;
-                    RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                    if (selectionGroupToggleSingleButton1 != selectionGroupToggleSingleButton2)
-                    {
-                        if (obj7.b == null)
-                        {
-                            throw new NullReferenceException();
-                        }
-                        obj7.b.Deselect();
-                    }
-                }
-            }
-        }
-        catch (System.Exception __ex)
-        {
-            ;
-            throw;
-        }
-        list13.Dispose();
-        return;
-        L_180579313:
-        throw new NullReferenceException();
-        L_180579319:
-        throw new NullReferenceException();
-        L_18057931e:
-        throw new NullReferenceException();
-        L_180579323:
-        throw new NullReferenceException();
-        L_180579328:
-        throw new NullReferenceException();
-        L_18057932d:
-        throw new NullReferenceException();
-        L_180579332:
-        throw new NullReferenceException();
     }
     // RVA: 0x579680 VA: 0x180579680
     public void SelectButton(SelectionGroupToggleSingleButton btn)
     {
-        if (btn != null)
-        {
-            btn.Select();
-            List<SelectionGroupToggleSingleButton> list11 = this.__field_selectedButtons;
-            if (list11 != null)
-            {
-                object obj4 = null;
-                global::WebPort.Raw.L(list11)._version += 1;
-                if (global::WebPort.Raw.L(list11)._items == null)
-                {
-                    object obj5 = global::WebPort.Raw.L(list11)._items;
-                }
-                else
-                {
-                    int num1 = global::WebPort.Raw.L(list11)._size;
-                    long num2 = unchecked((long)(int)(num1));
-                    if (unchecked((uint)(unchecked((int)(num2)))) < unchecked((uint)(global::WebPort.Raw.L(list11)._items.Length)))
-                    {
-                        global::WebPort.Raw.L(list11)._size = unchecked((int)(num2)) + 0x1;
-                        if (unchecked((uint)(unchecked((int)(num2)))) >= unchecked((uint)(global::WebPort.Raw.L(list11)._items.Length)))
-                        {
-                            throw new IndexOutOfRangeException();
-                        }
-                        global::WebPort.Raw.L(list11)._items[num2] = btn;
-                    }
-                    else
-                    {
-                        list11.Add(btn);
-                    }
-                    this.lastButton = btn;
-                    return;
-                }
-            }
-        }
-        throw new NullReferenceException();
+        if (btn == null) return;
+        btn.Select();
+        if (this.__field_selectedButtons == null) return;
+        this.__field_selectedButtons.Add(btn);
+        this.lastButton = btn;
     }
     // RVA: 0x578FC0 VA: 0x180578FC0
     public void DeselectButton(SelectionGroupToggleSingleButton btn)
     {
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (btn == null)
-        {
-            return;
-        }
-        if (btn != null)
-        {
-            btn.Deselect();
-            List<SelectionGroupToggleSingleButton> list11 = this.__field_selectedButtons;
-            if (list11 != null)
-            {
-                bool flag2 = list11.Remove(btn);
-                return;
-            }
-        }
-        throw new NullReferenceException();
+        if (btn == null) return;
+        btn.Deselect();
+        if (this.__field_selectedButtons != null) this.__field_selectedButtons.Remove(btn);
     }
     // RVA: 0x579750 VA: 0x180579750
     public void SetNone()
     {
-        SelectionGroupToggleSingle selectionGroupToggleSingle2;
-        SelectionGroupToggleSingle selectionGroupToggleSingle1 = this;
-        if (this.__field_selectedButtons == null)
-        {
-            return;
-        }
-        List<SelectionGroupToggleSingleButton>.Enumerator list11 = (this.__field_selectedButtons).GetEnumerator();
-        List<SelectionGroupToggleSingleButton>.Enumerator list12 = list11;
-        long num1 = 0;
-        object obj7 = null;
-        try
-        {
-            while (true)
-            {
-                if (!(list12.MoveNext()))
-                {
-                    break;
-                }
-                if (list12.Current == null)
-                {
-                    throw new NullReferenceException();
-                }
-                list12.Current.Deselect();
-            }
-        }
-        catch (System.Exception __ex)
-        {
-            ;
-            throw;
-            selectionGroupToggleSingle2 = selectionGroupToggleSingle1;
-        }
-        list12.Dispose();
-        selectionGroupToggleSingle2 = this;
-        List<SelectionGroupToggleSingleButton> list13 = new List<SelectionGroupToggleSingleButton>();
-        selectionGroupToggleSingle2.__field_selectedButtons = list13;
-        return;
-        L_180579895:
-        throw new NullReferenceException();
+        if (this.__field_selectedButtons == null) return;
+        foreach (SelectionGroupToggleSingleButton b in this.__field_selectedButtons)
+            if (b != null) b.Deselect();
+        this.__field_selectedButtons = new List<SelectionGroupToggleSingleButton>();
     }
     // RVA: 0x5795B0 VA: 0x1805795B0
     public void OnButtonSelect(SelectionGroupToggleSingleButton newBtn)
     {
-        unsafe
+        if (newBtn == null || !newBtn.__field_canSelect) return;
+        if (this.canSelectMultiple)
         {
-            if (newBtn != null)
-            {
-                goto L_18057966a;
-            }
-            L_180579669:
-            throw new NullReferenceException();
-            L_18057966a:
-            if (!(newBtn.__field_canSelect))
-            {
-                return;
-            }
-            bool flag1 = this.canSelectMultiple;
-            bool flag2 = newBtn.__field_isSelected;
-            if (flag1)
-            {
-                if (!flag2)
-                {
-                    this.SelectButton(newBtn);
-                }
-                else if (this.canSelectNothing)
-                {
-                    this.DeselectButton(newBtn);
-                }
-                else
-                {
-                    List<SelectionGroupToggleSingleButton> list11 = this.__field_selectedButtons;
-                    if (list11 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (!(global::WebPort.Raw.L((this.__field_selectedButtons))._size <= 1))
-                    {
-                        this.DeselectButton(newBtn);
-                    }
-                }
-            }
-            else if (!flag2)
-            {
-                this.DeselectButton(this.lastButton);
-                this.SelectButton(newBtn);
-            }
-            else if (this.canSelectNothing)
-            {
-                this.DeselectButton(newBtn);
-            }
-            if (this.A_ButtonSelected == null)
-            {
-                Action<SelectionGroupToggleSingleButton> action11 = this.A_ButtonSelected;
-                return;
-            }
-            this.A_ButtonSelected.Invoke(newBtn);
-            return;
+            if (!newBtn.__field_isSelected) this.SelectButton(newBtn);
+            else if (this.canSelectNothing) this.DeselectButton(newBtn);
+            else if (this.__field_selectedButtons != null && this.__field_selectedButtons.Count > 1) this.DeselectButton(newBtn);
         }
+        else if (!newBtn.__field_isSelected)
+        {
+            this.DeselectButton(this.lastButton);
+            this.SelectButton(newBtn);
+        }
+        else if (this.canSelectNothing)
+        {
+            this.DeselectButton(newBtn);
+        }
+        if (this.A_ButtonSelected != null) this.A_ButtonSelected(newBtn);
     }
     // RVA: 0x579450 VA: 0x180579450
     public SelectionGroupToggleSingleButton GetButton(int index)
     {
-        if (index < 0)
-        {
-            return null;
-        }
-        if (this.buttons == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (index >= global::WebPort.Raw.L(this.buttons)._size)
-        {
-            List<SelectionGroupToggleSingleButton> list11 = this.buttons;
-            return null;
-        }
+        if (index < 0 || this.buttons == null) return null;
+        if (index >= this.buttons.Count) return null;
         return this.buttons[index];
     }
     // RVA: 0x579350 VA: 0x180579350
     public void ForceSelect(int index)
     {
-        unsafe
+        if (this.buttons == null) return;
+        if (index < 0 || index >= this.buttons.Count) return;
+        SelectionGroupToggleSingleButton btn = this.buttons[index];
+        if (btn == null || !btn.__field_canSelect) return;
+        if (this.canSelectMultiple)
         {
-            if (this.buttons != null)
-            {
-                goto L_180579443;
-            }
-            List<SelectionGroupToggleSingleButton> list11 = this.buttons;
-            L_180579442:
-            throw new NullReferenceException();
-            L_180579443:
-            SelectionGroupToggleSingleButton selectionGroupToggleSingleButton1 = this.buttons[index];
-            if (selectionGroupToggleSingleButton1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (!(selectionGroupToggleSingleButton1.__field_canSelect))
-            {
-                return;
-            }
-            bool flag1 = this.canSelectMultiple;
-            bool flag2 = selectionGroupToggleSingleButton1.__field_isSelected;
-            if (flag1)
-            {
-                if (!flag2)
-                {
-                    this.SelectButton(selectionGroupToggleSingleButton1);
-                }
-                else if (this.canSelectNothing)
-                {
-                    this.DeselectButton(selectionGroupToggleSingleButton1);
-                }
-                else
-                {
-                    List<SelectionGroupToggleSingleButton> list12 = this.__field_selectedButtons;
-                    if (list12 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (!(global::WebPort.Raw.L((this.__field_selectedButtons))._size <= 1))
-                    {
-                        this.DeselectButton(selectionGroupToggleSingleButton1);
-                    }
-                }
-            }
-            else if (!flag2)
-            {
-                this.DeselectButton(this.lastButton);
-                this.SelectButton(selectionGroupToggleSingleButton1);
-            }
-            else if (this.canSelectNothing)
-            {
-                this.DeselectButton(selectionGroupToggleSingleButton1);
-            }
-            if (this.A_ButtonSelected == null)
-            {
-                var obj6 = this.A_ButtonSelected;
-                return;
-            }
-            this.A_ButtonSelected.Invoke(selectionGroupToggleSingleButton1);
-            return;
+            if (!btn.__field_isSelected) this.SelectButton(btn);
+            else if (this.canSelectNothing) this.DeselectButton(btn);
+            else if (this.__field_selectedButtons != null && this.__field_selectedButtons.Count > 1) this.DeselectButton(btn);
         }
+        else if (!btn.__field_isSelected)
+        {
+            this.DeselectButton(this.lastButton);
+            this.SelectButton(btn);
+        }
+        else if (this.canSelectNothing)
+        {
+            this.DeselectButton(btn);
+        }
+        if (this.A_ButtonSelected != null) this.A_ButtonSelected(btn);
     }
     // RVA: 0x5794D0 VA: 0x1805794D0
     public int GetSelectedIndex()
     {
-        if (this.buttons != null)
-        {
-            int num1 = 0;
-            while (true)
-            {
-                int num2;
-                if (num1 >= global::WebPort.Raw.L(this.buttons)._size)
-                {
-                    num2 = 0;
-                    return num2;
-                }
-                if (this.buttons == null)
-                {
-                    var obj7 = this.buttons;
-                    break;
-                }
-                SelectionGroupToggleSingleButton selectionGroupToggleSingleButton1 = this.lastButton;
-                SelectionGroupToggleSingleButton selectionGroupToggleSingleButton2 = this.buttons[num1];
-                RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                if (selectionGroupToggleSingleButton1 == selectionGroupToggleSingleButton2)
-                {
-                    num2 = num1;
-                    return num1;
-                }
-                if (this.buttons == null)
-                {
-                    break;
-                }
-                num1 += 1;
-            }
-        }
-        throw new NullReferenceException();
+        if (this.buttons == null) return 0;
+        for (int i = 0; i < this.buttons.Count; i++)
+            if (this.lastButton == this.buttons[i]) return i;
+        return 0;
     }
     // RVA: 0x5798B0 VA: 0x1805798B0
     public SelectionGroupToggleSingle() : base()

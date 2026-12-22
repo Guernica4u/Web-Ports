@@ -85,163 +85,58 @@ namespace Assets.Scripts.Audio.Music
         // RVA: 0x4B4A40 VA: 0x1804B4A40
         public static List<MusicTrack> GetTracks()
         {
-            unsafe
+            if (MusicUtility.tracks != null) return MusicUtility.tracks;
+            List<MusicTrack> list = new List<MusicTrack>();
+            MusicUtility.tracks = list;
+            if (DataManager.Instance == null)
             {
-                RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                if (MusicUtility.tracks != null)
-                {
-                    RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                    return MusicUtility.tracks;
-                }
-                List<MusicTrack> list11 = new List<MusicTrack>();
-                RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                MusicUtility.tracks = list11;
-                if (DataManager.Instance == null)
-                {
-                    var obj4 = DataManager.Instance;
-                }
-                else
-                {
-                    List<MusicTrack> list12 = DataManager.Instance.unsortedMusic;
-                    if (list12 != null)
-                    {
-                        List<MusicTrack>.Enumerator list13 = list12.GetEnumerator();
-                        List<MusicTrack>.Enumerator list14 = list13;
-                        ;
-                        long num1 = 0;
-                        object obj9 = null;
-                        try
-                        {
-                            while (true)
-                            {
-                                if (!(list14.MoveNext()))
-                                {
-                                    break;
-                                }
-                                if (list14.Current == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                if (list14.Current.isEnabled != false)
-                                {
-                                    if (list14.Current.isInJukebox != false)
-                                    {
-                                        RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                                        List<MusicTrack> list15 = MusicUtility.tracks;
-                                        if (list15 == null)
-                                        {
-                                            throw new NullReferenceException();
-                                        }
-                                        object obj11 = (global::WebPort.Raw.Add(list15, list14.Current));
-                                    }
-                                }
-                            }
-                        }
-                        catch (System.Exception __ex)
-                        {
-                            ;
-                            throw;
-                        }
-                        list14.Dispose();
-                        RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                        List<MusicTrack> list16 = MusicUtility.tracks;
-                        if (list16 != null)
-                        {
-                            list16.Sort();
-                            return MusicUtility.tracks;
-                        }
-                    }
-                }
-                throw new NullReferenceException();
-                L_1804b4ce2:
-                throw new NullReferenceException();
-                L_1804b4ce8:
-                throw new NullReferenceException();
+                Mu_Log("MusicUtility.GetTracks: DataManager.Instance is null");
+                return list;
             }
+            List<MusicTrack> source = DataManager.Instance.unsortedMusic;
+            if (source == null)
+            {
+                Mu_Log("MusicUtility.GetTracks: DataManager.unsortedMusic is null");
+                return list;
+            }
+            foreach (MusicTrack track in source)
+            {
+                if (track == null) continue;
+                if (!track.isEnabled) continue;
+                if (!track.isInJukebox) continue;
+                list.Add(track);
+            }
+            list.Sort();
+            return list;
         }
         // RVA: 0x4B4770 VA: 0x1804B4770
         public static List<MusicTrack> GetTracksOther()
         {
-            unsafe
+            if (MusicUtility.tracksOther != null) return MusicUtility.tracksOther;
+            List<MusicTrack> list = new List<MusicTrack>();
+            MusicUtility.tracksOther = list;
+            if (DataManager.Instance == null)
             {
-                RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                if (MusicUtility.tracksOther != null)
-                {
-                    RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                    return MusicUtility.tracksOther;
-                }
-                List<MusicTrack> list11 = new List<MusicTrack>();
-                RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                MusicUtility.tracksOther = list11;
-                if (DataManager.Instance == null)
-                {
-                    var obj4 = DataManager.Instance;
-                }
-                else
-                {
-                    List<MusicTrack> list12 = DataManager.Instance.unsortedMusic;
-                    if (list12 != null)
-                    {
-                        List<MusicTrack>.Enumerator list13 = list12.GetEnumerator();
-                        List<MusicTrack>.Enumerator list14 = list13;
-                        ;
-                        long num1 = 0;
-                        object obj9 = null;
-                        try
-                        {
-                            while (true)
-                            {
-                                if (!(list14.MoveNext()))
-                                {
-                                    break;
-                                }
-                                if (list14.Current == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                if (list14.Current.isEnabled != false)
-                                {
-                                    if (list14.Current.isInJukebox != false)
-                                    {
-                                        if (list14.Current.isInRandomPool != false)
-                                        {
-                                            int num2 = ((int)list14.Current.category);
-                                            if (num2 == 2)
-                                            {
-                                                RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                                                List<MusicTrack> list15 = MusicUtility.tracksOther;
-                                                if (list15 == null)
-                                                {
-                                                    throw new NullReferenceException();
-                                                }
-                                                object obj11 = (global::WebPort.Raw.Add(list15, list14.Current));
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        catch (System.Exception __ex)
-                        {
-                            ;
-                            throw;
-                        }
-                        list14.Dispose();
-                        RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-                        List<MusicTrack> list16 = MusicUtility.tracksOther;
-                        if (list16 != null)
-                        {
-                            list16.Sort();
-                            return MusicUtility.tracksOther;
-                        }
-                    }
-                }
-                throw new NullReferenceException();
-                L_1804b4a23:
-                throw new NullReferenceException();
-                L_1804b4a29:
-                throw new NullReferenceException();
+                Mu_Log("MusicUtility.GetTracksOther: DataManager.Instance is null");
+                return list;
             }
+            List<MusicTrack> source = DataManager.Instance.unsortedMusic;
+            if (source == null)
+            {
+                Mu_Log("MusicUtility.GetTracksOther: DataManager.unsortedMusic is null");
+                return list;
+            }
+            foreach (MusicTrack track in source)
+            {
+                if (track == null) continue;
+                if (!track.isEnabled) continue;
+                if (!track.isInJukebox) continue;
+                if (!track.isInRandomPool) continue;
+                if (track.category != MusicCategory.Other) continue;
+                list.Add(track);
+            }
+            list.Sort();
+            return list;
         }
         // RVA: 0x34A570 VA: 0x18034A570
         public MusicUtility() : base()

@@ -191,13 +191,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
     }
 }
 
-namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
-{
-    public partial class WeaponBase
-    {
-    }
-}
-
 namespace Assets.Scripts.UI.InGame.Levelup
 {
     public partial class EncounterWindows

@@ -1,4 +1,6 @@
-
+using Rewired;
+using TMPro;
+using UnityEngine.UI;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4631
 
@@ -244,90 +246,11 @@ public partial class PlayerMovement : MonoBehaviour
     // RVA: 0x33B220 VA: 0x18033B220
     public void Awake()
     {
-        Action<Water> action11 = Water.A_PlayerEnterWater;
-        Action<Water> action12 = new Action<Water>(this.OnWaterEnter);
-        Delegate delegate1 = Delegate.Combine(action11, action12);
-        if (delegate1 != null)
-        {
-            Action<Water> action13 = delegate1 as Action<Water>;
-            if (action13 == null)
-            {
-                throw new InvalidCastException();
-            }
-            Water.A_PlayerEnterWater = action13;
-            Action<Water> action14 = delegate1 as Action<Water>;
-            if (action14 == null)
-            {
-                throw new InvalidCastException();
-            }
-        }
-        else
-        {
-            Water.A_PlayerEnterWater = null;
-        }
-        Action<Water> action15 = Water.A_PlayerExitWater;
-        Action<Water> action16 = new Action<Water>(this.OnWaterExit);
-        Delegate delegate2 = Delegate.Combine(action15, action16);
-        if (delegate2 != null)
-        {
-            Action<Water> action17 = delegate2 as Action<Water>;
-            if (action17 == null)
-            {
-                throw new InvalidCastException();
-            }
-            Water.A_PlayerExitWater = action17;
-            Action<Water> action18 = delegate2 as Action<Water>;
-            if (action18 == null)
-            {
-                throw new InvalidCastException();
-            }
-        }
-        else
-        {
-            Water.A_PlayerExitWater = null;
-        }
-        Action action1 = Lava.A_PlayerEnterWater;
-        Action action2 = new Action(this.OnLavaEnter);
-        Delegate delegate3 = Delegate.Combine(action1, action2);
-        if (delegate3 != null)
-        {
-            Action action = delegate3 as Action;
-            if (action == null)
-            {
-                throw new InvalidCastException();
-            }
-            Lava.A_PlayerEnterWater = action;
-            Action action3 = delegate3 as Action;
-            if (action3 == null)
-            {
-                throw new InvalidCastException();
-            }
-        }
-        else
-        {
-            Lava.A_PlayerEnterWater = null;
-        }
-        Action action4 = Lava.A_PlayerExitWater;
-        Action action5 = new Action(this.OnLavaExit);
-        Delegate delegate4 = Delegate.Combine(action4, action5);
-        if (delegate4 != null)
-        {
-            Action action6 = delegate4 as Action;
-            if (action6 == null)
-            {
-                throw new InvalidCastException();
-            }
-            Lava.A_PlayerExitWater = action6;
-            Action action7 = delegate4 as Action;
-            if (action7 == null)
-            {
-                throw new InvalidCastException();
-            }
-        }
-        else
-        {
-            Lava.A_PlayerExitWater = null;
-        }
+        this.Pi_EnsureInitialized();
+        Water.A_PlayerEnterWater += this.OnWaterEnter;
+        Water.A_PlayerExitWater += this.OnWaterExit;
+        Lava.A_PlayerEnterWater += this.OnLavaEnter;
+        Lava.A_PlayerExitWater += this.OnLavaExit;
     }
     // RVA: 0x341270 VA: 0x180341270
     public void OnDestroy()
@@ -2444,12 +2367,9 @@ public partial class PlayerMovement : MonoBehaviour
     // RVA: 0x33D960 VA: 0x18033D960
     public Vector3 GetVelocity()
     {
-        if (this.rb == null)
-        {
-            throw new NullReferenceException();
-        }
-        Vector3 vector31 = this.rb.velocity;
-        return vector31;
+        this.rb = this.Pi_FindBody();
+        if (this.rb == null) return Vector3.zero;
+        return this.rb.velocity;
     }
     // RVA: 0x33D1A0 VA: 0x18033D1A0
     public float GetAverageVelocity()

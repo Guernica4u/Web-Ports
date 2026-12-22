@@ -43,15 +43,16 @@ public partial class SpawnPlayerPortal : MonoBehaviour
     {
         if (MapController.index != 0 || SaveManager.__field_Instance.config.cfGameSettings.skip_portal_animation != 1)
         {
-            this.StartCoroutine(this.DoPortalImpl());
+            this.StartCoroutine(this.Ud_DoPortalImpl());
             return;
         }
+
         Vector3 forward = this.transform.forward;
         MyPlayer.Instance.Spawn(this.transform.position, forward, false);
         MyPlayer.Instance.playerInput.SetSpawnDirection(VectorExtensions.XZVector(-forward), 0f);
-        Transform camera = PlayerCamera.Instance.transform;
-        camera.position = this.transform.position - forward * 5f + Vector3.up * 5f;
-        camera.LookAt(this.transform);
+        Transform cameraTransform = PlayerCamera.Instance.transform;
+        cameraTransform.position = this.transform.position - forward * 5f + Vector3.up * 5f;
+        cameraTransform.LookAt(this.transform);
         GameManager.Instance.StartPlaying();
         UiManager.Instance.mapTile.StartAnimation();
         PlayerCamera.Instance.cameraState = PlayerCamera.ECameraState.Player3rd;

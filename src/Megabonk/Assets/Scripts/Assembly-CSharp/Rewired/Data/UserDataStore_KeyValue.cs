@@ -1,3 +1,8 @@
+using System.IO;
+using System.Reflection;
+using TMPro;
+using UnityEngine.TextCore;
+using UnityEngine.UI;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5264
 
@@ -287,45 +292,45 @@ namespace Rewired.Data
                 RuntimeHelpers.RunClassConstructor(typeof(UserDataStore_KeyValue).TypeHandle);
                 string text1 = string.Concat("Rewired: ", UserDataStore_KeyValue.thisScriptName, " is disabled and will not save any data.");
                 RuntimeHelpers.RunClassConstructor(typeof(Debug).TypeHandle);
-                Debug.LogWarning(text1, this); return;
+                Debug.LogWarning(text1, this);
+                return;
             }
-            else
+            RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
+            ReInput.PlayerHelper playerHelper1 = ReInput.players;
+            if (playerHelper1 == null)
             {
-                RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                ReInput.PlayerHelper playerHelper1 = ReInput.players;
-                if (playerHelper1 != null)
-                {
-                    Player player1 = playerHelper1.GetPlayer(playerId);
-                    if (player1 == null)
-                    {
-                        return;
-                    }
-                    ReInput.MappingHelper mappingHelper1 = ReInput.mapping;
-                    if (mappingHelper1 != null)
-                    {
-                        InputBehavior inputBehavior1 = mappingHelper1.GetInputBehavior(playerId, behaviorId);
-                        if (inputBehavior1 == null)
-                        {
-                            return;
-                        }
-                        int num1 = inputBehavior1.id;
-                        string text2 = this.GetInputBehaviorKey(player1, num1);
-                        UserDataStore_KeyValue.IDataStore dataStore1 = this.dataStore;
-                        string text3 = inputBehavior1.ToJsonString();
-                        if (dataStore1 != null)
-                        {
-                            object obj16 = sub_1800031a0(4, typeof(UserDataStore_KeyValue.IDataStore), dataStore1, text2);
-                            UserDataStore_KeyValue.IDataStore dataStore2 = this.dataStore;
-                            if (dataStore2 != null)
-                            {
-                                bool flag1 = dataStore2.Save();
-                                return;
-                            }
-                        }
-                    }
-                }
                 throw new NullReferenceException();
             }
+            Player player1 = playerHelper1.GetPlayer(playerId);
+            if (player1 == null)
+            {
+                return;
+            }
+            ReInput.MappingHelper mappingHelper1 = ReInput.mapping;
+            if (mappingHelper1 == null)
+            {
+                throw new NullReferenceException();
+            }
+            InputBehavior inputBehavior1 = mappingHelper1.GetInputBehavior(playerId, behaviorId);
+            if (inputBehavior1 == null)
+            {
+                return;
+            }
+            int num1 = inputBehavior1.id;
+            string text2 = this.GetInputBehaviorKey(player1, num1);
+            UserDataStore_KeyValue.IDataStore dataStore1 = this.dataStore;
+            string text3 = inputBehavior1.ToJsonString();
+            if (dataStore1 == null)
+            {
+                throw new NullReferenceException();
+            }
+            dataStore1.SetValue(text2, text3);
+            UserDataStore_KeyValue.IDataStore dataStore2 = this.dataStore;
+            if (dataStore2 == null)
+            {
+                throw new NullReferenceException();
+            }
+            dataStore2.Save();
         }
         // RVA: 0x399E90 VA: 0x180399E90 Slot: 16
         public override void Load()
@@ -528,11 +533,23 @@ namespace Rewired.Data
             {
                 throw new NullReferenceException();
             }
-            sub_180002470(2, typeof(UserDataStore_KeyValue.IDataStore), dataStore1); return;
+            dataStore1.Clear();
+            return;
         }
         // RVA: 0x396940 VA: 0x180396940
         public int LoadAll()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadAll()"); return default; }
+        {
+            if (!ReInput.isReady) return 0;
+            int num = this._loadKeyboardAssignments || this._loadMouseAssignments || this._loadJoystickAssignments
+                ? (this.LoadControllerAssignmentsNow() ? 1 : 0)
+                : 0;
+            IList<Player> allPlayers = ReInput.players.AllPlayers;
+            for (int i = 0; i < allPlayers.Count; i++)
+            {
+                num += this.LoadPlayerDataNow(allPlayers[i]);
+            }
+            return this.LoadAllJoystickCalibrationData() + num;
+        }
         // RVA: 0x399A40 VA: 0x180399A40
         public int LoadPlayerDataNow(int playerId)
         {
@@ -547,10 +564,42 @@ namespace Rewired.Data
         }
         // RVA: 0x399AC0 VA: 0x180399AC0
         public int LoadPlayerDataNow(Player player)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadPlayerDataNow(Player)"); return default; }
+        {
+            if (player == null)
+            {
+                return 0;
+            }
+            int num = this.LoadInputBehaviors(player.id);
+            int num2 = this.LoadControllerMaps(player.id, ControllerType.Keyboard, 0);
+            int num3 = this.LoadControllerMaps(player.id, ControllerType.Mouse, 0);
+            int num4 = num3 + num2 + num;
+            foreach (Joystick joystick in player.controllers.Joysticks)
+            {
+                num4 += this.LoadControllerMaps(player.id, ControllerType.Joystick, joystick.id);
+            }
+            this.RefreshLayoutManager(player.id);
+            return num4;
+        }
         // RVA: 0x3966B0 VA: 0x1803966B0
         public int LoadAllJoystickCalibrationData()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadAllJoystickCalibrationData()"); return default; }
+        {
+            int num = 0;
+            IList<Joystick> joysticks = ReInput.controllers.Joysticks;
+            for (int i = 0; i < joysticks.Count; i++)
+            {
+                Joystick joystick = joysticks[i];
+                if (joystick != null)
+                {
+                    string json;
+                    UserDataStore_KeyValue.TryGetString(this.dataStore, this.GetJoystickCalibrationMapKey(joystick), out json);
+                    if (joystick.ImportCalibrationMapFromJsonString(json))
+                    {
+                        num++;
+                    }
+                }
+            }
+            return num;
+        }
         // RVA: 0x399360 VA: 0x180399360
         public int LoadJoystickCalibrationData(Joystick joystick)
         {
@@ -583,7 +632,20 @@ namespace Rewired.Data
         }
         // RVA: 0x3994B0 VA: 0x1803994B0
         public int LoadJoystickData(int joystickId)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadJoystickData(int)"); return default; }
+        {
+            int num = 0;
+            IList<Player> allPlayers = ReInput.players.AllPlayers;
+            for (int i = 0; i < allPlayers.Count; i++)
+            {
+                Player player = allPlayers[i];
+                if (player.controllers.ContainsController(ControllerType.Joystick, joystickId))
+                {
+                    num += this.LoadControllerMaps(player.id, ControllerType.Joystick, joystickId);
+                    this.RefreshLayoutManager(player.id);
+                }
+            }
+            return this.LoadJoystickCalibrationData(ReInput.controllers.GetJoystick(joystickId)) + num;
+        }
         // RVA: 0x396CC0 VA: 0x180396CC0
         public int LoadControllerDataNow(int playerId, ControllerType controllerType, int controllerId)
         {
@@ -618,10 +680,54 @@ namespace Rewired.Data
 { global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadControllerMap(Player,ControllerIdentifier,int,int)"); return default; }
         // RVA: 0x396F30 VA: 0x180396F30
         public bool LoadControllerElementMapByRole(Player player, Controller controller, string role, int mapCategoryId, int layoutId, Dictionary<string, UserDataStore_KeyValue.ControllerElementByRoleMap> elementByRoleMaps)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadControllerElementMapByRole(Player,Controller,string,int,int,Dictionary<string, UserDataStore_KeyValue.ControllerElementByRoleMap>)"); return default; }
+        {
+            if (string.IsNullOrEmpty(role))
+            {
+                return false;
+            }
+            this._sb.Length = 0;
+            this._sb.Append("playerId=");
+            this._sb.Append(player.id);
+            UserDataStore_KeyValue.AppendControllerElementByRoleMapKey(this._sb, role, mapCategoryId, layoutId, 0);
+            UserDataStore_KeyValue.IDataStore dataStore = this.dataStore;
+            string key = this._sb.ToString();
+            string json;
+            if (!UserDataStore_KeyValue.TryGetString(dataStore, key, out json))
+            {
+                return false;
+            }
+            if (string.IsNullOrEmpty(json))
+            {
+                return false;
+            }
+            UserDataStore_KeyValue.ControllerElementByRoleMap map = UserDataStore_KeyValue.ControllerElementByRoleMap.FromJson(role, json);
+            if (map == null)
+            {
+                return false;
+            }
+            if (elementByRoleMaps == null)
+            {
+                throw new NullReferenceException();
+            }
+            elementByRoleMaps[role] = map;
+            return true;
+        }
         // RVA: 0x398400 VA: 0x180398400
         public int LoadInputBehaviors(int playerId)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadInputBehaviors(int)"); return default; }
+        {
+            Player player = ReInput.players.GetPlayer(playerId);
+            if (player == null)
+            {
+                return 0;
+            }
+            IList<InputBehavior> inputBehaviors = ReInput.mapping.GetInputBehaviors(player.id);
+            int num = 0;
+            for (int i = 0; i < inputBehaviors.Count; i++)
+            {
+                num += this.LoadInputBehaviorNow(player, inputBehaviors[i]);
+            }
+            return num;
+        }
         // RVA: 0x398190 VA: 0x180398190
         public int LoadInputBehaviorNow(int playerId, int behaviorId)
         {
@@ -688,32 +794,49 @@ namespace Rewired.Data
         // RVA: 0x396C30 VA: 0x180396C30
         public bool LoadControllerAssignmentsNow()
         {
-            bool flag1;
-            UserDataStore_KeyValue.ControllerAssignmentSaveInfo controllerAssignmentSaveInfo1 = this.LoadControllerAssignmentData();
-            if (controllerAssignmentSaveInfo1 == null)
+            UserDataStore_KeyValue.ControllerAssignmentSaveInfo data = this.LoadControllerAssignmentData();
+            if (data == null)
             {
                 return false;
             }
-            if (this._loadKeyboardAssignments)
+            if (this._loadKeyboardAssignments || this._loadMouseAssignments)
             {
-                flag1 = this.LoadKeyboardAndMouseAssignmentsNow(controllerAssignmentSaveInfo1);
-            }
-            else if (!this._loadMouseAssignments)
-            {
-            }
-            else
-            {
-                flag1 = this.LoadKeyboardAndMouseAssignmentsNow(controllerAssignmentSaveInfo1);
+                this.LoadKeyboardAndMouseAssignmentsNow(data);
             }
             if (this._loadJoystickAssignments)
             {
-                bool flag2 = this.LoadJoystickAssignmentsNow(controllerAssignmentSaveInfo1);
+                this.LoadJoystickAssignmentsNow(data);
             }
             return true;
         }
         // RVA: 0x399740 VA: 0x180399740
         public bool LoadKeyboardAndMouseAssignmentsNow(UserDataStore_KeyValue.ControllerAssignmentSaveInfo data)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadKeyboardAndMouseAssignmentsNow(UserDataStore_KeyValue.ControllerAssignmentSaveInfo)"); return default; }
+        {
+            if (data == null)
+            {
+                data = this.LoadControllerAssignmentData();
+                if (data == null)
+                {
+                    return false;
+                }
+            }
+            foreach (Player player in ReInput.players.AllPlayers)
+            {
+                if (data.ContainsPlayer(player.id))
+                {
+                    UserDataStore_KeyValue.ControllerAssignmentSaveInfo.PlayerInfo playerInfo = data.players[data.IndexOfPlayer(player.id)];
+                    if (this._loadKeyboardAssignments)
+                    {
+                        player.controllers.hasKeyboard = playerInfo.hasKeyboard;
+                    }
+                    if (this._loadMouseAssignments)
+                    {
+                        player.controllers.hasMouse = playerInfo.hasMouse;
+                    }
+                }
+            }
+            return true;
+        }
         // RVA: 0x3986A0 VA: 0x1803986A0
         public bool LoadJoystickAssignmentsNow(UserDataStore_KeyValue.ControllerAssignmentSaveInfo data)
 { global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.LoadJoystickAssignmentsNow(UserDataStore_KeyValue.ControllerAssignmentSaveInfo)"); return default; }
@@ -768,7 +891,28 @@ namespace Rewired.Data
         }
         // RVA: 0x39A620 VA: 0x18039A620
         public void SaveAll()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SaveAll()"); }
+        {
+            IList<Player> allPlayers = ReInput.players.AllPlayers;
+            for (int i = 0; i < allPlayers.Count; i++)
+            {
+                this.SavePlayerDataNow(allPlayers[i]);
+            }
+            this.SaveAllJoystickCalibrationData();
+            if (this._loadKeyboardAssignments || this._loadMouseAssignments || this._loadJoystickAssignments)
+            {
+                this.SaveControllerAssignments();
+            }
+            UserDataStore_KeyValue.IDataStore dataStore = this.dataStore;
+            if (dataStore == null)
+            {
+                throw new NullReferenceException();
+            }
+            dataStore.Save();
+            for (int j = 0; j < allPlayers.Count; j++)
+            {
+                this.OnControllerMapsSaved(allPlayers[j]);
+            }
+        }
         // RVA: 0x39C850 VA: 0x18039C850
         public void SavePlayerDataNow(int playerId)
         {
@@ -792,7 +936,35 @@ namespace Rewired.Data
 { global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SavePlayerDataNow(Player)"); }
         // RVA: 0x39A3B0 VA: 0x18039A3B0
         public void SaveAllJoystickCalibrationData()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SaveAllJoystickCalibrationData()"); }
+        {
+            IList<Joystick> joysticks = ReInput.controllers.Joysticks;
+            for (int i = 0; i < joysticks.Count; i++)
+            {
+                Joystick joystick = joysticks[i];
+                if (joystick == null)
+                {
+                    continue;
+                }
+                JoystickCalibrationMapSaveData saveData = joystick.GetCalibrationMapSaveData();
+                string key = this.GetJoystickCalibrationMapKey(joystick);
+                UserDataStore_KeyValue.IDataStore dataStore = this.dataStore;
+                if (saveData == null)
+                {
+                    throw new NullReferenceException();
+                }
+                CalibrationMap map = saveData.map;
+                if (map == null)
+                {
+                    throw new NullReferenceException();
+                }
+                string json = map.ToJsonString();
+                if (dataStore == null)
+                {
+                    throw new NullReferenceException();
+                }
+                dataStore.SetValue(key, json);
+            }
+        }
         // RVA: 0x39C490 VA: 0x18039C490
         public void SaveJoystickCalibrationData(int joystickId)
         {
@@ -807,10 +979,39 @@ namespace Rewired.Data
         }
         // RVA: 0x39C510 VA: 0x18039C510
         public void SaveJoystickCalibrationData(Joystick joystick)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SaveJoystickCalibrationData(Joystick)"); }
+        {
+            if (joystick == null)
+            {
+                return;
+            }
+            JoystickCalibrationMapSaveData saveData = joystick.GetCalibrationMapSaveData();
+            string key = this.GetJoystickCalibrationMapKey(joystick);
+            UserDataStore_KeyValue.IDataStore dataStore = this.dataStore;
+            if (saveData != null && saveData.map != null)
+            {
+                string json = saveData.map.ToJsonString();
+                if (dataStore != null)
+                {
+                    dataStore.SetValue(key, json);
+                    return;
+                }
+            }
+            throw new NullReferenceException();
+        }
         // RVA: 0x39C5E0 VA: 0x18039C5E0
         public void SaveJoystickData(int joystickId)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SaveJoystickData(int)"); }
+        {
+            IList<Player> allPlayers = ReInput.players.AllPlayers;
+            for (int i = 0; i < allPlayers.Count; i++)
+            {
+                Player player = allPlayers[i];
+                if (player.controllers.ContainsController(ControllerType.Joystick, joystickId))
+                {
+                    this.SaveControllerMaps(player.id, ControllerType.Joystick, joystickId);
+                }
+            }
+            this.SaveJoystickCalibrationData(ReInput.controllers.GetJoystick(joystickId));
+        }
         // RVA: 0x39AE00 VA: 0x18039AE00
         public void SaveControllerDataNow(int playerId, ControllerType controllerType, int controllerId)
         {
@@ -1008,10 +1209,124 @@ namespace Rewired.Data
 { global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SaveControllerMapByController(Player,ControllerMap)"); }
         // RVA: 0x39B080 VA: 0x18039B080
         public void SaveControllerMapByControllerElementRole(Player player, Controller controller, ControllerMap controllerMap)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SaveControllerMapByControllerElementRole(Player,Controller,ControllerMap)"); }
+        {
+            if (controller == null)
+            {
+                return;
+            }
+            this.SaveControllerMapByController(player, controllerMap);
+            if (controllerMap == null)
+            {
+                throw new NullReferenceException();
+            }
+            IList<ActionElementMap> elementMaps = controllerMap.ElementMaps;
+            Dictionary<string, UserDataStore_KeyValue.ControllerElementByRoleMap> maps = null;
+            for (int i = 0; i < controller.elementCount; i++)
+            {
+                Controller.Element element = controller.Elements[i];
+                if (element == null)
+                {
+                    throw new NullReferenceException();
+                }
+                ControllerElementIdentifier elementIdentifier = element.elementIdentifier;
+                if (elementIdentifier == null)
+                {
+                    throw new NullReferenceException();
+                }
+                string role = elementIdentifier.role;
+                if (string.IsNullOrEmpty(role))
+                {
+                    continue;
+                }
+                if (elementMaps == null)
+                {
+                    throw new NullReferenceException();
+                }
+                bool flag = false;
+                for (int j = 0; j < elementMaps.Count; j++)
+                {
+                    ActionElementMap elementMap = elementMaps[j];
+                    if (elementMap == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    Controller.Element element2 = controller.GetElementById(elementMap.elementIdentifierId);
+                    if (element2 == null)
+                    {
+                        continue;
+                    }
+                    ControllerElementIdentifier elementIdentifier2 = element2.elementIdentifier;
+                    if (elementIdentifier2 == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    if (elementIdentifier2.role != role)
+                    {
+                        continue;
+                    }
+                    flag |= this.AddControllerElementByRoleMapEntry(player, controllerMap.controller, elementMap, ref maps);
+                }
+                if (!flag)
+                {
+                    if (maps == null)
+                    {
+                        maps = new Dictionary<string, UserDataStore_KeyValue.ControllerElementByRoleMap>();
+                    }
+                    UserDataStore_KeyValue.ControllerElementByRoleMap map = new UserDataStore_KeyValue.ControllerElementByRoleMap();
+                    map.role = role;
+                    maps.Add(role, map);
+                }
+            }
+            if (maps == null)
+            {
+                return;
+            }
+            foreach (KeyValuePair<string, UserDataStore_KeyValue.ControllerElementByRoleMap> pair in maps)
+            {
+                this._sb.Length = 0;
+                this._sb.Append("playerId=");
+                this._sb.Append(player.id);
+                UserDataStore_KeyValue.AppendControllerElementByRoleMapKey(this._sb, pair.Value.role, controllerMap.categoryId, controllerMap.layoutId, 0);
+                UserDataStore_KeyValue.IDataStore dataStore = this.dataStore;
+                string key = this._sb.ToString();
+                string json = pair.Value.ToJson();
+                if (dataStore == null)
+                {
+                    throw new NullReferenceException();
+                }
+                dataStore.SetValue(key, json);
+            }
+        }
         // RVA: 0x394BD0 VA: 0x180394BD0
         public bool AddControllerElementByRoleMapEntry(Player player, Controller controller, ActionElementMap elementMap, ref Dictionary<string, UserDataStore_KeyValue.ControllerElementByRoleMap> maps)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.AddControllerElementByRoleMapEntry(Player,Controller,ActionElementMap,Dictionary<string, UserDataStore_KeyValue.ControllerElementByRoleMap>)"); return default; }
+        {
+            if (elementMap == null)
+            {
+                throw new NullReferenceException();
+            }
+            if (controller == null)
+            {
+                throw new NullReferenceException();
+            }
+            ControllerElementIdentifier elementIdentifier = controller.GetElementIdentifierById(elementMap.elementIdentifierId);
+            if (elementIdentifier != null && !string.IsNullOrEmpty(elementIdentifier.role))
+            {
+                if (maps == null)
+                {
+                    maps = new Dictionary<string, UserDataStore_KeyValue.ControllerElementByRoleMap>();
+                }
+                UserDataStore_KeyValue.ControllerElementByRoleMap map;
+                if (!maps.TryGetValue(elementIdentifier.role, out map))
+                {
+                    map = new UserDataStore_KeyValue.ControllerElementByRoleMap();
+                    map.role = elementIdentifier.role;
+                    maps.Add(elementIdentifier.role, map);
+                }
+                map.Add(elementMap);
+                return true;
+            }
+            return false;
+        }
         // RVA: 0x39C380 VA: 0x18039C380
         public void SaveInputBehaviors(Player player, PlayerSaveData playerSaveData)
 { global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SaveInputBehaviors(Player,PlayerSaveData)"); }
@@ -1020,38 +1335,40 @@ namespace Rewired.Data
         {
             RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
             ReInput.PlayerHelper playerHelper1 = ReInput.players;
-            if (playerHelper1 != null)
+            if (playerHelper1 == null)
             {
-                Player player1 = playerHelper1.GetPlayer(playerId);
-                if (player1 == null)
-                {
-                    return;
-                }
-                ReInput.MappingHelper mappingHelper1 = ReInput.mapping;
-                if (mappingHelper1 != null)
-                {
-                    InputBehavior inputBehavior1 = mappingHelper1.GetInputBehavior(playerId, behaviorId);
-                    if (inputBehavior1 == null)
-                    {
-                        return;
-                    }
-                    int num1 = inputBehavior1.id;
-                    string text1 = this.GetInputBehaviorKey(player1, num1);
-                    UserDataStore_KeyValue.IDataStore dataStore1 = this.dataStore;
-                    string text2 = inputBehavior1.ToJsonString();
-                    if (dataStore1 != null)
-                    {
-                        object obj15 = sub_1800031a0(4, typeof(UserDataStore_KeyValue.IDataStore), dataStore1, text1);
-                        UserDataStore_KeyValue.IDataStore dataStore2 = this.dataStore;
-                        if (dataStore2 != null)
-                        {
-                            bool flag1 = dataStore2.Save();
-                            return;
-                        }
-                    }
-                }
+                throw new NullReferenceException();
             }
-            throw new NullReferenceException();
+            Player player1 = playerHelper1.GetPlayer(playerId);
+            if (player1 == null)
+            {
+                return;
+            }
+            ReInput.MappingHelper mappingHelper1 = ReInput.mapping;
+            if (mappingHelper1 == null)
+            {
+                throw new NullReferenceException();
+            }
+            InputBehavior inputBehavior1 = mappingHelper1.GetInputBehavior(playerId, behaviorId);
+            if (inputBehavior1 == null)
+            {
+                return;
+            }
+            int num1 = inputBehavior1.id;
+            string text1 = this.GetInputBehaviorKey(player1, num1);
+            UserDataStore_KeyValue.IDataStore dataStore1 = this.dataStore;
+            string text2 = inputBehavior1.ToJsonString();
+            if (dataStore1 == null)
+            {
+                throw new NullReferenceException();
+            }
+            dataStore1.SetValue(text1, text2);
+            UserDataStore_KeyValue.IDataStore dataStore2 = this.dataStore;
+            if (dataStore2 == null)
+            {
+                throw new NullReferenceException();
+            }
+            dataStore2.Save();
         }
         // RVA: 0x39C080 VA: 0x18039C080
         public void SaveInputBehaviorNow(Player player, InputBehavior inputBehavior)
@@ -1072,11 +1389,37 @@ namespace Rewired.Data
             {
                 throw new NullReferenceException();
             }
-            object obj11 = sub_1800031a0(4, typeof(UserDataStore_KeyValue.IDataStore), dataStore1, text1);
+            dataStore1.SetValue(text1, text2);
         }
         // RVA: 0x39A950 VA: 0x18039A950
         public bool SaveControllerAssignments()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SaveControllerAssignments()"); return default; }
+        {
+            UserDataStore_KeyValue.ControllerAssignmentSaveInfo saveInfo = new UserDataStore_KeyValue.ControllerAssignmentSaveInfo(ReInput.players.allPlayerCount);
+            for (int i = 0; i < ReInput.players.allPlayerCount; i++)
+            {
+                Player player = ReInput.players.AllPlayers[i];
+                UserDataStore_KeyValue.ControllerAssignmentSaveInfo.PlayerInfo playerInfo = new UserDataStore_KeyValue.ControllerAssignmentSaveInfo.PlayerInfo();
+                saveInfo.players[i] = playerInfo;
+                playerInfo.id = player.id;
+                playerInfo.hasKeyboard = player.controllers.hasKeyboard;
+                playerInfo.hasMouse = player.controllers.hasMouse;
+                playerInfo.joysticks = new UserDataStore_KeyValue.ControllerAssignmentSaveInfo.JoystickInfo[player.controllers.joystickCount];
+                for (int j = 0; j < player.controllers.joystickCount; j++)
+                {
+                    Joystick joystick = player.controllers.Joysticks[j];
+                    playerInfo.joysticks[j] = new UserDataStore_KeyValue.ControllerAssignmentSaveInfo.JoystickInfo
+                    {
+                        instanceGuid = joystick.deviceInstanceGuid,
+                        id = joystick.id,
+                        hardwareIdentifier = joystick.hardwareIdentifier
+                    };
+                }
+            }
+            string json = JsonWriter.ToJson(saveInfo);
+            this.dataStore.SetValue("ControllerAssignments", json);
+            this.dataStore.Save();
+            return true;
+        }
         // RVA: 0x395640 VA: 0x180395640
         public static void AppendPlayerKey(StringBuilder sb, Player player)
         {
@@ -1119,7 +1462,17 @@ namespace Rewired.Data
         }
         // RVA: 0x396510 VA: 0x180396510
         public string GetJoystickCalibrationMapKey(Joystick joystick)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.GetJoystickCalibrationMapKey(Joystick)"); return default; }
+        {
+            this._sb.Length = 0;
+            this._sb.Append("dataType=CalibrationMap");
+            this._sb.Append("|controllerType=");
+            this._sb.Append((int)joystick.type);
+            this._sb.Append("|hardwareIdentifier=");
+            this._sb.Append(joystick.hardwareIdentifier);
+            this._sb.Append("|hardwareGuid=");
+            this._sb.Append(joystick.hardwareTypeGuid.ToString());
+            return this._sb.ToString();
+        }
         // RVA: 0x396320 VA: 0x180396320
         public string GetInputBehaviorKey(Player player, int inputBehaviorId)
         {
@@ -1208,11 +1561,53 @@ namespace Rewired.Data
         public void AddDefaultMappingsForNewActions(ControllerIdentifier controllerIdentifier, ControllerMap controllerMap, List<int> knownActionIds)
 { global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.AddDefaultMappingsForNewActions(ControllerIdentifier,ControllerMap,List<int>)"); }
         // RVA: 0x395710 VA: 0x180395710
-        public unsafe Joystick FindJoystickPrecise(UserDataStore_KeyValue.ControllerAssignmentSaveInfo.JoystickInfo joystickInfo)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.FindJoystickPrecise(UserDataStore_KeyValue.ControllerAssignmentSaveInfo.JoystickInfo)"); return default; }
+        public Joystick FindJoystickPrecise(UserDataStore_KeyValue.ControllerAssignmentSaveInfo.JoystickInfo joystickInfo)
+        {
+            if (joystickInfo != null && joystickInfo.instanceGuid != Guid.Empty)
+            {
+                IList<Joystick> joysticks = ReInput.controllers.Joysticks;
+                for (int i = 0; i < joysticks.Count; i++)
+                {
+                    Joystick joystick = joysticks[i];
+                    if (joystick.deviceInstanceGuid == joystickInfo.instanceGuid)
+                    {
+                        return joystick;
+                    }
+                }
+            }
+            return null;
+        }
         // RVA: 0x39CDB0 VA: 0x18039CDB0
         public bool TryFindJoysticksImprecise(UserDataStore_KeyValue.ControllerAssignmentSaveInfo.JoystickInfo joystickInfo, out List<Joystick> matches)
-{ matches = default; global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.TryFindJoysticksImprecise(UserDataStore_KeyValue.ControllerAssignmentSaveInfo.JoystickInfo,List<Joystick>)"); return default; }
+        {
+            matches = null;
+            if (joystickInfo == null)
+            {
+                return false;
+            }
+            if (string.IsNullOrEmpty(joystickInfo.hardwareIdentifier))
+            {
+                return false;
+            }
+            IList<Joystick> joysticks = ReInput.controllers.Joysticks;
+            for (int i = 0; i < joysticks.Count; i++)
+            {
+                Joystick joystick = joysticks[i];
+                if (joystick == null)
+                {
+                    break;
+                }
+                if (string.Equals(joystick.hardwareIdentifier, joystickInfo.hardwareIdentifier, StringComparison.OrdinalIgnoreCase))
+                {
+                    if (matches == null)
+                    {
+                        matches = new List<Joystick>();
+                    }
+                    matches.Add(joystick);
+                }
+            }
+            return matches != null;
+        }
         // RVA: 0x39A320 VA: 0x18039A320
         public void RefreshLayoutManager(int playerId)
 { global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.RefreshLayoutManager(int)"); }
@@ -1224,10 +1619,27 @@ namespace Rewired.Data
 { global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.GetDuplicateIndex(Player,ControllerIdentifier)"); return default; }
         // RVA: 0x39D060 VA: 0x18039D060
         public static bool TryGetString(UserDataStore_KeyValue.IDataStore store, string key, out string result)
-{ result = default; global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.TryGetString(UserDataStore_KeyValue.IDataStore,string,string)"); return default; }
+        {
+            if (store != null && !string.IsNullOrEmpty(key))
+            {
+                object obj;
+                if (store.TryGetValue(key, out obj))
+                {
+                    result = obj as string;
+                    return result != null;
+                }
+            }
+            result = null;
+            return false;
+        }
         // RVA: 0x39CCF0 VA: 0x18039CCF0
         public static int SortOldestToNewest(ControllerMapSaveData a, ControllerMapSaveData b)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.SortOldestToNewest(ControllerMapSaveData,ControllerMapSaveData)"); return default; }
+        {
+            ControllerMap mapA = a.map;
+            if (mapA == null) return b.map != null ? -1 : 0;
+            if (b.map == null) return 1;
+            return a.map.modifiedTime.CompareTo(b.map.modifiedTime);
+        }
         // RVA: 0x39D270 VA: 0x18039D270
         public UserDataStore_KeyValue() : base()
         {
@@ -1556,7 +1968,20 @@ namespace Rewired.Data
             }
             // RVA: 0x39F6C0 VA: 0x18039F6C0
             public void Add(ActionElementMap elementMap)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.ControllerElementByRoleMap.Add(ActionElementMap)"); }
+            {
+                if (elementMap == null)
+                {
+                    throw new NullReferenceException();
+                }
+                this.data.Add(new UserDataStore_KeyValue.ControllerElementByRoleMap.Entry
+                {
+                    actionId = elementMap.actionId,
+                    elementType = elementMap.elementType,
+                    axisRange = elementMap.axisRange,
+                    invert = elementMap.invert,
+                    axisContribution = elementMap.axisContribution
+                });
+            }
             // RVA: 0x39FBF0 VA: 0x18039FBF0 Slot: 3
             public override string ToString()
             {
@@ -1625,7 +2050,7 @@ namespace Rewired.Data
             // RVA: 0x39F9E0 VA: 0x18039F9E0
             public string ToJson()
             {
-                return (string)sub_1817b2820(this);
+                return JsonWriter.ToJson(this);
             }
             // RVA: 0x39F8C0 VA: 0x18039F8C0
             public static UserDataStore_KeyValue.ControllerElementByRoleMap FromJson(string role, string json)
@@ -1648,7 +2073,48 @@ namespace Rewired.Data
                 public Pole axisContribution; // 0x20
                 // RVA: 0x3A21C0 VA: 0x1803A21C0
                 public bool TryGetElementAssignment(ControllerType controllerType, Controller.Element targetElement, out ElementAssignment assignment)
-{ assignment = default; global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue.ControllerElementByRoleMap.Entry.TryGetElementAssignment(ControllerType,Controller.Element,ElementAssignment)"); return default; }
+                {
+                    if (targetElement == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    if (targetElement.type == this.elementType)
+                    {
+                        ControllerElementIdentifier elementIdentifier = targetElement.elementIdentifier;
+                        if (elementIdentifier == null)
+                        {
+                            throw new NullReferenceException();
+                        }
+                        assignment = ElementAssignment.CompleteAssignment(controllerType, targetElement.type, elementIdentifier.id, this.axisRange, KeyCode.None, ModifierKeyFlags.None, this.actionId, this.axisContribution, this.invert);
+                        return true;
+                    }
+                    if (this.elementType != ControllerElementType.Axis)
+                    {
+                        if (this.elementType == ControllerElementType.Button && targetElement.type == ControllerElementType.Axis)
+                        {
+                            ControllerElementIdentifier elementIdentifier2 = targetElement.elementIdentifier;
+                            if (elementIdentifier2 == null)
+                            {
+                                throw new NullReferenceException();
+                            }
+                            assignment = ElementAssignment.CompleteAssignment(controllerType, targetElement.type, elementIdentifier2.id, AxisRange.Positive, KeyCode.None, ModifierKeyFlags.None, this.actionId, this.axisContribution, false);
+                            return true;
+                        }
+                    }
+                    else if (targetElement.type == ControllerElementType.Button)
+                    {
+                        Pole axisContribution = this.axisRange != AxisRange.Full ? this.axisContribution : (this.invert ? Pole.Negative : this.axisContribution);
+                        ControllerElementIdentifier elementIdentifier3 = targetElement.elementIdentifier;
+                        if (elementIdentifier3 == null)
+                        {
+                            throw new NullReferenceException();
+                        }
+                        assignment = ElementAssignment.CompleteAssignment(controllerType, targetElement.type, elementIdentifier3.id, AxisRange.Full, KeyCode.None, ModifierKeyFlags.None, this.actionId, axisContribution, false);
+                        return true;
+                    }
+                    assignment = default;
+                    return false;
+                }
                 // RVA: 0x3A2000 VA: 0x1803A2000 Slot: 3
                 public override string ToString()
                 {
@@ -1782,7 +2248,39 @@ namespace Rewired.Data
             }
             // RVA: 0x3AFA10 VA: 0x1803AFA10 Slot: 6
             bool IEnumerator.MoveNext()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_KeyValue._LoadJoystickAssignmentsDeferred_d__81.MoveNext()"); return default; }
+            {
+                int state = this.__1__state;
+                if (state == 0)
+                {
+                    this.__1__state = -1;
+                    if (this.__4__this == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    this.__4__this._deferredJoystickAssignmentLoadPending = true;
+                    this.__2__current = new WaitForEndOfFrame();
+                    this.__1__state = 1;
+                    return true;
+                }
+                if (state != 1)
+                {
+                    return false;
+                }
+                this.__1__state = -1;
+                UserDataStore_KeyValue userDataStore = this.__4__this;
+                if (!ReInput.isReady)
+                {
+                    return false;
+                }
+                if (userDataStore == null)
+                {
+                    throw new NullReferenceException();
+                }
+                userDataStore.LoadJoystickAssignmentsNow(null);
+                userDataStore.SaveControllerAssignments();
+                userDataStore._deferredJoystickAssignmentLoadPending = false;
+                return false;
+            }
             // RVA: 0x3AFB40 VA: 0x1803AFB40 Slot: 8
             void IEnumerator.Reset()
             {

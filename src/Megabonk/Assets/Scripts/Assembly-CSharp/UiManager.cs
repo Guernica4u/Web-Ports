@@ -1,3 +1,6 @@
+using System.Collections;
+using TMPro;
+using Assets.Scripts.Saves___Serialization.SaveFiles;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5024
 
@@ -43,8 +46,9 @@ public partial class UiManager : MonoBehaviour
     public void Start()
     {
         this.RefreshHud();
-        Transform transform1 = this.transform;
-        UiUtility.RebuildUi(transform1); return;
+        UiUtility.RebuildUi(this.transform);
+        this.Hd_ReapplyHudVisibility();
+        this.StartCoroutine(this.Hd_HudRecovery());
     }
     // RVA: 0x55E9A0 VA: 0x18055E9A0
     public void TryInit()

@@ -522,283 +522,36 @@ public partial class PlayerRenderer : MonoBehaviour
     // RVA: 0x345540 VA: 0x180345540
     public void CreateMaterials(int amount)
     {
-        unsafe
+        if (this.allMaterials == null) this.allMaterials = new List<Material>();
+        this.activeMaterials = new Material[amount];
+        while (this.allMaterials.Count < amount)
+            this.allMaterials.Add(new Material(AlwaysManager.Instance.playerMaterialPreset));
+        for (int i = 0; i < amount; i++) this.activeMaterials[i] = this.allMaterials[i];
+        Material[] materials = new Material[this.activeMaterials.Length];
+        for (int i = 0; i < materials.Length; i++) materials[i] = this.activeMaterials[i];
+        this.renderer.materials = materials;
+        for (int i = 0; i < this.activeMaterials.Length; i++)
         {
-            object obj24;
-            Material[] materialArray2;
-            if (this.allMaterials == null)
-            {
-                List<Material> list11 = new List<Material>();
-                this.allMaterials = list11;
-            }
-            Material[] materialArray1 = new Material[amount];
-            this.activeMaterials = materialArray1;
-            if (this.allMaterials != null)
-            {
-                goto L_180345add;
-            }
-            var obj17 = this.allMaterials;
-            L_180345ab6:
-            throw new NullReferenceException();
-            L_180345add:
-            List<Material> list12 = this.allMaterials;
-            while (!(global::WebPort.Raw.L(list12)._size >= amount))
-            {
-                if (AlwaysManager.Instance == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Material material1 = AlwaysManager.Instance.playerMaterialPreset;
-                List<Material> list13 = this.allMaterials;
-                Material material2 = new Material(material1);
-                if (list13 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                object obj23 = null;
-                global::WebPort.Raw.L(list13)._version += 1;
-                if (global::WebPort.Raw.L(list13)._items == null)
-                {
-                    throw new NullReferenceException();
-                }
-                int num1 = global::WebPort.Raw.L(list13)._size;
-                long num2 = unchecked((long)(int)(num1));
-                if (unchecked((uint)(unchecked((int)(num2)))) < unchecked((uint)(global::WebPort.Raw.L(list13)._items.Length)))
-                {
-                    int num3 = unchecked((int)(unchecked((long)(int)(num1)))) + 0x1;
-                    global::WebPort.Raw.L(list13)._size = unchecked((int)(num2)) + 0x1;
-                    if (unchecked((uint)(unchecked((int)(num2)))) >= unchecked((uint)(global::WebPort.Raw.L(list13)._items.Length)))
-                    {
-                        materialArray2 = global::WebPort.Raw.L(list13)._items;
-                        throw new IndexOutOfRangeException();
-                    }
-                    global::WebPort.Raw.L(list13)._items[num2] = material2;
-                }
-                else
-                {
-                    list13.Add(material2);
-                }
-                if (this.allMaterials == null)
-                {
-                    throw new NullReferenceException();
-                }
-                list12 = this.allMaterials;
-            }
-            if (!(amount <= 0))
-            {
-                goto L_180345adf;
-            }
-            L_1803457c5:
-            if (this.activeMaterials == null)
-            {
-                throw new NullReferenceException();
-            }
-            int num4 = this.activeMaterials.Length;
-            Material[] materialArray4 = new Material[num4];
-            if (materialArray4 == null)
-            {
-                throw new NullReferenceException();
-            }
-            int num5 = 0;
-            Material[] materialArray5 = materialArray4;
-            while (!(num5 >= materialArray5.Length))
-            {
-                if (this.activeMaterials == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num5)) >= unchecked((uint)(this.activeMaterials.Length)))
-                {
-                    materialArray2 = this.activeMaterials;
-                    throw new IndexOutOfRangeException();
-                }
-                long num6 = unchecked((long)(int)(num5));
-                Material material3 = this.activeMaterials[num6];
-                if (material3 == null)
-                {
-                    Material[] materialArray6 = this.activeMaterials;
-                }
-                else
-                {
-                    Material material = material3 as Material;
-                    if (material == null)
-                    {
-                        throw new System.ArrayTypeMismatchException();
-                    }
-                }
-                if (unchecked((uint)(num5)) >= unchecked((uint)(materialArray5.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                materialArray5[unchecked((long)(int)(num5))] = material3;
-                num5 += 1;
-            }
-            if (this.renderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            ((Renderer)(object)(this.renderer)).materials = (Material[])(object)(materialArray5);
-            if (this.activeMaterials == null)
-            {
-                throw new NullReferenceException();
-            }
-            Material[] materialArray7 = this.activeMaterials;
-            int num7 = 0;
-            float real1 = 1.0f;
-            while (!(num7 >= materialArray7.Length))
-            {
-                Material[] materialArray8;
-                Material[] materialArray9;
-                RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-                if (this.activeMaterials == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num7)) >= unchecked((uint)(this.activeMaterials.Length)))
-                {
-                    materialArray9 = this.activeMaterials;
-                    throw new IndexOutOfRangeException();
-                }
-                ColorProperty colorProperty1 = Properties.iridescenceColor;
-                if (colorProperty1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Color color1 = this.colorNothing;
-                Material material4 = this.activeMaterials[unchecked((long)(int)(num7))];
-                colorProperty1.SetValue(material4, color1);
-                if (this.activeMaterials == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num7)) >= unchecked((uint)(this.activeMaterials.Length)))
-                {
-                    materialArray9 = this.activeMaterials;
-                    throw new IndexOutOfRangeException();
-                }
-                ColorProperty colorProperty2 = Properties.albedoColor;
-                if (colorProperty2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                color1 = Color.white;
-                Material material5 = this.activeMaterials[unchecked((long)(int)(num7))];
-                colorProperty2.SetValue(material5, color1);
-                if (this.activeMaterials == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num7)) >= unchecked((uint)(this.activeMaterials.Length)))
-                {
-                    materialArray9 = this.activeMaterials;
-                    throw new IndexOutOfRangeException();
-                }
-                ColorProperty colorProperty3 = Properties.emissionColor;
-                if (colorProperty3 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                color1 = Color.black;
-                Material material6 = this.activeMaterials[unchecked((long)(int)(num7))];
-                colorProperty3.SetValue(material6, color1);
-                if (this.activeMaterials == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num7)) >= unchecked((uint)(this.activeMaterials.Length)))
-                {
-                    materialArray9 = this.activeMaterials;
-                    throw new IndexOutOfRangeException();
-                }
-                ColorProperty colorProperty4 = Properties.goochDarkColor;
-                if (colorProperty4 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Color color2 = this.defaultGoochDarkColor;
-                color1 = color2;
-                Material material7 = this.activeMaterials[unchecked((long)(int)(num7))];
-                colorProperty4.SetValue(material7, color2);
-                if (this.activeMaterials == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num7)) >= unchecked((uint)(this.activeMaterials.Length)))
-                {
-                    materialArray2 = this.activeMaterials;
-                    throw new IndexOutOfRangeException();
-                }
-                long num8 = unchecked((long)(int)(num7));
-                Material material8 = this.activeMaterials[num8];
-                if (material8 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                material8.SetFloat("_IndirectFade", real1);
-                if (this.activeMaterials == null)
-                {
-                    goto L_180345a83;
-                }
-                materialArray7 = this.activeMaterials;
-                num7 += 1;
-            }
-            return;
-            goto L_180345ae0;
-            L_180345adf:
-            int num9 = 0;
-            while (true)
-            {
-                if (this.allMaterials == null)
-                {
-                    obj24 = this.allMaterials;
-                    break;
-                }
-                Material[] materialArray10 = this.activeMaterials;
-                Material material9 = this.allMaterials[num9];
-                if (materialArray10 == null)
-                {
-                    break;
-                }
-                if (material9 != null)
-                {
-                    var obj48 = material9;
-                    if (obj48 == null)
-                    {
-                        throw new System.ArrayTypeMismatchException();
-                    }
-                }
-                if (unchecked((uint)(num9)) >= unchecked((uint)(materialArray10.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                materialArray10[num9] = material9;
-                if (!(num9 + 1 < amount))
-                {
-                    goto L_1803457c5;
-                }
-                num9 += 1;
-            }
-            throw new NullReferenceException();
-            L_180345ae0:
-            L_180345a83:
-            throw new NullReferenceException();
-            L_180345abc:
-            throw new System.ArrayTypeMismatchException();
-            L_180345acc:
-            throw new System.ArrayTypeMismatchException();
-            L_180345adc:
-            throw new IndexOutOfRangeException();
+            Material material = this.activeMaterials[i];
+            Pr_SetColor(Properties.iridescenceColor, material, this.colorNothing);
+            Pr_SetColor(Properties.albedoColor, material, Color.white);
+            Pr_SetColor(Properties.emissionColor, material, Color.black);
+            Pr_SetColor(Properties.goochDarkColor, material, this.defaultGoochDarkColor);
+            material.SetFloat("_IndirectFade", 1f);
         }
     }
     // RVA: 0x348790 VA: 0x180348790
     public void SetSkin(SkinData skinData)
     {
+        if (skinData == null) throw new NullReferenceException();
+        if (skinData.materials == null) throw new NullReferenceException();
         this.CreateMaterials(skinData.materials.Length);
+        if (this.activeMaterials == null) throw new NullReferenceException();
         for (int i = 0; i < this.activeMaterials.Length; i++)
         {
-            Material from = skinData.materials[i], to = this.activeMaterials[i];
-            if (from.mainTexture != null) to.SetTexture("_MainTex", from.mainTexture);
-            if (to.HasProperty("_Color")) to.SetColor("_Color", from.color);
+            Material from = skinData.materials[i];
+            Material to = this.activeMaterials[i];
+            Sk_ApplySkinMaterial(from, to);
         }
     }
     // RVA: 0x345E20 VA: 0x180345E20
@@ -1311,443 +1064,113 @@ public partial class PlayerRenderer : MonoBehaviour
     // RVA: 0x346C20 VA: 0x180346C20
     public void RefreshStatusEffectColor()
     {
-        Color color1;
-        object obj18;
-        object obj20;
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (!(myPlayer1 == null))
+        if (MyPlayer.Instance == null)
         {
-            goto L_1803474ab;
+            Material[] materials0 = this.activeMaterials;
+            if (materials0 == null) throw new NullReferenceException();
+            for (int i = 0; i < materials0.Length; i++)
+                Pr2_SetColor(Properties.iridescenceColor, materials0[i], this.colorNothing);
+            return;
         }
-        if (this.activeMaterials != null)
+
+        if (MyPlayer.Instance.inventory.statusEffects.HasStatusEffect(EStatusEffect.Freeze))
         {
-            goto L_1803474ad;
-        }
-        var obj12 = this.activeMaterials;
-        L_1803474aa:
-        throw new NullReferenceException();
-        L_1803474ad:
-        int num1 = 0;
-        Material[] materialArray1 = this.activeMaterials;
-        while (!(num1 >= materialArray1.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(materialArray1.Length)))
+            Material[] materials1 = this.activeMaterials;
+            if (materials1 == null) throw new NullReferenceException();
+            for (int j = 0; j < materials1.Length; j++)
             {
-                throw new IndexOutOfRangeException();
+                Material material1 = materials1[j];
+                Pr2_SetIridescence(Properties.iridescence, material1, Iridescence.On);
+                material1.EnableKeyword("_IRIDESCENCE_ON");
+                Pr2_SetColor(Properties.iridescenceColor, material1, this.colorFreeze);
+                Pr2_SetRange(Properties.iridescenceSize, material1, 0.18f);
             }
-            Material material1 = materialArray1[unchecked((long)(int)(num1))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            ColorProperty colorProperty1 = Properties.iridescenceColor;
-            if (colorProperty1 == null)
+            return;
+        }
+
+        if (MyPlayer.Instance.inventory.statusEffects.HasStatusEffect(EStatusEffect.Slow))
+        {
+            Material[] materials2 = this.activeMaterials;
+            if (materials2 == null) throw new NullReferenceException();
+            for (int k = 0; k < materials2.Length; k++)
             {
-                throw new NullReferenceException();
+                Material material2 = materials2[k];
+                Pr2_SetIridescence(Properties.iridescence, material2, Iridescence.On);
+                material2.EnableKeyword("_MK_IRIDESCENCE_DEFAULT");
+                Pr2_SetColor(Properties.iridescenceColor, material2, this.colorMud);
+                Pr2_SetRange(Properties.iridescenceSize, material2, 0.18f);
             }
-            color1 = this.colorNothing;
-            colorProperty1.SetValue(material1, color1);
-            num1 += 1;
+            return;
         }
-        L_180347485:
-        return;
-        throw new IndexOutOfRangeException();
-        L_1803474ab:
-        MyPlayer myPlayer2 = MyPlayer.Instance;
-        if (myPlayer2 == null)
+
+        if (MyPlayer.Instance.inventory.statusEffects.HasStatusEffect(EStatusEffect.Bleed))
         {
-            throw new NullReferenceException();
-        }
-        if (myPlayer2.inventory == null)
-        {
-            throw new NullReferenceException();
-        }
-        PlayerStatusEffects playerStatusEffects1 = myPlayer2.inventory.statusEffects;
-        if (playerStatusEffects1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (playerStatusEffects1.HasStatusEffect(EStatusEffect.Freeze))
-        {
-            if (this.activeMaterials == null)
+            Material[] materials3 = this.activeMaterials;
+            if (materials3 == null) throw new NullReferenceException();
+            for (int l = 0; l < materials3.Length; l++)
             {
-                throw new NullReferenceException();
-            }
-            int num2 = 0;
-            Material[] materialArray2 = this.activeMaterials;
-            float real1 = 0.18f;
-            while (!(num2 >= materialArray2.Length))
-            {
-                if (unchecked((uint)(num2)) >= unchecked((uint)(materialArray2.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                Material material2 = materialArray2[unchecked((long)(int)(num2))];
-                RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-                EnumProperty<Iridescence> enumProperty11 = Properties.iridescence;
-                if (enumProperty11 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                enumProperty11.SetValue(material2, Iridescence.On);
-                if (material2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                material2.EnableKeyword("_IRIDESCENCE_ON");
-                ColorProperty colorProperty2 = Properties.iridescenceColor;
-                if (colorProperty2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                color1 = this.colorFreeze;
-                colorProperty2.SetValue(material2, color1);
-                RangeProperty rangeProperty1 = Properties.iridescenceSize;
-                if (rangeProperty1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                rangeProperty1.SetValue(material2, real1);
-                num2 += 1;
-            }
-            goto L_180347485;
-        }
-        MyPlayer myPlayer3 = MyPlayer.Instance;
-        if (myPlayer3 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (myPlayer3.inventory == null)
-        {
-            throw new NullReferenceException();
-        }
-        PlayerStatusEffects playerStatusEffects2 = myPlayer3.inventory.statusEffects;
-        if (playerStatusEffects2 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (playerStatusEffects2.HasStatusEffect(EStatusEffect.Slow))
-        {
-            if (this.activeMaterials == null)
-            {
-                throw new NullReferenceException();
-            }
-            int num3 = 0;
-            Material[] materialArray3 = this.activeMaterials;
-            float real2 = 0.18f;
-            while (!(num3 >= materialArray3.Length))
-            {
-                if (unchecked((uint)(num3)) >= unchecked((uint)(materialArray3.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                Material material3 = materialArray3[unchecked((long)(int)(num3))];
-                RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-                EnumProperty<Iridescence> enumProperty12 = Properties.iridescence;
-                if (enumProperty12 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                enumProperty12.SetValue(material3, Iridescence.On);
-                if (material3 == null)
-                {
-                    throw new NullReferenceException();
-                }
+                Material material3 = materials3[l];
+                Pr2_SetIridescence(Properties.iridescence, material3, Iridescence.On);
                 material3.EnableKeyword("_MK_IRIDESCENCE_DEFAULT");
-                ColorProperty colorProperty3 = Properties.iridescenceColor;
-                if (colorProperty3 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                color1 = this.colorMud;
-                colorProperty3.SetValue(material3, color1);
-                RangeProperty rangeProperty2 = Properties.iridescenceSize;
-                if (rangeProperty2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                rangeProperty2.SetValue(material3, real2);
-                num3 += 1;
+                Pr2_SetColor(Properties.iridescenceColor, material3, Color.red);
+                Pr2_SetRange(Properties.iridescenceSize, material3, 0.18f);
             }
-            goto L_180347485;
+            return;
         }
-        MyPlayer myPlayer4 = MyPlayer.Instance;
-        if (myPlayer4 == null)
+
+        if (MyPlayer.Instance.inventory.statusEffects.HasStatusEffect(EStatusEffect.Poison) ||
+            MyPlayer.Instance.inventory.statusEffects.HasStatusEffect(EStatusEffect.BossPoison))
         {
-            throw new NullReferenceException();
-        }
-        if (myPlayer4.inventory == null)
-        {
-            throw new NullReferenceException();
-        }
-        PlayerStatusEffects playerStatusEffects3 = myPlayer4.inventory.statusEffects;
-        if (playerStatusEffects3 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (playerStatusEffects3.HasStatusEffect(EStatusEffect.Bleed))
-        {
-            if (this.activeMaterials == null)
+            Material[] materials4 = this.activeMaterials;
+            if (materials4 == null) throw new NullReferenceException();
+            for (int m = 0; m < materials4.Length; m++)
             {
-                throw new NullReferenceException();
-            }
-            int num4 = 0;
-            Material[] materialArray4 = this.activeMaterials;
-            float real3 = 0.18f;
-            while (!(num4 >= materialArray4.Length))
-            {
-                if (unchecked((uint)(num4)) >= unchecked((uint)(materialArray4.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                Material material4 = materialArray4[unchecked((long)(int)(num4))];
-                RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-                EnumProperty<Iridescence> enumProperty13 = Properties.iridescence;
-                if (enumProperty13 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                enumProperty13.SetValue(material4, Iridescence.On);
-                if (material4 == null)
-                {
-                    throw new NullReferenceException();
-                }
+                Material material4 = materials4[m];
+                Pr2_SetIridescence(Properties.iridescence, material4, Iridescence.On);
                 material4.EnableKeyword("_MK_IRIDESCENCE_DEFAULT");
-                ColorProperty colorProperty4 = Properties.iridescenceColor;
-                if (colorProperty4 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                color1 = Color.red;
-                colorProperty4.SetValue(material4, color1);
-                RangeProperty rangeProperty3 = Properties.iridescenceSize;
-                if (rangeProperty3 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                rangeProperty3.SetValue(material4, real3);
-                num4 += 1;
+                Pr2_SetColor(Properties.iridescenceColor, material4, this.poisonColor);
+                Pr2_SetRange(Properties.iridescenceSize, material4, 0.5f);
             }
-            goto L_180347485;
+            return;
         }
-        MyPlayer myPlayer5 = MyPlayer.Instance;
-        if (myPlayer5 == null)
+
+        Material[] materials5 = this.activeMaterials;
+        if (materials5 == null) throw new NullReferenceException();
+        for (int n = 0; n < materials5.Length; n++)
         {
-            throw new NullReferenceException();
+            Material material5 = materials5[n];
+            Pr2_SetColor(Properties.iridescenceColor, material5, this.colorNothing);
+            material5.EnableKeyword("_MK_IRIDESCENCE_DEFAULT");
         }
-        if (myPlayer5.inventory == null)
-        {
-            throw new NullReferenceException();
-        }
-        PlayerStatusEffects playerStatusEffects4 = myPlayer5.inventory.statusEffects;
-        if (playerStatusEffects4 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (!(playerStatusEffects4.HasStatusEffect(EStatusEffect.Poison)))
-        {
-            MyPlayer myPlayer6 = MyPlayer.Instance;
-            if (myPlayer6 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (myPlayer6.inventory == null)
-            {
-                throw new NullReferenceException();
-            }
-            PlayerStatusEffects playerStatusEffects5 = myPlayer6.inventory.statusEffects;
-            if (playerStatusEffects5 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (!(playerStatusEffects5.HasStatusEffect(EStatusEffect.BossPoison)))
-            {
-                if (this.activeMaterials == null)
-                {
-                    throw new NullReferenceException();
-                }
-                int num5 = 0;
-                Material[] materialArray5 = this.activeMaterials;
-                while (!(num5 >= materialArray5.Length))
-                {
-                    if (unchecked((uint)(num5)) >= unchecked((uint)(materialArray5.Length)))
-                    {
-                        throw new IndexOutOfRangeException();
-                    }
-                    Material material5 = materialArray5[unchecked((long)(int)(num5))];
-                    RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-                    ColorProperty colorProperty5 = Properties.iridescenceColor;
-                    if (colorProperty5 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    color1 = this.colorNothing;
-                    colorProperty5.SetValue(material5, color1);
-                    if (material5 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    material5.EnableKeyword("_MK_IRIDESCENCE_DEFAULT");
-                    num5 += 1;
-                }
-                goto L_180347485;
-            }
-        }
-        if (this.activeMaterials == null)
-        {
-            throw new NullReferenceException();
-        }
-        int num6 = 0;
-        Material[] materialArray6 = this.activeMaterials;
-        float real4 = 0.5f;
-        while (!(num6 >= materialArray6.Length))
-        {
-            if (unchecked((uint)(num6)) >= unchecked((uint)(materialArray6.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            Material material6 = materialArray6[unchecked((long)(int)(num6))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            EnumProperty<Iridescence> enumProperty14 = Properties.iridescence;
-            if (enumProperty14 == null)
-            {
-                throw new NullReferenceException();
-            }
-            enumProperty14.SetValue(material6, Iridescence.On);
-            if (material6 == null)
-            {
-                throw new NullReferenceException();
-            }
-            material6.EnableKeyword("_MK_IRIDESCENCE_DEFAULT");
-            ColorProperty colorProperty6 = Properties.iridescenceColor;
-            if (colorProperty6 == null)
-            {
-                throw new NullReferenceException();
-            }
-            color1 = this.poisonColor;
-            colorProperty6.SetValue(material6, color1);
-            RangeProperty rangeProperty4 = Properties.iridescenceSize;
-            if (rangeProperty4 == null)
-            {
-                throw new NullReferenceException();
-            }
-            rangeProperty4.SetValue(material6, real4);
-            num6 += 1;
-        }
-        goto L_180347485;
-        L_1803474ac:
-        L_1803474a4:
-        throw new IndexOutOfRangeException();
     }
     // RVA: 0x348490 VA: 0x180348490
     public void SetOutlineColor(Color color)
     {
-        if (this.activeMaterials != null)
-        {
-            goto L_180348567;
-        }
-        Material[] materialArray1 = this.activeMaterials;
-        L_180348566:
-        throw new NullReferenceException();
-        L_180348567:
-        int num1 = 0;
-        Color color1 = color;
-        Material[] materialArray2 = this.activeMaterials;
-        while (!(num1 >= materialArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(materialArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            Material material1 = materialArray2[unchecked((long)(int)(num1))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            ColorProperty colorProperty1 = Properties.outlineColor;
-            if (colorProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            colorProperty1.SetValue(material1, color1);
-            num1 += 1;
-        }
-        return;
-        L_180348560:
-        throw new IndexOutOfRangeException();
+        Material[] materials = this.activeMaterials;
+        if (materials == null) throw new NullReferenceException();
+        for (int i = 0; i < materials.Length; i++)
+            Pr2_SetColor(Properties.outlineColor, materials[i], color);
     }
     // RVA: 0x348630 VA: 0x180348630
     public void SetRim(Color color, float size)
     {
-        if (this.activeMaterials != null)
+        Material[] materials = this.activeMaterials;
+        if (materials == null) throw new NullReferenceException();
+        for (int i = 0; i < materials.Length; i++)
         {
-            goto L_180348780;
+            Material material = materials[i];
+            Pr2_SetRim(Properties.rim, material, Rim.Default);
+            Pr2_SetColor(Properties.rimColor, material, color);
+            Pr2_SetRange(Properties.rimSize, material, size);
         }
-        Material[] materialArray1 = this.activeMaterials;
-        L_18034877f:
-        throw new NullReferenceException();
-        L_180348780:
-        int num1 = 0;
-        Color color1 = color;
-        Material[] materialArray2 = this.activeMaterials;
-        while (!(num1 >= materialArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(materialArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            Material material1 = materialArray2[unchecked((long)(int)(num1))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            if (Properties.rim == null)
-            {
-                throw new NullReferenceException();
-            }
-            Properties.rim.SetValue(material1, Rim.Default);
-            ColorProperty colorProperty1 = Properties.rimColor;
-            if (colorProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            colorProperty1.SetValue(material1, color1);
-            RangeProperty rangeProperty1 = Properties.rimSize;
-            if (rangeProperty1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            rangeProperty1.SetValue(material1, size);
-            num1 += 1;
-        }
-        return;
-        L_180348779:
-        throw new IndexOutOfRangeException();
     }
     // RVA: 0x348570 VA: 0x180348570
     public void SetRimOff()
     {
-        if (this.activeMaterials != null)
-        {
-            goto L_180348627;
-        }
-        Material[] materialArray1 = this.activeMaterials;
-        L_180348626:
-        throw new NullReferenceException();
-        L_180348627:
-        int num1 = 0;
-        Material[] materialArray2 = this.activeMaterials;
-        while (!(num1 >= materialArray2.Length))
-        {
-            if (unchecked((uint)(num1)) >= unchecked((uint)(materialArray2.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            Material material1 = materialArray2[unchecked((long)(int)(num1))];
-            RuntimeHelpers.RunClassConstructor(typeof(Properties).TypeHandle);
-            if (Properties.rim == null)
-            {
-                throw new NullReferenceException();
-            }
-            Properties.rim.SetValue(material1, Rim.Off);
-            num1 += 1;
-        }
-        return;
-        L_180348620:
-        throw new IndexOutOfRangeException();
+        Material[] materials = this.activeMaterials;
+        if (materials == null) throw new NullReferenceException();
+        for (int i = 0; i < materials.Length; i++)
+            Pr2_SetRim(Properties.rim, materials[i], Rim.Off);
     }
     // RVA: 0x34A230 VA: 0x18034A230
     public PlayerRenderer() : base()

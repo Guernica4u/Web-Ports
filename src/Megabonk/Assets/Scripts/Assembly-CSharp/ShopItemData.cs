@@ -1,40 +1,45 @@
-using System.Collections;
 using System.Linq;
+using UnityEngine.UI;
 using TMPro;
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Inventory__Items__Pickups;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+using Assets.Scripts.Inventory__Items__Pickups.Stats;
+using Assets.Scripts.Inventory__Items__Pickups.Weapons;
+using Assets.Scripts.Inventory__Items__Pickups.Upgrades;
+using Assets.Scripts.Managers;
+using Assets.Scripts.Menu.Shop;
+using Assets.Scripts.Saves___Serialization.Progression;
+using Assets.Scripts.Saves___Serialization.Progression.Challenges;
+using Assets.Scripts.UI;
+using Assets.Scripts.UI.HUD;
+using Assets.Scripts.UI.InGame.Levelup;
+using Assets.Scripts.UI.InGame.Rewards;
+using Assets.Scripts.UI.Menu.Windows;
+using Assets.Scripts.Utility;
+using Assets.Scripts._Data;
+using Assets.Scripts._Data.Tomes;
+using Utility;
+using System.Collections;
 using Rewired;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Components;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
-using UnityEngine.UI;
 using Assets.Scripts._Data.MapsAndStages;
 using Assets.Scripts._Data.Progression;
 using Actors.Enemies;
 using Assets.Scripts.Game.Other;
 using Assets.Scripts.Game.Spawning;
 using Assets.Scripts.Inventory.Stats;
-using Assets.Scripts.Inventory__Items__Pickups.Stats;
-using Assets.Scripts.Managers;
-using Assets.Scripts.Menu.Shop;
-using Assets.Scripts.Saves___Serialization.Progression;
 using Assets.Scripts.Saves___Serialization.Progression.Stats;
-using Assets.Scripts.UI;
 using Assets.Scripts.UI.Mouse;
-using Assets.Scripts.Utility;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.PostProcessing;
-using Assets.Scripts.Actors.Player;
 using Assets.Scripts.Game.Combat;
-using Assets.Scripts.Inventory__Items__Pickups;
-using Assets.Scripts.Inventory__Items__Pickups.Items;
 using Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations;
-using Assets.Scripts.Saves___Serialization.Progression.Challenges;
 using Assets.Scripts.Settings___Saves.SaveFiles;
-using Assets.Scripts.UI.InGame.Levelup;
-using Assets.Scripts.UI.InGame.Rewards;
-using Assets.Scripts._Data;
-using Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5211
 
@@ -121,55 +126,15 @@ public partial class ShopItemData : UnlockableBase
     // RVA: 0x38E8F0 VA: 0x18038E8F0
     public int GetLevel()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-        SaveManager saveManager1 = SaveManager.__field_Instance;
-        if (saveManager1 != null)
-        {
-            object obj2;
-            if (saveManager1.progression == null)
-            {
-                obj2 = saveManager1.progression;
-            }
-            else
-            {
-                Dictionary<EShopItem, int> dictionary21 = saveManager1.progression.shopItems;
-                if (dictionary21 == null)
-                {
-                    obj2 = saveManager1.progression;
-                }
-                else
-                {
-                    return dictionary21[this.eShopItem];
-                }
-            }
-        }
-        throw new NullReferenceException();
+        return SaveManager.__field_Instance.progression.shopItems[this.eShopItem];
     }
     // RVA: 0x38EB70 VA: 0x18038EB70
     public bool IsMaxLevel() => SaveManager.__field_Instance.progression.shopItems[this.eShopItem] >= this.GetMaxLevel();
     // RVA: 0x38E590 VA: 0x18038E590
     public bool CanBuy()
     {
-        if (this.IsMaxLevel())
-        {
-            return false;
-        }
-        RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-        SaveManager saveManager1 = SaveManager.__field_Instance;
-        if (saveManager1 != null)
-        {
-            if (saveManager1.progression == null)
-            {
-                ProgressionSaveFile progressionSaveFile1 = saveManager1.progression;
-            }
-            else
-            {
-                int num1 = saveManager1.progression.silver;
-                int num2 = this.GetPrice();
-                return num1 >= num2;
-            }
-        }
-        throw new NullReferenceException();
+        if (this.IsMaxLevel()) return false;
+        return SaveManager.__field_Instance.progression.silver >= this.GetPrice();
     }
     // RVA: 0x38E670 VA: 0x18038E670
     public bool CanRefund()

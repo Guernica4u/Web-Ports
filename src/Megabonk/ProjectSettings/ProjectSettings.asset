@@ -548,11 +548,11 @@ PlayerSettings:
   webGLTemplate: PROJECT:Megabonk
   webGLAnalyzeBuildSize: 0
   webGLUseEmbeddedResources: 0
-  webGLCompressionFormat: 2
+  webGLCompressionFormat: 1
   webGLWasmArithmeticExceptions: 0
   webGLLinkerTarget: 1
   webGLThreadsSupport: 0
-  webGLDecompressionFallback: 0
+  webGLDecompressionFallback: 1
   webGLInitialMemorySize: 2048
   webGLMaximumMemorySize: 4096
   webGLMemoryGrowthMode: 2

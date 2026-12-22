@@ -104,109 +104,18 @@ public partial class MinimapUi : MonoBehaviour
     // RVA: 0x53DF30 VA: 0x18053DF30
     public void Update()
     {
-        RawImage rawImage3;
-        RawImage rawImage4;
-        if (!(this.IsJammed()))
+        if (!this.IsJammed())
         {
-            goto L_18053e2aa;
+            if (!this.jammer.enabled) return;
         }
-        L_18053dfc1:
-        if (!(this.IsJammed()))
+        if (this.IsJammed())
         {
-            goto L_18053e2ac;
-        }
-        if (this.jammer != null)
-        {
-            goto L_18053e2ae;
-        }
-        RawImage rawImage1 = this.jammer;
-        L_18053e2a9:
-        throw new NullReferenceException();
-        L_18053e2ae:
-        RawImage rawImage2 = this.jammer;
-        if (!(this.jammer.enabled))
-        {
-            if (this.jammer == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.jammer.enabled = true;
-        }
-        if (this.jammer == null)
-        {
-            throw new NullReferenceException();
-        }
-        RawImage rawImage5 = this.jammer;
-        Color color1 = this.jammer.color;
-        float real1 = color1.a;
-        float real2 = color1.b;
-        float real3 = color1.g;
-        float real4 = color1.r;
-        float real5 = this.jammerColor.r;
-        float real6 = this.jammerColor.g;
-        float real7 = this.jammerColor.b;
-        float real8 = this.jammerColor.a;
-        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-        float real9 = MyTime.deltaTime * 0.3f;
-        float real10 = (0f > real9) == true ? 0f : ((real9) > (1.0f)) == false ? real9 : 1.0f;
-        rawImage5.color = new Color { r = (real5 - real4) * real10 + real4, g = (real6 - real3) * real10 + real3, b = (real7 - real2) * real10 + real2, a = (real8 - real1) * real10 + real1 };
-        return;
-        goto L_18053e2ad;
-        L_18053e2ac:
-        if (this.jammer == null)
-        {
-            throw new NullReferenceException();
-        }
-        RawImage rawImage6 = this.jammer;
-        Color color2 = this.jammer.color;
-        float real15 = color2.a;
-        float real16 = color2.b;
-        float real17 = color2.g;
-        float real18 = color2.r;
-        float real19 = this.jammerColorClear.r;
-        float real20 = this.jammerColorClear.g;
-        float real21 = this.jammerColorClear.b;
-        float real22 = this.jammerColorClear.a;
-        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-        float real23 = MyTime.deltaTime;
-        float real24 = (0f > real23) == true ? 0f : ((real23) > (1.0f)) == false ? real23 : 1.0f;
-        rawImage6.color = new Color { r = (real19 - real18) * real24 + real18, g = (real20 - real17) * real24 + real17, b = (real21 - real16) * real24 + real16, a = (real22 - real15) * real24 + real15 };
-        if (this.jammer == null)
-        {
-            throw new NullReferenceException();
-        }
-        color2 = this.jammer.color;
-        if ((0.02f >= color2.a) == false)
-        {
-            float real25 = color2.a;
-            float real26 = color2.b;
-            float real27 = color2.g;
-            float real28 = color2.r;
+            if (!this.jammer.enabled) this.jammer.enabled = true;
+            this.jammer.color = Color.Lerp(this.jammer.color, this.jammerColor, Mathf.Clamp01(MyTime.deltaTime * 0.3f));
             return;
         }
-        if (this.jammer == null)
-        {
-            throw new NullReferenceException();
-        }
-        float real33 = color2.a;
-        float real34 = color2.b;
-        float real35 = color2.g;
-        float real36 = color2.r;
-        this.jammer.enabled = false;
-        return;
-        L_18053e2ad:
-        goto L_18053e2ab;
-        L_18053e2aa:
-        if (this.jammer == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (!(this.jammer.enabled))
-        {
-            return;
-        }
-        goto L_18053dfc1;
-        L_18053e2ab: ;
+        this.jammer.color = Color.Lerp(this.jammer.color, this.jammerColorClear, Mathf.Clamp01(MyTime.deltaTime));
+        if (this.jammer.color.a <= 0.02f) this.jammer.enabled = false;
     }
     // RVA: 0x53DA60 VA: 0x18053DA60
     public bool IsJammed()

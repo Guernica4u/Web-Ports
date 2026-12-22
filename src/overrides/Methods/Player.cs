@@ -381,26 +381,6 @@ public partial class PlayerInput
     {
         this.cameraRotation = this.desiredCameraRotation = new Vector3(pitch, Quaternion.LookRotation(direction).eulerAngles.y, 0f);
     }
-    public void ManualRotation()
-    {
-        var controls = SaveManager.__field_Instance.config.cfControlSettings;
-        float sensitivity = controls.sensitivity, pad = controls.controller_sensitivity * Time.deltaTime * 50f;
-        float yaw = Input.GetAxis(this.stringMouseX) * sensitivity + MyInputManager.GetPlayer().GetAxis(MyInputManager.LookHorizontal) * pad;
-        float pitch = -Input.GetAxis(this.stringMouseY) * sensitivity + MyInputManager.GetPlayer().GetAxis(MyInputManager.LookVertical) * pad;
-        if (controls.rotate_camera_with_arrow_keys == 1)
-        {
-            yaw += Input.GetKey(KeyCode.LeftArrow) ? -3f : Input.GetKey(KeyCode.RightArrow) ? 3f : 0f;
-            pitch += Input.GetKey(KeyCode.UpArrow) ? 3f : Input.GetKey(KeyCode.DownArrow) ? -3f : 0f;
-        }
-        if (controls.inverted_horizontal_axis == 1) yaw = -yaw;
-        if (controls.inverted_vertical_axis == 1) pitch = -pitch;
-        if (ChallengesTracker.HasChallengeModifier("inverted_controls")) { yaw = -yaw; pitch = -pitch; }
-        this.desiredCameraRotation = new Vector3(Mathf.Clamp(this.desiredCameraRotation.x + pitch, -40f, 75f), this.desiredCameraRotation.y + yaw, 0f);
-        float smoothing = this.GetCameraSmoothing();
-        if (smoothing <= 0f) { this.cameraRotation = this.desiredCameraRotation; return; }
-        float speed = this.cameraSmoothingMin + (this.cameraSmoothingMax - this.cameraSmoothingMin) * (1f - smoothing);
-        this.cameraRotation = Vector3.Lerp(this.cameraRotation, this.desiredCameraRotation, Time.deltaTime * speed * 20f);
-    }
 }
 public partial class PlayerCamera
 {
@@ -409,45 +389,6 @@ public partial class PlayerCamera
         ray.origin += ray.direction * (radius + 0.25f);
         foreach (RaycastHit hit in Physics.SphereCastAll(ray, radius, distance + radius, GameManager.Instance.whatIsCameraCollision))
             if (hit.collider.gameObject.CompareTag("CameraFade")) PlayerCamera.A_CameraFadeObjectEnter?.Invoke(hit.collider.gameObject);
-    }
-    public void DeathCam()
-    {
-        Transform player = MyPlayer.Instance.transform;
-        Vector3 focus = player.position + MyPlayer.Instance.playerRenderer.transform.up * 0.55f;
-        this.transform.rotation = Quaternion.Lerp(this.transform.rotation, Quaternion.LookRotation(focus - this.transform.position, player.up), Time.deltaTime * 5f);
-        this.transform.position = Vector3.Lerp(this.transform.position, focus + Vector3.up * 4.5f, Time.deltaTime * 0.5f);
-    }
-    public Vector3 GetCameraPosition()
-    {
-        Vector3 head = this.GetPlayerHeadPosition();
-        float zoomOut = Mathf.Clamp(MyTime.runTimer / 1320f, 0f, 1.5f);   // the camera backs off as the run goes on
-        if (MapController.isFinalBossStage && !GameManager.Instance.IsFinalBossDead()) zoomOut *= 0.5f;
-        float fov = this.camera.fieldOfView;
-        float distance = zoomOut * this.maxExtraZoomoutDistance + this.offset3rdPerson.z + (fov < 90f ? (90f - fov) / 5f : (90f - fov) / 10f);
-        Vector3 back = -this.transform.forward * distance;
-        Ray ray = new Ray(head, back.normalized);
-        float length = back.magnitude - this.cameraRadius, nearest = float.MaxValue;
-        foreach (RaycastHit hit in Physics.SphereCastAll(ray, this.cameraRadius, length, GameManager.Instance.whatIsCameraCollision))
-        {
-            GameObject go = hit.collider.gameObject;
-            if (go.CompareTag("CameraFade") || go.CompareTag("CameraIgnore") || go.CompareTag("Ignore") || hit.collider.isTrigger || go.CompareTag("Interactable")) continue;
-            if (hit.distance < nearest) distance = nearest = hit.distance;
-        }
-        this.CheckFadeObjects(ray, length, 6f);
-        this.currentZ = Mathf.Lerp(this.currentZ, distance, Time.deltaTime * 30f);
-        return head + Vector3.up - this.transform.forward * this.currentZ + Vector3.down * this.currentBob;
-    }
-    public void PortalCamera()
-    {
-        if (this.isPortalCameraFocusingPlayer || this.portal == null)
-        {
-            this.transform.position = Vector3.Lerp(this.transform.position, this.GetCameraPosition(), Time.deltaTime * 5f);
-            this.transform.rotation = Quaternion.Lerp(this.transform.rotation, Quaternion.Euler(MyPlayer.Instance.playerInput.cameraRotation), Time.deltaTime * 5f);
-            return;
-        }
-        Vector3 goal = this.portal.position + this.portal.forward * (this.offset3rdPerson.z + 3f) + Vector3.up * this.offset3rdPerson.y;
-        this.transform.position = Vector3.Lerp(this.transform.position, goal, Time.deltaTime * 0.9f);
-        this.transform.LookAt(this.portal);
     }
 }
 public partial class PlayerRenderer
@@ -514,17 +455,6 @@ public partial class PlayerRenderer
             Material[] list = r.materials;
             for (int i = 0; i < list.Length; i++) list[i] = mat;
             r.materials = list;
-        }
-    }
-    // The original has a second branch for shader level 45 and up (MK Toon properties); WebGL 2 is always 35, so it takes this one.
-    public void SetSkin(SkinData skinData)
-    {
-        this.CreateMaterials(skinData.materials.Length);
-        for (int i = 0; i < this.activeMaterials.Length; i++)
-        {
-            Material from = skinData.materials[i], to = this.activeMaterials[i];
-            if (from.mainTexture != null) to.SetTexture("_MainTex", from.mainTexture);
-            if (to.HasProperty("_Color")) to.SetColor("_Color", from.color);
         }
     }
     public void Update()

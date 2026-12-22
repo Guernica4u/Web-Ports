@@ -226,165 +226,24 @@ namespace Assets.Scripts.Saves___Serialization.Progression.Stats
         // RVA: 0x408A70 VA: 0x180408A70
         public static void SetValueForce(string statName, float value)
         {
-            unsafe
-            {
-                object obj8;
-                object obj9;
-                RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-                SaveManager saveManager1 = SaveManager.__field_Instance;
-                if (saveManager1 != null)
-                {
-                    goto L_180408db6;
-                }
-                L_180408db5:
-                throw new NullReferenceException();
-                L_180408db6:
-                if (saveManager1.stats == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (saveManager1.stats.stats == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (!(saveManager1.stats.stats.ContainsKey(statName)))
-                {
-                    SaveManager saveManager2 = SaveManager.__field_Instance;
-                    if (saveManager2 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (saveManager2.stats == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    Dictionary<string, MyStat> dictionary21 = saveManager2.stats.stats;
-                    MyStat myStat1 = (global::Assets.Scripts.Saves___Serialization.Progression.Stats.MyStat)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(global::Assets.Scripts.Saves___Serialization.Progression.Stats.MyStat));
-                    myStat1.name = statName;
-                    myStat1.value = 0.0f;
-                    if (dictionary21 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    dictionary21.Add(statName, myStat1);
-                }
-                SaveManager saveManager3 = SaveManager.__field_Instance;
-                if (saveManager3 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (saveManager3.stats == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (saveManager3.stats.stats == null)
-                {
-                    throw new NullReferenceException();
-                }
-                MyStat myStat2 = saveManager3.stats.stats[statName];
-                if (myStat2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                myStat2.value = value;
-                RuntimeHelpers.RunClassConstructor(typeof(MyStats).TypeHandle);
-                MyStats.hasUnsavedChanges = true;
-                Action<string, MyStat> action21 = MyStats.A_StatUpdated;
-                if (action21 == null)
-                {
-                    return;
-                }
-                Action<string, MyStat> action22 = MyStats.A_StatUpdated;
-                SaveManager saveManager4 = SaveManager.__field_Instance;
-                if (saveManager4 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (saveManager4.stats == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (saveManager4.stats.stats == null)
-                {
-                    throw new NullReferenceException();
-                }
-                MyStat myStat3 = saveManager4.stats.stats[statName];
-                action22.Invoke(statName, myStat3);
-                return;
-            }
+            if (!SaveManager.__field_Instance.stats.stats.ContainsKey(statName))
+                SaveManager.__field_Instance.stats.stats.Add(statName, new global::Assets.Scripts.Saves___Serialization.Progression.Stats.MyStat(statName, 0f));
+            global::Assets.Scripts.Saves___Serialization.Progression.Stats.MyStat stat = SaveManager.__field_Instance.stats.stats[statName];
+            stat.value = value;
+            MyStats.hasUnsavedChanges = true;
+            if (MyStats.A_StatUpdated == null) return;
+            MyStats.A_StatUpdated(statName, SaveManager.__field_Instance.stats.stats[statName]);
         }
         // RVA: 0x408410 VA: 0x180408410
         public static bool HasStat(string statName)
         {
-            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-            SaveManager saveManager1 = SaveManager.__field_Instance;
-            if (saveManager1 != null)
-            {
-                object obj2;
-                if (saveManager1.stats == null)
-                {
-                    obj2 = saveManager1.stats;
-                }
-                else if (saveManager1.stats.stats == null)
-                {
-                    obj2 = saveManager1.stats;
-                    var obj3 = saveManager1.stats.stats;
-                }
-                else
-                {
-                    return saveManager1.stats.stats.ContainsKey(statName);
-                }
-            }
-            throw new NullReferenceException();
+            return SaveManager.__field_Instance.stats.stats.ContainsKey(statName);
         }
         // RVA: 0x4082A0 VA: 0x1804082A0
         public static float GetStat(string statName)
         {
-            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-            SaveManager saveManager1 = SaveManager.__field_Instance;
-            if (saveManager1 != null)
-            {
-                object obj2;
-                object obj3;
-                if (saveManager1.stats == null)
-                {
-                    obj2 = saveManager1.stats;
-                }
-                else if (saveManager1.stats.stats == null)
-                {
-                    obj2 = saveManager1.stats;
-                    obj3 = saveManager1.stats.stats;
-                }
-                else
-                {
-                    if (!(saveManager1.stats.stats.ContainsKey(statName)))
-                    {
-                        return 0f;
-                    }
-                    SaveManager saveManager2 = SaveManager.__field_Instance;
-                    if (saveManager2 != null)
-                    {
-                        if (saveManager2.stats == null)
-                        {
-                            obj2 = saveManager2.stats;
-                        }
-                        else if (saveManager2.stats.stats == null)
-                        {
-                            obj2 = saveManager2.stats;
-                            obj3 = saveManager2.stats.stats;
-                        }
-                        else
-                        {
-                            MyStat myStat1 = saveManager2.stats.stats[statName];
-                            if (myStat1 != null)
-                            {
-                                return myStat1.value;
-                            }
-                        }
-                    }
-                }
-            }
-            throw new NullReferenceException();
+            if (!SaveManager.__field_Instance.stats.stats.ContainsKey(statName)) return 0f;
+            return SaveManager.__field_Instance.stats.stats[statName].value;
         }
         // RVA: 0x4089D0 VA: 0x1804089D0
         public static void OnProgressionLoaded()
@@ -431,64 +290,6 @@ namespace Assets.Scripts.Saves___Serialization.Progression.Stats
         // RVA: 0x408F20 VA: 0x180408F20
         public static void SynToSteamStats()
         {
-            int num1;
-            num1 = 0;
-            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-            SaveManager saveManager1 = SaveManager.__field_Instance;
-            if (saveManager1 != null)
-            {
-                object obj6;
-                if (saveManager1.stats == null)
-                {
-                    obj6 = saveManager1.stats;
-                }
-                else if (saveManager1.stats.stats == null)
-                {
-                    obj6 = saveManager1.stats;
-                    Dictionary<string, MyStat> dictionary21 = saveManager1.stats.stats;
-                }
-                else
-                {
-                    Dictionary<string, MyStat>.Enumerator dictionary22 = saveManager1.stats.stats.GetEnumerator();
-                    Dictionary<string, MyStat>.Enumerator dictionary23 = dictionary22;
-                    ;
-                    long num2 = 0;
-                    object obj12 = null;
-                    try
-                    {
-                        while (true)
-                        {
-                            if (!(dictionary23.MoveNext()))
-                            {
-                                break;
-                            }
-                            if (SteamUserStats.GetStat(dictionary23.Current.Key, out num1))
-                            {
-                                RuntimeHelpers.RunClassConstructor(typeof(MyStats).TypeHandle);
-                                float real1 = MyStats.GetStat(dictionary23.Current.Key);
-                                if (((float)(num1) > real1) == false)
-                                {
-                                    object obj13 = (float)(num1);
-                                }
-                                else
-                                {
-                                    RuntimeHelpers.RunClassConstructor(typeof(MyStats).TypeHandle);
-                                    MyStats.SetValueForce(dictionary23.Current.Key, (float)(num1));
-                                }
-                            }
-                        }
-                    }
-                    catch (System.Exception __ex)
-                    {
-                        ;
-                        throw;
-                    }
-                    dictionary23.Dispose();
-                    return;
-                }
-            }
-            throw new NullReferenceException();
         }
         // RVA: 0x409140 VA: 0x180409140
         static MyStats()

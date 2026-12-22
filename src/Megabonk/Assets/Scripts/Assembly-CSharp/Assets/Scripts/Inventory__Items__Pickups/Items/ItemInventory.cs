@@ -1,28 +1,22 @@
 using System.Linq;
+using Actors.Enemies;
+using Inventory__Items__Pickups.Xp_and_Levels;
 using Assets.Scripts.Actors.Player;
 using Assets.Scripts.Game.Combat;
-using Assets.Scripts.Game.Combat.EnemySpecialAttacks;
-using Assets.Scripts.Game.Combat.EnemySpecialAttacks.Implementations;
 using Assets.Scripts.Inventory.Stats;
 using Assets.Scripts.Inventory__Items__Pickups;
 using Assets.Scripts.Inventory__Items__Pickups.Items;
 using Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations;
 using Assets.Scripts.Inventory__Items__Pickups.Pickups;
 using Assets.Scripts.Inventory__Items__Pickups.Weapons;
-using Assets.Scripts.Inventory__Items__Pickups.Weapons.Attacks;
-using Assets.Scripts.Inventory__Items__Pickups.Weapons.Projectiles;
-using Assets.Scripts.Saves___Serialization.Progression.Achievements;
-using Assets.Scripts.Saves___Serialization.Progression.Unlocks;
-using Assets.Scripts.UI.Mouse;
-using Assets.Scripts._Data.Tomes;
-using Utility;
-using Actors.Enemies;
-using Inventory__Items__Pickups.Xp_and_Levels;
 using Assets.Scripts.Managers;
 using Assets.Scripts.Objects.Pooling;
+using Assets.Scripts.Saves___Serialization.Progression.Achievements;
 using Assets.Scripts.UI.InGame.Rewards;
 using Assets.Scripts._Data;
 using Assets.Scripts._Data.MapsAndStages;
+using Assets.Scripts._Data.Tomes;
+using Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5598
 
@@ -98,8 +92,7 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
         // RVA: 0x4421C0 VA: 0x1804421C0
         public void AddItem(EItem eItem)
         {
-            if (Saves___Serialization.Progression.Challenges.ChallengesTracker.HasChallengeModifier("no_items")
-                && eItem != EItem.CageKey && eItem != EItem.CryptKey) return;
+            if (ChallengesTracker.HasChallengeModifier("no_items") && eItem != EItem.CageKey && eItem != EItem.CryptKey) return;
             if (!this.items.TryGetValue(eItem, out ItemBase item))
             {
                 item = ItemFactory.CreateItem(eItem, this);
@@ -109,18 +102,14 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
             item.amount++;
             item.OnInitOrAmountChanged();
             ItemBase.A_ItemAdded?.Invoke(item);
-            if (!this.itemsSorted.Contains(eItem))
+            if (!this.itemsSorted.Contains(eItem)) { this.itemsSorted.Add(eItem); this.SortItems(); }
+            if (item.HasOnHitEffectProc())
             {
-                this.itemsSorted.Add(eItem);
-                this.SortItems();
-            }
-            if (item.HasOnHitEffectProc() && this.itemsWithOnHitProcs.Add(eItem) && !this.itemsWithOnHitSorted.Contains(eItem))
-            {
-                this.itemsWithOnHitSorted.Add(eItem);
-                this.SortOnHitItems();
+                this.itemsWithOnHitProcs.Add(eItem);
+                if (!this.itemsWithOnHitSorted.Contains(eItem)) { this.itemsWithOnHitSorted.Add(eItem); this.SortOnHitItems(); }
             }
             if (item.HasPreAttackProc()) this.itemsWithPreAttackProcs.Add(eItem);
-            A_ItemAdded?.Invoke(eItem);
+            ItemInventory.A_ItemAdded?.Invoke(eItem);
         }
         // RVA: 0x442180 VA: 0x180442180
         public void AddItem(EItem eItem, int count) { for (int i = 0; i < count; i++) this.AddItem(eItem); }
@@ -149,14 +138,17 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
             ItemBase.A_ItemRemoved?.Invoke(item);
             if (item.amount <= 0)
             {
-                if (item.HasOnHitEffectProc() && this.itemsWithOnHitProcs.Remove(eItem) && this.itemsWithOnHitSorted.Remove(eItem))
-                    this.SortOnHitItems();
+                if (item.HasOnHitEffectProc())
+                {
+                    this.itemsWithOnHitProcs.Remove(eItem);
+                    if (this.itemsWithOnHitSorted.Remove(eItem)) this.SortOnHitItems();
+                }
                 if (item.HasPreAttackProc()) this.itemsWithPreAttackProcs.Remove(eItem);
                 item.Cleanup();
                 this.items.Remove(eItem);
                 if (this.itemsSorted.Remove(eItem)) this.SortItems();
             }
-            A_ItemRemoved?.Invoke(eItem, showEffect);
+            ItemInventory.A_ItemRemoved?.Invoke(eItem, showEffect);
         }
         // RVA: 0x443360 VA: 0x180443360
         public void SortItems()
@@ -184,8 +176,7 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
         public void Tick()
         {
             if (MyTime.paused) return;
-            for (int i = 0; i < this.itemsSorted.Count; i++)
-                if (this.items.TryGetValue(this.itemsSorted[i], out ItemBase item)) item.Tick();
+            for (int i = 0; i < this.itemsSorted.Count; i++) this.items[this.itemsSorted[i]].Tick();
         }
         // RVA: 0x442E90 VA: 0x180442E90
         public StatComponents PreAttack(DamageContainer dc, StatComponents itemModifierStatComponents)
@@ -194,8 +185,7 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
             itemModifierStatComponents.__field_additiveValue = 0f;
             itemModifierStatComponents.__field_multiplicativeValue = 1f;
             itemModifierStatComponents.hasModifications = false;
-            foreach (EItem eItem in this.itemsWithPreAttackProcs)
-                this.items[eItem].PreAttack(dc, itemModifierStatComponents);
+            foreach (EItem e in this.itemsWithPreAttackProcs) this.items[e].PreAttack(dc, itemModifierStatComponents);
             return itemModifierStatComponents;
         }
         // RVA: 0x442BF0 VA: 0x180442BF0
@@ -203,18 +193,19 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
         {
             if (dc.procCoefficient <= 0f) return;
             this.postDamageDc.Copy(dc);
-            int rounds = this.items.TryGetValue(EItem.OverpoweredLamp, out ItemBase lamp) ? lamp.amount + 1 : 1;
-            for (int r = 0; r < rounds; r++)
+            int times = this.items.TryGetValue((EItem)26, out ItemBase repeat) ? repeat.amount + 1 : 1;
+            for (int n = 0; n < times; n++)
                 for (int i = 0; i < this.itemsWithOnHitSorted.Count; i++)
-                    if (this.items.TryGetValue(this.itemsWithOnHitSorted[i], out ItemBase item))
-                        item.ProcOnHitEffects(this.postDamageDc);
+                {
+                    if (dc.enemy == null) return;
+                    this.items[this.itemsWithOnHitSorted[i]].ProcOnHitEffects(this.postDamageDc);
+                }
         }
         // RVA: 0x442A80 VA: 0x180442A80
         public void OnLateFixedUpdate()
         {
             if (MyTime.paused) return;
-            for (int i = 0; i < this.itemsSorted.Count; i++)
-                if (this.items.TryGetValue(this.itemsSorted[i], out ItemBase item)) item.LateFixedUpdate();
+            foreach (ItemBase i in this.items.Values) i.LateFixedUpdate();
         }
         // RVA: 0x4434A0 VA: 0x1804434A0
         public void StatWasModified(EStat stat)
@@ -275,7 +266,7 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
                 if (obj6 != null)
                 {
                     long num2;
-                    var __e11616_0 = this.items.Keys.GetEnumerator();
+                    var __e11072_0 = this.items.Keys.GetEnumerator();
                     ;
                     ;
                     num2 = 0;
@@ -285,7 +276,7 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
                     {
                         while (true)
                         {
-                            if (!((bool)__e11616_0.MoveNext()))
+                            if (!((bool)__e11072_0.MoveNext()))
                             {
                                 break;
                             }
@@ -293,7 +284,7 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
                             {
                                 throw new NullReferenceException();
                             }
-                            ItemData itemData1 = DataManager.Instance.GetItem(__e11616_0.Current);
+                            ItemData itemData1 = DataManager.Instance.GetItem(__e11072_0.Current);
                             if (itemData1 == null)
                             {
                                 throw new NullReferenceException();
@@ -357,7 +348,7 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
                     {
                         long num1;
                         ItemInventory itemInventory2;
-                        var __e14793_0 = this.items.Values.GetEnumerator();
+                        var __e14249_0 = this.items.Values.GetEnumerator();
                         ;
                         ;
                         num1 = 0;
@@ -366,15 +357,15 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
                         {
                             while (true)
                             {
-                                if (!((bool)__e14793_0.MoveNext()))
+                                if (!((bool)__e14249_0.MoveNext()))
                                 {
                                     break;
                                 }
-                                if (__e14793_0.Current == null)
+                                if (__e14249_0.Current == null)
                                 {
                                     throw new NullReferenceException();
                                 }
-                                __e14793_0.Current.Cleanup();
+                                __e14249_0.Current.Cleanup();
                             }
                         }
                         catch (System.Exception __ex)

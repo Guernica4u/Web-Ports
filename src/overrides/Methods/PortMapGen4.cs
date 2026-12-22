@@ -32,7 +32,6 @@ public partial class MapGenerationController
     {
         if (MapController.__field_currentStage == null)
         {
-            UnityEngine.Debug.Log("Testing map");
             MapController.TestMap(this.testMapData, this.testStageData);
         }
         this.StartCoroutine(new _GenerateMap_d__39(0) { __4__this = this });

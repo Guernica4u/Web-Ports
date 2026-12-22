@@ -1,3 +1,10 @@
+using System.Collections;
+using System.Reflection;
+using System.Text;
+using Rewired.Utils.Libraries.TinyJson;
+using TMPro;
+using UnityEngine.TextCore;
+using UnityEngine.UI;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5317
 
@@ -499,7 +506,15 @@ namespace Rewired.Glyphs.UnityUI
         }
         // RVA: 0x3CCAD0 VA: 0x1803CCAD0 Slot: 46
         public virtual ControllerElementGlyphSelectorOptions GetOptionsOrDefault()
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUIPlayerControllerElementGlyphBase.GetOptionsOrDefault()"); return default; }
+        {
+            if (this._options == null) return ControllerElementGlyphSelectorOptions.defaultOptions;
+            if (this._options.options == null)
+            {
+                Debug.LogError(string.Concat("Rewired: Options missing on ", typeof(ControllerElementGlyphSelectorOptions).Name, ". Global default options will be used instead."));
+                return ControllerElementGlyphSelectorOptions.defaultOptions;
+            }
+            return this._options.options;
+        }
         // RVA: 0x3CD3E0 VA: 0x1803CD3E0
         public UnityUIPlayerControllerElementGlyphBase() : base()
         {

@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Localization;
@@ -178,52 +179,51 @@ public partial class SaveManager : MonoBehaviour
     // RVA: 0x525110 VA: 0x180525110
     public void SaveTemp(string serializedJson, string filePath, bool encrypt)
     {
-    string text1;
-    if (!(encrypt))
-    {
-        text1 = serializedJson;
-    }
-    else
-    {
-        RuntimeHelpers.RunClassConstructor(typeof(SimpleEncryptor).TypeHandle);
-        string text2 = SimpleEncryptor.Encrypt(serializedJson);
-        if (string.IsNullOrEmpty(text2))
+        string text1;
+        if (!encrypt)
         {
-            Exception exception1 = new Exception("Encryption returned empty or null data");
-            throw exception1;
+            text1 = serializedJson;
         }
-        text1 = text2;
-    }
-    string text3 = string.Concat(filePath, ".tmp");
-    string text4 = string.Concat(filePath, ".bak");
-    FileStream fileStream1 = new FileStream(text3, FileMode.Create, FileAccess.Write, FileShare.None);
-    StreamWriter streamWriter1 = new StreamWriter(fileStream1);
-    if (streamWriter1 == null)
-    {
-        throw new NullReferenceException();
-    }
-    streamWriter1.Write(text1);
-    if (streamWriter1 == null)
-    {
-        throw new NullReferenceException();
-    }
-    streamWriter1.Flush();
-    if (fileStream1 == null)
-    {
-        throw new NullReferenceException();
-    }
-    fileStream1.Flush(true);
-    streamWriter1?.Dispose();
-    string text5 = filePath;
-    fileStream1?.Dispose();
-    if (File.Exists(text5))
-    {
-        File.Replace(text3, text5, text4);
-    }
-    else
-    {
-        File.Move(text3, text5);
-    }
+        else
+        {
+            string text2 = SimpleEncryptor.Encrypt(serializedJson);
+            if (string.IsNullOrEmpty(text2))
+            {
+                throw new Exception("Encryption returned empty or null data");
+            }
+            text1 = text2;
+        }
+        string text3 = filePath + ".tmp";
+        string text4 = filePath + ".bak";
+        FileStream fileStream1 = new FileStream(text3, FileMode.Create, FileAccess.Write, FileShare.None);
+        StreamWriter streamWriter1 = new StreamWriter(fileStream1);
+        if (streamWriter1 == null)
+        {
+            throw new NullReferenceException();
+        }
+        streamWriter1.Write(text1);
+        if (streamWriter1 == null)
+        {
+            throw new NullReferenceException();
+        }
+        streamWriter1.Flush();
+        if (fileStream1 == null)
+        {
+            throw new NullReferenceException();
+        }
+        fileStream1.Flush(true);
+        streamWriter1?.Dispose();
+        string text5 = filePath;
+        fileStream1?.Dispose();
+        if (File.Exists(text5))
+        {
+            File.Replace(text3, text5, text4);
+        }
+        else
+        {
+            File.Move(text3, text5);
+        }
+        Sp_SyncPersistentData();
     }
     // RVA: 0x5232F0 VA: 0x1805232F0
     public static string GetDataPath()
@@ -326,40 +326,42 @@ public partial class SaveManager : MonoBehaviour
     // RVA: 0x523C90 VA: 0x180523C90
     public void Load(bool loadBackup)
     {
-    string num1 = default;
-    string num2 = default;
-    RuntimeHelpers.RunClassConstructor(typeof(SteamManager).TypeHandle);
-    if (this.Load(SteamManager.steamId, loadBackup, out num1, out num2))
-    {
-        return;
-    }
-    if (AlwaysManager.Instance == null)
-    {
-        var obj2 = AlwaysManager.Instance;
-    }
-    else
-    {
-        AlwaysUi alwaysUi1 = AlwaysManager.Instance.alwaysUi;
-        if (alwaysUi1 != null)
+        string num1 = default;
+        string num2 = default;
+        bool flag = this.Load(SteamManager.steamId, loadBackup, out num1, out num2);
+        PlayerPrefs.Save();
+        Sp_SyncPersistentData();
+        if (flag)
         {
-            if (alwaysUi1.configWarning == null)
+            return;
+        }
+        if (AlwaysManager.Instance == null)
+        {
+            var obj2 = AlwaysManager.Instance;
+        }
+        else
+        {
+            AlwaysUi alwaysUi1 = AlwaysManager.Instance.alwaysUi;
+            if (alwaysUi1 != null)
             {
-                var obj4 = alwaysUi1.configWarning;
-            }
-            else
-            {
-                ConfigWarning configWarning1 = alwaysUi1.configWarning;
-                ConfigWarning._ShowWarningCoroutine_d__12 obj10 = (global::ConfigWarning._ShowWarningCoroutine_d__12)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(global::ConfigWarning._ShowWarningCoroutine_d__12));
-                obj10.__1__state = 0;
-                obj10.__4__this = configWarning1;
-                obj10.e = num1;
-                obj10.filepath = num2;
-                Coroutine coroutine1 = (Coroutine)(((MonoBehaviour)(object)(configWarning1)).StartCoroutine((System.Collections.IEnumerator)(object)(obj10)));
-                return;
+                if (alwaysUi1.configWarning == null)
+                {
+                    var obj4 = alwaysUi1.configWarning;
+                }
+                else
+                {
+                    ConfigWarning configWarning1 = alwaysUi1.configWarning;
+                    ConfigWarning._ShowWarningCoroutine_d__12 obj10 = (global::ConfigWarning._ShowWarningCoroutine_d__12)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(global::ConfigWarning._ShowWarningCoroutine_d__12));
+                    obj10.__1__state = 0;
+                    obj10.__4__this = configWarning1;
+                    obj10.e = num1;
+                    obj10.filepath = num2;
+                    Coroutine coroutine1 = (Coroutine)(((MonoBehaviour)(object)(configWarning1)).StartCoroutine((System.Collections.IEnumerator)(object)(obj10)));
+                    return;
+                }
             }
         }
-    }
-    throw new NullReferenceException();
+        throw new NullReferenceException();
     }
     // RVA: 0x523B30 VA: 0x180523B30
     public void LoadNoSave()

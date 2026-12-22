@@ -1,3 +1,5 @@
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+using Assets.Scripts.Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4757
 
@@ -336,37 +338,10 @@ public partial class InteractableBossSpawner : BaseInteractable
     // RVA: 0x4C5DF0 VA: 0x1804C5DF0
     public void OnInteractable(BaseInteractable interactable, bool success)
     {
-        unsafe
-        {
-            object obj6;
-            if (!(success))
-            {
-                return;
-            }
-            if (interactable == null)
-            {
-                return;
-            }
-            Type type1 = interactable.GetType();
-            if (unchecked((byte)(unchecked((sbyte)(global::WebPort.Raw.Depth(type1))))) < unchecked((byte)(unchecked((sbyte)(global::WebPort.Raw.Depth(typeof(InteractableShrineCursed)))))))
-            {
-                obj6 = global::WebPort.Raw.Depth(typeof(InteractableShrineCursed));
-                return;
-            }
-            System.Type num1 = global::WebPort.Raw.HierAt(type1, typeof(InteractableShrineCursed));
-            if (num1 != typeof(InteractableShrineCursed))
-            {
-                obj6 = interactable.GetType();
-                var obj7 = unchecked((byte)(global::WebPort.Raw.Depth(typeof(InteractableShrineCursed))));
-                return;
-            }
-            if (this.bossCurseFx == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.bossCurseFx.SetActive(true);
-            return;
-        }
+        // RVA 0x4C5DF0: the raw type-depth/type-hierarchy sequence is the `is` check below.
+        if (!success || interactable == null) return;
+        if (!(interactable is InteractableShrineCursed)) return;
+        this.bossCurseFx.SetActive(true);
     }
     // RVA: 0x4C5620 VA: 0x1804C5620 Slot: 5
     public override string GetInteractString()

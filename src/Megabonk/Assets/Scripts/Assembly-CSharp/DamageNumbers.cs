@@ -96,180 +96,36 @@ public partial class DamageNumbers : MonoBehaviour
     // RVA: 0x382EF0 VA: 0x180382EF0
     public void Update()
     {
-        if (!(this.started))
-        {
-            return;
-        }
-        Transform transform1 = this.transform;
-        if (transform1 != null)
-        {
-            Vector3 vector31 = transform1.position;
-            float real1 = this.moveDir.z;
-            float real2 = vector31.z;
-            float real3 = this.moveDir.x;
-            float real4 = vector31.x;
-            float real5 = this.moveDir.y;
-            float real6 = vector31.y;
-            float real7 = Time.deltaTime;
-            float real8 = real3 * real7 * this.speed + real4;
-            float real9 = real5 * real7 * this.speed + real6;
-            float real10 = real1 * real7 * this.speed + real2;
-            float real11 = real1 * real7 * this.speed + real2;
-            float real12 = real3 * real7 * this.speed + real4;
-            float real13 = real5 * real7 * this.speed + real6;
-            transform1.position = new Vector3 { x = real8, y = real9, z = real10 };
-            float real14 = this.speed;
-            float real15 = Time.deltaTime;
-            float real16 = (0f > real15 * 6.0f) == true ? 0f : ((real15 * 6.0f) > (1.0f)) == false ? real15 * 6.0f : 1.0f;
-            float real17 = (0.02f - real14) * real16 + real14;
-            this.speed = real17;
-            Transform transform2 = this.transform;
-            Transform transform3 = this.transform;
-            if (transform3 != null)
-            {
-                vector31 = transform3.localScale;
-                float real18 = vector31.x;
-                float real19 = vector31.y;
-                float real20 = vector31.z;
-                float real21 = this.desiredScale * this.defaultScale.z;
-                float real22 = this.desiredScale * this.defaultScale.x;
-                float real23 = this.desiredScale * this.defaultScale.y;
-                float real24 = Time.deltaTime;
-                float real25 = (0f > real24 * 10.0f) == true ? 0f : ((real24 * 10.0f) > (1.0f)) == false ? real24 * 10.0f : 1.0f;
-                if (transform2 != null)
-                {
-                    transform2.localScale = new Vector3 { x = (real22 - real18) * real25 + real18, y = (real23 - real19) * real25 + real19, z = (real21 - real20) * real25 + real20 };
-                    float real26 = this.desiredScale;
-                    float real27 = Time.deltaTime;
-                    float real28 = (0f > real27 * 4.0f) == true ? 0f : ((real27 * 4.0f) > (1.0f)) == false ? real27 * 4.0f : 1.0f;
-                    this.desiredScale = (1.0f - real26) * real28 + real26;
-                    return;
-                }
-            }
-        }
-        throw new NullReferenceException();
+        if (!this.started) return;
+
+        this.transform.position += this.moveDir * Time.deltaTime * this.speed;
+        this.speed = Mathf.Lerp(this.speed, 0.02f, Mathf.Clamp01(Time.deltaTime * 6f));
+        this.transform.localScale = Vector3.Lerp(this.transform.localScale, this.desiredScale * this.defaultScale, Mathf.Clamp01(Time.deltaTime * 10f));
+        this.desiredScale = Mathf.Lerp(this.desiredScale, 1f, Mathf.Clamp01(Time.deltaTime * 4f));
     }
     // RVA: 0x382760 VA: 0x180382760
     public static string FormatDamageNumber(float number, string decimalFormat = "0.0")
     {
-        StringBuilder stringBuilder3;
-        string text2;
-        float real1 = number;
-        RuntimeHelpers.RunClassConstructor(typeof(DamageNumbers).TypeHandle);
-        if (DamageNumbers.sb != null)
+        DamageNumbers.sb.Clear();
+        if (number < 10000f)
         {
-            goto L_180382a0c;
-        }
-        var obj9 = DamageNumbers.sb;
-        L_180382a0b:
-        throw new NullReferenceException();
-        L_180382a0c:
-        StringBuilder stringBuilder1 = DamageNumbers.sb.Clear();
-        if ((10000.0f > number) == true)
-        {
-            StringBuilder stringBuilder2 = DamageNumbers.sb;
-            string text1 = real1.ToString("N0");
-            if (stringBuilder2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            stringBuilder3 = stringBuilder2;
-            text2 = text1;
+            DamageNumbers.sb.Append(number.ToString("N0"));
         }
         else
         {
-            string[] textArray1;
-            if ((number >= 1000.0f) != false)
+            int suffix = 0;
+            float value = number;
+            while (suffix < DamageNumbers.suffixes.Length - 1 && value >= 1000f)
             {
-                goto L_180382a0e;
+                value /= 1000f;
+                suffix++;
             }
-            int num1 = 0;
-            float real2 = number;
-            L_180382879:
-            RuntimeHelpers.RunClassConstructor(typeof(Math).TypeHandle);
-            double real3 = Math.Round((double)(real2));
-            double real4 = global::WebPort.Raw.Abs((double)(real2) - real3);
-            string obj15;
-            if ((0.0010000000474974513d > (real4)) == true)
-            {
-                if (1 == 0)
-                {
-                    double real5 = global::WebPort.Raw.Abs((double)(real2) - real3);
-                }
-                obj15 = "0";
-            }
-            else
-            {
-                if (1 == 0)
-                {
-                    double real6 = global::WebPort.Raw.Abs((double)(real2) - real3);
-                }
-                obj15 = decimalFormat;
-            }
-            StringBuilder stringBuilder4 = DamageNumbers.sb;
-            string text3 = real1.ToString(obj15);
-            if (stringBuilder4 == null)
-            {
-                throw new NullReferenceException();
-            }
-            StringBuilder stringBuilder5 = stringBuilder4.Append(text3);
-            if (DamageNumbers.suffixes == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (unchecked((uint)(num1)) >= unchecked((uint)(DamageNumbers.suffixes.Length)))
-            {
-                throw new IndexOutOfRangeException();
-            }
-            if (DamageNumbers.sb == null)
-            {
-                throw new NullReferenceException();
-            }
-            string text4 = DamageNumbers.suffixes[unchecked((long)(int)(num1))];
-            string[] textArray2 = DamageNumbers.suffixes;
-            stringBuilder3 = DamageNumbers.sb;
-            text2 = text4;
-            goto L_180382a0f;
-            L_180382a0e:
-            float real7 = number;
-            int num2 = 0;
-            float real8 = 1000.0f;
-            while (true)
-            {
-                float real9 = 1 != 0 ? real7 : real7;
-                if (DamageNumbers.suffixes == null)
-                {
-                    var obj22 = DamageNumbers.suffixes;
-                    break;
-                }
-                int num3 = DamageNumbers.suffixes.Length;
-                if (num2 >= num3 - 1)
-                {
-                    num1 = num2;
-                    real2 = real9;
-                    goto L_180382879;
-                }
-                real1 = real9 / real8;
-                if ((real9 / real8 >= real8) != true)
-                {
-                    float real10 = real9 / real8;
-                    num1 = num2 + 1;
-                    real2 = real9 / real8;
-                    goto L_180382879;
-                }
-                real7 = real9 / real8;
-                num2 += 1;
-            }
-            throw new NullReferenceException();
-            L_180382a0f: ;
+            // the original compares against (double)0.001f, not 0.001d
+            string format = Math.Abs((double)value - Math.Round((double)value)) < 0.001f ? "0" : decimalFormat;
+            DamageNumbers.sb.Append(value.ToString(format));
+            DamageNumbers.sb.Append(DamageNumbers.suffixes[suffix]);
         }
-        StringBuilder stringBuilder6 = stringBuilder3.Append(text2);
-        if (DamageNumbers.sb == null)
-        {
-            throw new NullReferenceException();
-        }
-        string text5 = DamageNumbers.sb.ToString();
-        return text5;
+        return DamageNumbers.sb.ToString();
     }
     // RVA: 0x3825A0 VA: 0x1803825A0
     public void DestroySelf()

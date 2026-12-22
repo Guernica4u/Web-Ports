@@ -25,6 +25,7 @@ using Assets.Scripts.UI;
 using Assets.Scripts.UI.Localization;
 using Assets.Scripts.UI.Mouse;
 using Assets.Scripts.Utility;
+using Assets.Scripts.Actors.Player;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5150
 
@@ -71,19 +72,8 @@ public partial class AutoScrollRect : MonoBehaviour
     // RVA: 0x363AA0 VA: 0x180363AA0
     public void ManualRefresh()
     {
-        GameObject gameObject1 = this.lastSelected;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (gameObject1 == null)
-        {
-            return;
-        }
-        GameObject gameObject2 = this.lastSelected;
-        if (gameObject2 == null)
-        {
-            throw new NullReferenceException();
-        }
-        RectTransform rectTransform1 = gameObject2.GetComponent<RectTransform>();
-        this.EnsureVisible(rectTransform1, 20.0f);
+        if (this.lastSelected == null) return;
+        this.EnsureVisible(this.lastSelected.GetComponent<RectTransform>(), 20f);
     }
     // RVA: 0x3321F0 VA: 0x1803321F0
     public AutoScrollRect() : base()

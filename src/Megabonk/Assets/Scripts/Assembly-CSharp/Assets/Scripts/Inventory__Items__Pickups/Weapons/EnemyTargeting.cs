@@ -1,5 +1,6 @@
-using System.Linq;
 using Actors.Enemies;
+using Assets.Scripts.Inventory__Items__Pickups.Weapons;
+using System.Linq;
 using Inventory__Items__Pickups.Xp_and_Levels;
 using Assets.Scripts.Actors;
 using Assets.Scripts.Game.Combat;
@@ -9,7 +10,6 @@ using Assets.Scripts.Inventory__Items__Pickups.Items;
 using Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations;
 using Assets.Scripts.Inventory__Items__Pickups.Pickups;
 using Assets.Scripts.Inventory__Items__Pickups.Stats;
-using Assets.Scripts.Inventory__Items__Pickups.Weapons;
 using Assets.Scripts.Menu.Shop;
 using Assets.Scripts.Objects.Pooling;
 using Assets.Scripts.Saves___Serialization.Progression.Achievements;
@@ -51,63 +51,17 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
         // RVA: 0x41D9C0 VA: 0x18041D9C0
         public static void Init()
         {
-            Action action1 = GameManager.A_RunStarted;
-            Action action2 = new Action(EnemyTargeting.Reset);
-            Delegate delegate1 = Delegate.Combine(action1, action2);
-            if (delegate1 != null)
-            {
-                Action action = delegate1 as Action;
-                if (action == null)
-                {
-                    throw new InvalidCastException();
-                }
-                GameManager.A_RunStarted = action;
-                Action action3 = delegate1 as Action;
-                if (action3 == null)
-                {
-                    throw new InvalidCastException();
-                }
-            }
-            else
-            {
-                GameManager.A_RunStarted = null;
-            }
+            GameManager.A_RunStarted += Reset;
         }
         // RVA: 0x41C0C0 VA: 0x18041C0C0
         public static void Cleanup()
         {
-            Action action1 = GameManager.A_RunStarted;
-            Action action2 = new Action(EnemyTargeting.Reset);
-            Delegate delegate1 = Delegate.Remove(action1, action2);
-            if (delegate1 != null)
-            {
-                Action action = delegate1 as Action;
-                if (action == null)
-                {
-                    throw new InvalidCastException();
-                }
-                GameManager.A_RunStarted = action;
-                Action action3 = delegate1 as Action;
-                if (action3 == null)
-                {
-                    throw new InvalidCastException();
-                }
-            }
-            else
-            {
-                GameManager.A_RunStarted = null;
-            }
+            GameManager.A_RunStarted -= Reset;
         }
         // RVA: 0x41DAE0 VA: 0x18041DAE0
         public static void Reset()
         {
-            RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-            Dictionary<Type, Collider[]> dictionary21 = EnemyTargeting.buffers;
-            if (dictionary21 == null)
-            {
-                throw new NullReferenceException();
-            }
-            dictionary21.Clear(); return;
+            buffers.Clear();
         }
         // RVA: 0x41C560 VA: 0x18041C560
         public static int GetEnemiesInRadiusSafe(object owner, Vector3 pos, float range, out Collider[] buffer)
@@ -121,299 +75,68 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
         // RVA: 0x41CA60 VA: 0x18041CA60
         public static Enemy GetEnemy(Vector3 position, float range, int projectileIndex, bool useVision, GameObject exceptObject)
         {
-            unsafe
+            float ratio = Mathf.Clamp01(SaveManager.__field_Instance.config.cfGameSettings.random_enemy_targeting);
+
+            if (projectileIndex > 0)
             {
-                UnityEngine.Collider[] num1 = default;
-                RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-                RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-                SaveManager saveManager1 = SaveManager.__field_Instance;
-                if (saveManager1 != null)
+                if (ratio >= 1f)
                 {
-                    object obj12;
-                    if (saveManager1.config == null)
+                    GetEnemiesInRadius(position, range, out Collider[] _);
+                    return GetRandomEnemy(enemyBuffer, currentBufferCount, position, useVision, exceptObject);
+                }
+                if (ratio > 0f)
+                {
+                    GetEnemiesInRadius(position, range, out Collider[] _);
+                    if (Mathf.Floor((projectileIndex + 1) * ratio) > Mathf.Floor(projectileIndex * ratio))
                     {
-                        obj12 = saveManager1.config;
-                    }
-                    else
-                    {
-                        CFGameSettings cfGameSettings1 = saveManager1.config.cfGameSettings;
-                        if (cfGameSettings1 == null)
-                        {
-                            obj12 = saveManager1.config;
-                        }
-                        else
-                        {
-                            float real1;
-                            if (1 != 0)
-                            {
-                                ConfigSaveFile configSaveFile1 = saveManager1.config;
-                                real1 = cfGameSettings1.random_enemy_targeting;
-                            }
-                            else
-                            {
-                                float real2 = cfGameSettings1.random_enemy_targeting;
-                                RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                                real1 = real2;
-                            }
-                            float real3 = (0f > real1) == true ? 0.0f : ((real1) > (1.0f)) == false ? real1 : 1.0f;
-                            float real4 = position.z;
-                            if (!(projectileIndex > 0))
-                            {
-                                goto L_18041cd4b;
-                            }
-                            object obj15 = position.x;
-                            if ((real3 >= 1.0f) != false)
-                            {
-                                goto L_18041cd4d;
-                            }
-                            if ((real3 > 0f) != false)
-                            {
-                                goto L_18041cd4f;
-                            }
-                            object obj16 = position.x;
-                            L_18041cb9b:
-                            float real5 = position.y;
-                            float real6 = position.x;
-                            int num2 = EnemyTargeting.GetEnemiesInRadius(new Vector3 { x = real6, y = real5, z = real4 }, range, out num1);
-                            goto L_18041cd50;
-                            L_18041cd4f:
-                            float real7 = position.y;
-                            float real8 = position.x;
-                            float real9 = position.x;
-                            float real10 = position.y;
-                            int num3 = EnemyTargeting.GetEnemiesInRadius(new Vector3 { x = real8, y = real7, z = real4 }, range, out num1);
-                            float real11 = Mathf.Floor((float)((projectileIndex + 0x1)) * real3);
-                            float real12 = Mathf.Floor((float)(projectileIndex) * real3);
-                            if (((real11) > (real12)) != false)
-                            {
-                                goto L_18041cd51;
-                            }
-                            goto L_18041cd52;
-                            L_18041cd51:
-                            L_18041cd4a:
-                            RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                            real4 = position.z;
-                            obj15 = position.x;
-                            float real13 = position.x;
-                            float real14 = position.y;
-                            float real15 = position.x;
-                            float real16 = position.y;
-                            Enemy enemy1 = EnemyTargeting.GetRandomEnemy(EnemyTargeting.enemyBuffer, EnemyTargeting.currentBufferCount, new Vector3 { x = real13, y = real14, z = real4 }, useVision, exceptObject);
-                            Enemy enemy2 = enemy1;
-                            return enemy1;
-                            L_18041cd52:
-                            L_18041cd50:
-                            RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                            int num5;
-                            Collider[] obj20;
-                            if (1 != 0)
-                            {
-                                obj20 = EnemyTargeting.enemyBuffer;
-                                num5 = EnemyTargeting.currentBufferCount;
-                            }
-                            else
-                            {
-                                Collider[] colliderArray1 = EnemyTargeting.enemyBuffer;
-                                int num6 = EnemyTargeting.currentBufferCount;
-                                RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-                                obj20 = colliderArray1;
-                                num5 = num6;
-                            }
-                            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-                            SaveManager saveManager2 = SaveManager.__field_Instance;
-                            if (saveManager2 != null)
-                            {
-                                if (saveManager2.config == null)
-                                {
-                                    obj12 = saveManager2.config;
-                                }
-                                else
-                                {
-                                    CFGameSettings cfGameSettings2 = saveManager2.config.cfGameSettings;
-                                    if (cfGameSettings2 != null)
-                                    {
-                                        if (saveManager2.config.cfGameSettings.enemy_targeting_mode == 0)
-                                        {
-                                            RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                                            real4 = position.z;
-                                            obj15 = position.x;
-                                            float real17 = position.x;
-                                            float real18 = position.y;
-                                            float real19 = position.x;
-                                            float real20 = position.y;
-                                            Enemy enemy3 = EnemyTargeting.GetSmartEnemy(obj20, num5, new Vector3 { x = real17, y = real18, z = real4 }, useVision, exceptObject);
-                                            enemy2 = enemy3;
-                                        }
-                                        else
-                                        {
-                                            RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                                            real4 = position.z;
-                                            obj15 = position.x;
-                                            float real21 = position.x;
-                                            float real22 = position.y;
-                                            float real23 = position.x;
-                                            float real24 = position.y;
-                                            Enemy enemy4 = EnemyTargeting.GetClosestEnemy(obj20, num5, new Vector3 { x = real21, y = real22, z = real4 }, useVision, exceptObject);
-                                            enemy2 = enemy4;
-                                        }
-                                        return enemy2;
-                                    }
-                                }
-                            }
-                            goto L_18041cd4e;
-                            L_18041cd4d:
-                            float real25 = position.y;
-                            float real26 = position.x;
-                            float real27 = position.x;
-                            float real28 = position.y;
-                            int num7 = EnemyTargeting.GetEnemiesInRadius(new Vector3 { x = real26, y = real25, z = real4 }, range, out num1);
-                            goto L_18041cd4a;
-                            L_18041cd4e:
-                            goto L_18041cd4c;
-                            L_18041cd4b:
-                            obj15 = position.x;
-                            obj16 = position.x;
-                            goto L_18041cb9b;
-                            L_18041cd4c: ;
-                        }
+                        return GetRandomEnemy(enemyBuffer, currentBufferCount, position, useVision, exceptObject);
                     }
                 }
-                throw new NullReferenceException();
+                else
+                {
+                    GetEnemiesInRadius(position, range, out Collider[] _);
+                }
             }
+            else
+            {
+                GetEnemiesInRadius(position, range, out Collider[] _);
+            }
+
+            if (SaveManager.__field_Instance.config.cfGameSettings.enemy_targeting_mode == 0)
+            {
+                return GetSmartEnemy(enemyBuffer, currentBufferCount, position, useVision, exceptObject);
+            }
+            return GetClosestEnemy(enemyBuffer, currentBufferCount, position, useVision, exceptObject);
         }
         // RVA: 0x41CDE0 VA: 0x18041CDE0
         public static Enemy GetRandomEnemyInRadius(Vector3 position, float range, bool useVision, GameObject exceptObject)
         {
-            unsafe
-            {
-                UnityEngine.Collider[] num1 = default;
-                RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                object obj7 = position.x;
-                float real1 = position.z;
-                float real2 = position.x;
-                float real3 = position.y;
-                float real4 = position.x;
-                float real5 = position.y;
-                int num2 = EnemyTargeting.GetEnemiesInRadius(new Vector3 { x = real2, y = real3, z = real1 }, range, out num1);
-                real1 = position.z;
-                obj7 = position.x;
-                float real6 = position.x;
-                float real7 = position.y;
-                float real8 = position.x;
-                float real9 = position.y;
-                Enemy enemy1 = EnemyTargeting.GetRandomEnemy(EnemyTargeting.enemyBuffer, EnemyTargeting.currentBufferCount, new Vector3 { x = real6, y = real7, z = real1 }, useVision, exceptObject);
-                return enemy1;
-            }
+            GetEnemiesInRadius(position, range, out Collider[] _);
+            return GetRandomEnemy(enemyBuffer, currentBufferCount, position, useVision, exceptObject);
         }
         // RVA: 0x41C7D0 VA: 0x18041C7D0
         public static int GetEnemiesInRadius(Vector3 position, float range, out Collider[] enemies)
         {
-            unsafe
+            EnemyScanContainer container = currentBufferContainer;
+            if (!container.IsEqual(position, MyTime.time, range))
             {
-                RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                EnemyScanContainer enemyScanContainer1 = EnemyTargeting.currentBufferContainer;
-                RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-                if (enemyScanContainer1 != null)
-                {
-                    goto L_18041ca4d;
-                }
-                L_18041ca4c:
-                throw new NullReferenceException();
-                L_18041ca4d:
-                float real1 = position.z;
-                object obj8 = position.x;
-                long num1 = 0;
-                float real2 = position.x;
-                float real3 = position.y;
-                float real4 = position.x;
-                float real5 = position.y;
-                if (!(enemyScanContainer1.IsEqual(new Vector3 { x = real2, y = real3, z = real1 }, MyTime.time, range)))
-                {
-                    if (GameManager.Instance == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    Collider[] colliderArray1 = EnemyTargeting.enemyBuffer;
-                    int num2 = ((int)(GameManager.Instance.whatIsEnemy));
-                    RuntimeHelpers.RunClassConstructor(typeof(Physics).TypeHandle);
-                    real1 = position.z;
-                    obj8 = position.x;
-                    num1 = unchecked((long)(((ulong)num1 & 0xffffffff00000000) | (ulong)(uint)(1)));
-                    float real6 = position.x;
-                    float real7 = position.y;
-                    float real8 = position.x;
-                    float real9 = position.y;
-                    int num4 = Physics.OverlapSphereNonAlloc(new Vector3 { x = real6, y = real7, z = real1 }, range, colliderArray1, num2, (QueryTriggerInteraction)(num1));
-                    EnemyTargeting.currentBufferCount = num4;
-                    EnemyScanContainer enemyScanContainer2 = EnemyTargeting.currentBufferContainer;
-                    if (enemyScanContainer2 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    float real10 = position.x;
-                    float real11 = position.y;
-                    enemyScanContainer2.position.x = real10;
-                    enemyScanContainer2.position.y = real11;
-                    float real12 = MyTime.time;
-                    enemyScanContainer2.time = real12;
-                    float real13 = position.z;
-                    enemyScanContainer2.position.z = real13;
-                    enemyScanContainer2.range = range;
-                    var obj14 = position.x;
-                }
-                Collider[] colliderArray2 = EnemyTargeting.enemyBuffer;
-                enemies = colliderArray2;
-                int num5 = EnemyTargeting.currentBufferCount == 0 ? 0 : EnemyTargeting.currentBufferCount;
-                return num5;
+                currentBufferCount = Physics.OverlapSphereNonAlloc(position, range, enemyBuffer,
+                    GameManager.Instance.whatIsEnemy, QueryTriggerInteraction.Ignore);
+                container.position = position;
+                container.time = MyTime.time;
+                container.range = range;
             }
+            enemies = enemyBuffer;
+            return currentBufferCount;
         }
         // RVA: 0x41D850 VA: 0x18041D850
         public static Enemy GetTargetedEnemy(Collider[] colliders, int count, Vector3 pos, bool useVision, GameObject exceptObject)
         {
-            unsafe
+            if (SaveManager.__field_Instance.config.cfGameSettings.enemy_targeting_mode == 0)
             {
-                RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-                SaveManager saveManager1 = SaveManager.__field_Instance;
-                if (saveManager1 != null)
-                {
-                    if (saveManager1.config == null)
-                    {
-                        var obj2 = saveManager1.config;
-                    }
-                    else
-                    {
-                        CFGameSettings cfGameSettings1 = saveManager1.config.cfGameSettings;
-                        if (cfGameSettings1 != null)
-                        {
-                            float real1;
-                            object obj5;
-                            int num1 = saveManager1.config.cfGameSettings.enemy_targeting_mode;
-                            if (num1 == 0)
-                            {
-                                RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                                real1 = pos.z;
-                                obj5 = pos.x;
-                                float real2 = pos.x;
-                                float real3 = pos.y;
-                                float real4 = pos.x;
-                                float real5 = pos.y;
-                                Enemy enemy1 = EnemyTargeting.GetSmartEnemy(colliders, count, new Vector3 { x = real2, y = real3, z = real1 }, useVision, exceptObject);
-                                return enemy1;
-                            }
-                            RuntimeHelpers.RunClassConstructor(typeof(EnemyTargeting).TypeHandle);
-                            real1 = pos.z;
-                            obj5 = pos.x;
-                            float real6 = pos.x;
-                            float real7 = pos.y;
-                            float real8 = pos.x;
-                            float real9 = pos.y;
-                            Enemy enemy2 = EnemyTargeting.GetClosestEnemy(colliders, count, new Vector3 { x = real6, y = real7, z = real1 }, useVision, exceptObject);
-                            return enemy2;
-                        }
-                    }
-                }
-                throw new NullReferenceException();
+                return GetSmartEnemy(colliders, count, pos, useVision, exceptObject);
             }
+            return GetClosestEnemy(colliders, count, pos, useVision, exceptObject);
         }
         // RVA: 0x41D200 VA: 0x18041D200
         public static Enemy GetSmartEnemy(Collider[] colliders, int count, Vector3 pos, bool useVision, GameObject exceptObject)

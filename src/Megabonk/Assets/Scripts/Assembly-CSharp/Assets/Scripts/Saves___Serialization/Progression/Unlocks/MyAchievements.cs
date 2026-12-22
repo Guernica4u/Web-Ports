@@ -322,22 +322,8 @@ namespace Assets.Scripts.Saves___Serialization.Progression.Unlocks
         // RVA: 0x406AF0 VA: 0x180406AF0
         public static void OnStatUpdated(string statName, MyStat stat)
         {
-        RuntimeHelpers.RunClassConstructor(typeof(MyAchievements).TypeHandle);
-        Dictionary<string, List<MyAchievement>> dictionary21 = MyAchievements.statTrackers;
-        if (dictionary21 != null)
-        {
-            if (!(dictionary21.ContainsKey(statName)))
-            {
-                return;
-            }
-            HashSet<MyStat> hashSet11 = MyAchievements.queuedStatNames;
-            if (hashSet11 != null)
-            {
-                bool flag2 = hashSet11.Add(stat);
-                return;
-            }
-        }
-        throw new NullReferenceException();
+            if (!MyAchievements.statTrackers.ContainsKey(statName)) return;
+            MyAchievements.queuedStatNames.Add(stat);
         }
         // RVA: 0x407430 VA: 0x180407430
         public static void Update()

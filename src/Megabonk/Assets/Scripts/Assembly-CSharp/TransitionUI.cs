@@ -22,6 +22,8 @@ using Assets.Scripts.Utility;
 using Assets.Scripts._Data;
 using Assets.Scripts._Data.MapsAndStages;
 using Utility;
+using Assets.Scripts.UI.Animation;
+using Assets.Scripts.UI.Localization;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5166
 
@@ -222,118 +224,44 @@ public partial class TransitionUI : MonoBehaviour
         // RVA: 0x3931B0 VA: 0x1803931B0 Slot: 6
         bool IEnumerator.MoveNext()
         {
-            unsafe
+            int state = this.__1__state;
+            if (state == 0)
             {
-                int num1 = this.__1__state;
-                if (num1 == 0)
-                {
-                    this.__1__state = -1;
-                    Action action1 = TransitionUI.A_transitionStart;
-                    TransitionUI obj6;
-                    if (action1 == null)
-                    {
-                        obj6 = this.__4__this;
-                    }
-                    else
-                    {
-                        TransitionUI transitionUi1 = this.__4__this;
-                        action1.Invoke();
-                        obj6 = transitionUi1;
-                    }
-                    if (obj6 != null)
-                    {
-                        obj6.isTransitioning = true;
-                        if (obj6.overlay == null)
-                        {
-                            var obj9 = obj6.overlay;
-                        }
-                        else
-                        {
-                            obj6.overlay.CrossFadeAlpha(1.0f, this.newTransitionTime, false);
-                            float real1 = this.newTransitionTime;
-                            WaitForSeconds waitForSeconds1 = new WaitForSeconds(real1);
-                            this.__2__current = waitForSeconds1;
-                            this.__1__state = 1;
-                            return true;
-                        }
-                    }
-                }
-                else
-                {
-                    TransitionUI transitionUi3;
-                    int num2;
-                    if (num1 == 1)
-                    {
-                        this.__1__state = -1;
-                        TransitionUI transitionUi2 = this.__4__this;
-                        float real2 = this.delay;
-                        WaitForSeconds waitForSeconds2 = new WaitForSeconds(real2);
-                        this.__2__current = waitForSeconds2;
-                        this.__1__state = 2;
-                        return true;
-                    }
-                    if (num1 == 2)
-                    {
-                        this.__1__state = -1;
-                        if (this.__4__this == null)
-                        {
-                            transitionUi3 = this.__4__this;
-                        }
-                        else
-                        {
-                            TransitionUI obj14;
-                            if (!((this.__4__this).isTransitioning))
-                            {
-                                obj14 = this.__4__this;
-                            }
-                            else if (this.action == null)
-                            {
-                                Action action2 = this.action;
-                                obj14 = this.__4__this;
-                            }
-                            else
-                            {
-                                TransitionUI transitionUi4 = this.__4__this;
-                                this.action.Invoke();
-                                obj14 = transitionUi4;
-                            }
-                            obj14.isTransitioning = false;
-                            this.__2__current = null;
-                            this.__1__state = 3;
-                            return true;
-                        }
-                    }
-                    else if (num1 == 3)
-                    {
-                        this.__1__state = -1;
-                        if (this.__4__this == null)
-                        {
-                            transitionUi3 = this.__4__this;
-                        }
-                        else
-                        {
-                            TransitionUI transitionUi5 = this.__4__this;
-                            IEnumerator enumerator1 = transitionUi5.EndTransition();
-                            this.__2__current = enumerator1;
-                            this.__1__state = 4;
-                            num2 = 1;
-                            return unchecked((byte)(num2)) != 0;
-                        }
-                    }
-                    else
-                    {
-                        if (num1 != 4)
-                        {
-                            num2 = 0;
-                            TransitionUI transitionUi6 = this.__4__this;
-                            return unchecked((byte)(num2)) != 0;
-                        }
-                        this.__1__state = -1;
-                        return false;
-                    }
-                }
-                throw new NullReferenceException();
+                this.__1__state = -1;
+                TransitionUI.A_transitionStart?.Invoke();
+                this.__4__this.isTransitioning = true;
+                this.__4__this.overlay.CrossFadeAlpha(1f, this.newTransitionTime, false);
+                this.__2__current = new WaitForSeconds(this.newTransitionTime);
+                this.__1__state = 1;
+                return true;
             }
+            if (state == 1)
+            {
+                this.__1__state = -1;
+                this.__2__current = new WaitForSeconds(this.delay);
+                this.__1__state = 2;
+                return true;
+            }
+            if (state == 2)
+            {
+                this.__1__state = -1;
+                if (this.__4__this.isTransitioning && this.action != null) this.action.Invoke();
+                this.__4__this.isTransitioning = false;
+                this.__2__current = null;
+                this.__1__state = 3;
+                return true;
+            }
+            if (state == 3)
+            {
+                this.__1__state = -1;
+                this.__2__current = this.__4__this.EndTransition();
+                this.__1__state = 4;
+                return true;
+            }
+            if (state != 4) return false;
+
+            this.__1__state = -1;
+            return false;
         }
         // RVA: 0x3933D0 VA: 0x1803933D0 Slot: 8
         void IEnumerator.Reset()
@@ -377,39 +305,20 @@ public partial class TransitionUI : MonoBehaviour
         // RVA: 0x393410 VA: 0x180393410 Slot: 6
         bool IEnumerator.MoveNext()
         {
-            unsafe
+            int state = this.__1__state;
+            if (state == 0)
             {
-                int num1 = this.__1__state;
-                if (num1 != 0)
-                {
-                    if (num1 == 1)
-                    {
-                        this.__1__state = -1;
-                        Action action1 = TransitionUI.A_transitionEnd;
-                        if (action1 != null)
-                        {
-                            action1.Invoke();
-                        }
-                    }
-                    return false;
-                }
                 this.__1__state = -1;
-                if (this.__4__this != null)
-                {
-                    RawImage rawImage1 = (this.__4__this).overlay;
-                    if (rawImage1 != null)
-                    {
-                        TransitionUI transitionUi1 = this.__4__this;
-                        rawImage1.CrossFadeAlpha(0f, (this.__4__this).fadeInTime, false);
-                        float real1 = transitionUi1.fadeInTime;
-                        WaitForSeconds waitForSeconds1 = new WaitForSeconds(real1);
-                        this.__2__current = waitForSeconds1;
-                        this.__1__state = 1;
-                        return true;
-                    }
-                }
-                throw new NullReferenceException();
+                this.__4__this.overlay.CrossFadeAlpha(0f, this.__4__this.fadeInTime, false);
+                this.__2__current = new WaitForSeconds(this.__4__this.fadeInTime);
+                this.__1__state = 1;
+                return true;
             }
+            if (state != 1) return false;
+
+            this.__1__state = -1;
+            TransitionUI.A_transitionEnd?.Invoke();
+            return false;
         }
         // RVA: 0x393520 VA: 0x180393520 Slot: 8
         void IEnumerator.Reset()

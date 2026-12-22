@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using UnityEngine.UI;
 using Assets.Scripts.UI;
+using Rewired.Utils.Libraries.TinyJson;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5342
 
@@ -572,19 +573,153 @@ namespace Rewired.Glyphs.UnityUI
         }
         // RVA: 0x3CFA90 VA: 0x1803CFA90
         public bool ParseText(string text, out string newText)
-{ newText = default; global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.ParseText(string,string)"); return default; }
+        {
+            string remaining = text;
+            newText = null;
+            if (this._currentTags != null)
+            {
+                int count = this._currentTags.Count;
+                for (int i = 0; i < count; i++)
+                {
+                    UnityUITextMeshProGlyphHelper.Tag tag = this._currentTags[i];
+                    if (tag != null && tag._pool != null) tag._pool.Return(tag);
+                }
+                this._currentTags.Clear();
+            }
+            this._currentlyUsedAssets.Clear();
+            bool result = false;
+            while (this.ProcessNextTag(ref remaining, this._processTagSb))
+            {
+                newText = remaining;
+                result = true;
+            }
+            this.RemoveUnusedAssets();
+            if (this._rebuildRequired) this._rebuildRequired = false;
+            return result;
+        }
         // RVA: 0x3CFC70 VA: 0x1803CFC70
         public bool ProcessNextTag(ref string text, StringBuilder sb)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.ProcessNextTag(string,StringBuilder)"); return default; }
+        {
+            UnityUITextMeshProGlyphHelper.ParseTagAttributesHandler handler = null;
+            string replacement = null;
+            int tagStart = -1;
+            int state = 0;
+            int index = 0;
+            while (true)
+            {
+                if (index >= text.Length) return false;
+                try
+                {
+                    char c = text[index];
+                    if (state == 0)
+                    {
+                        if (c != '<') index++;
+                        else { sb.Length = 0; tagStart = index; state = 1; index++; }
+                    }
+                    else if (state == 1)
+                    {
+                        if (UnityUITextMeshProGlyphHelper.IsValidTagNameChar(c))
+                        {
+                            sb.Append(char.ToLowerInvariant(c));
+                            index++;
+                        }
+                        else if (char.IsWhiteSpace(c))
+                        {
+                            if (sb.Length > 0)
+                            {
+                                if (this.Rg2_TagHandlers().TryGetValue(sb.ToString(), out handler))
+                                {
+                                    sb.Length = 0;
+                                    state = 2;
+                                    index++;
+                                }
+                                else state = 0;
+                            }
+                            else index++;
+                        }
+                        else state = 0;
+                    }
+                    else if (state == 2) break;
+                    else index++;
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError(ex);
+                }
+            }
+            int end = text.IndexOf('>', index);
+            if (end < 0) throw new Exception("Malformed tag.");
+            if (handler == null) throw new NullReferenceException();
+            if (!handler(text, index, end - index, out replacement)) throw new Exception("Error parsing attributes.");
+            sb.Length = 0;
+            if (tagStart > 0) sb.Append(text, 0, tagStart);
+            sb.Append(replacement);
+            if (end + 1 < text.Length) sb.Append(text, end + 1, text.Length - (end + 1));
+            text = sb.ToString();
+            return true;
+        }
         // RVA: 0x3D02C0 VA: 0x1803D02C0
         public bool ProcessTag_ControllerElement(string text, int startIndex, int count, out string replacement)
-{ replacement = default; global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.ProcessTag_ControllerElement(string,int,int,string)"); return default; }
+        {
+            UnityUITextMeshProGlyphHelper.ControllerElementTag tag = null;
+            if (!UnityUITextMeshProGlyphHelper.ControllerElementTag.TryParseString(text, startIndex, count, this._tempSb, this._tempSb2, this._tempStringDictionary, this.controllerElementTagPool, out tag))
+            {
+                replacement = null;
+                return false;
+            }
+            this._currentTags.Add(tag);
+            tag.glyphsOrText.Clear();
+            if (this.TryGetControllerElementGlyphsOrText(tag, tag.glyphsOrText))
+                return this.TryCreateTMProString(tag.glyphsOrText, out replacement);
+            replacement = null;
+            return true;
+        }
         // RVA: 0x3D0060 VA: 0x1803D0060
         public bool ProcessTag_Action(string text, int startIndex, int count, out string replacement)
-{ replacement = default; global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.ProcessTag_Action(string,int,int,string)"); return default; }
+        {
+            UnityUITextMeshProGlyphHelper.ActionTag tag = null;
+            if (!UnityUITextMeshProGlyphHelper.ActionTag.TryParseString(text, startIndex, count, this._tempSb, this._tempSb2, this._tempStringDictionary, this.actionTagPool, out tag))
+            {
+                replacement = null;
+                return false;
+            }
+            this._currentTags.Add(tag);
+            if (tag != null)
+            {
+                InputAction action = ReInput.mapping.GetAction(tag.actionId);
+                if (action != null)
+                {
+                    replacement = action.GetDisplayName(tag.actionRange);
+                    tag._displayName = replacement;
+                    return true;
+                }
+            }
+            replacement = null;
+            return true;
+        }
         // RVA: 0x3D0520 VA: 0x1803D0520
         public bool ProcessTag_Player(string text, int startIndex, int count, out string replacement)
-{ replacement = default; global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.ProcessTag_Player(string,int,int,string)"); return default; }
+        {
+            UnityUITextMeshProGlyphHelper.PlayerTag tag = null;
+            if (!UnityUITextMeshProGlyphHelper.PlayerTag.TryParseString(text, startIndex, count, this._tempSb, this._tempSb2, this._tempStringDictionary, this.playerTagPool, out tag))
+            {
+                replacement = null;
+                return false;
+            }
+            this._currentTags.Add(tag);
+            if (tag != null)
+            {
+                Player player = ReInput.players.GetPlayer(tag.playerId);
+                if (player != null)
+                {
+                    replacement = player.descriptiveName;
+                    tag._displayName = replacement;
+                    return true;
+                }
+            }
+            replacement = null;
+            return true;
+        }
         // RVA: 0x3D11E0 VA: 0x1803D11E0
         public bool TryCreateTMProString(List<UnityUITextMeshProGlyphHelper.GlyphOrText> glyphs, out string result)
         {
@@ -673,7 +808,48 @@ namespace Rewired.Glyphs.UnityUI
         }
         // RVA: 0x3D14B0 VA: 0x1803D14B0
         public bool TryGetControllerElementGlyphsOrText(UnityUITextMeshProGlyphHelper.ControllerElementTag tag, List<UnityUITextMeshProGlyphHelper.GlyphOrText> results)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TryGetControllerElementGlyphsOrText(UnityUITextMeshProGlyphHelper.ControllerElementTag,List<UnityUITextMeshProGlyphHelper.GlyphOrText>)"); return default; }
+        {
+            if (tag == null) return false;
+            this._tempAems.Clear();
+            ActionElementMap aem1;
+            ActionElementMap aem2;
+            if (!GlyphTools.TryGetActionElementMaps(tag.playerId, tag.actionId, tag.actionRange, this.GetOptionsOrDefault(), this._tempAems, out aem1, out aem2))
+                return false;
+            if (aem1 != null && aem2 != null)
+            {
+                this._tempAems.Clear();
+                this._tempAems.Add(aem1);
+                this._tempAems.Add(aem2);
+                UnityUITextMeshProGlyphHelper.GlyphOrText glyphOrText = default;
+                if (UnityUITextMeshProGlyphHelper.IsGlyphAllowed(tag.type))
+                {
+                    object glyph;
+                    if (ActionElementMap.TryGetCombinedElementIdentifierGlyph(this._tempAems, out glyph))
+                    {
+                        string glyphKey;
+                        if (ActionElementMap.TryGetCombinedElementIdentifierFinalGlyphKey(this._tempAems, out glyphKey))
+                        {
+                            glyphOrText.glyphKey = glyphKey;
+                            glyphOrText.sprite = glyph as Sprite;
+                            results.Add(glyphOrText);
+                            return true;
+                        }
+                    }
+                }
+                if (UnityUITextMeshProGlyphHelper.IsTextAllowed(tag.type))
+                {
+                    string name;
+                    if (ActionElementMap.TryGetCombinedElementIdentifierName(this._tempAems, out name))
+                    {
+                        glyphOrText.name = name;
+                        results.Add(glyphOrText);
+                        return true;
+                    }
+                }
+            }
+            // The native code always runs both single-map attempts and returns their OR.
+            return this.Rg3_AddGlyphsOrText(aem1, tag.type, results) | this.Rg3_AddGlyphsOrText(aem2, tag.type, results);
+        }
         // RVA: 0x3D13E0 VA: 0x1803D13E0
         public bool TryGetActionDisplayName(UnityUITextMeshProGlyphHelper.ActionTag tag, out string result)
         {
@@ -726,7 +902,30 @@ namespace Rewired.Glyphs.UnityUI
         }
         // RVA: 0x3D0AA0 VA: 0x1803D0AA0
         public bool TryAssignSprite(Sprite sprite, string key)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TryAssignSprite(Sprite,string)"); return default; }
+        {
+            UnityUITextMeshProGlyphHelper.Asset asset = this.GetOrCreateAsset(sprite);
+            if (asset == null) return false;
+            if (!asset._spriteAsset.Contains(key))
+            {
+                Rect rect = sprite.rect;
+                UnityUITextMeshProGlyphHelper.ITMProSprite tmProSprite = UnityUITextMeshProGlyphHelper.TMProAssetVersionHelper.CreateSprite();
+                tmProSprite.width = rect.width;
+                tmProSprite.height = rect.height;
+                tmProSprite.position = new Vector2(rect.x, rect.y);
+                tmProSprite.xOffset = rect.width * this._spriteOptions._offsetSizeMultiplier.x + this._spriteOptions._extraOffset.x;
+                tmProSprite.yOffset = rect.height * this._spriteOptions._offsetSizeMultiplier.y + this._spriteOptions._extraOffset.y;
+                tmProSprite.xAdvance = rect.width * this._spriteOptions._xAdvanceWidthMultiplier + this._spriteOptions._extraXAdvance;
+                tmProSprite.scale = this._spriteOptions._scale;
+                tmProSprite.pivot = new Vector2(rect.width * -0.5f, rect.height * 0.5f);
+                tmProSprite.name = key;
+                tmProSprite.hashCode = TMP_TextUtilities.GetSimpleHashCode(key);
+                tmProSprite.sprite = sprite;
+                asset._spriteAsset.AddSprite(tmProSprite);
+            }
+            if (!this._dirtyAssets.Contains(asset)) this._dirtyAssets.Add(asset);
+            if (!this._currentlyUsedAssets.Contains(asset)) this._currentlyUsedAssets.Add(asset);
+            return true;
+        }
         // RVA: 0x3D09F0 VA: 0x1803D09F0
         public void RequireRebuild()
         {
@@ -764,289 +963,39 @@ namespace Rewired.Glyphs.UnityUI
         // RVA: 0x3CE2A0 VA: 0x1803CE2A0
         public UnityUITextMeshProGlyphHelper.Asset GetOrCreateAsset(Sprite sprite)
         {
-            object obj22;
-            List<TMP_SpriteAsset> list13;
-            List<UnityUITextMeshProGlyphHelper.Asset> list15;
-            UnityUITextMeshProGlyphHelper.Asset asset3;
-            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-            if (sprite == null)
+            if (sprite == null) return null;
+            if (sprite.texture == null) return null;
+            for (int i = 0; i < this._assignedAssets.Count; i++)
             {
-                goto L_1803ce83f;
+                UnityUITextMeshProGlyphHelper.Asset assigned = this._assignedAssets[i];
+                if (assigned != null && assigned._spriteAsset != null && assigned._spriteAsset.spriteSheet == sprite.texture)
+                    return assigned;
             }
-            if (sprite != null)
+            UnityUITextMeshProGlyphHelper.Asset asset = null;
+            for (int i = 0; i < this._assetsPool.Count; i++)
             {
-                goto L_1803ce840;
+                UnityUITextMeshProGlyphHelper.Asset pooled = this._assetsPool[i];
+                if (pooled == null) continue;
+                this._assetsPool.RemoveAt(i);
+                asset = pooled;
+                break;
             }
-            L_1803ce83e:
-            throw new NullReferenceException();
-            L_1803ce840:
-            Texture2D texture2D1 = sprite.texture;
-            if (!(texture2D1 == null))
+            if (asset == null)
             {
-                goto L_1803ce842;
-            }
-            goto L_1803ce843;
-            L_1803ce842:
-            if (this._assignedAssets != null)
-            {
-                goto L_1803ce844;
-            }
-            var obj12 = this._assignedAssets;
-            throw new NullReferenceException();
-            L_1803ce844:
-            int num1 = global::WebPort.Raw.L(this._assignedAssets)._size;
-            if (!(num1 <= 0))
-            {
-                goto L_1803ce846;
-            }
-            List<UnityUITextMeshProGlyphHelper.Asset> list11 = this._assignedAssets;
-            L_1803ce48a:
-            if (this._assetsPool != null)
-            {
-                goto L_1803ce848;
-            }
-            var obj14 = this._assetsPool;
-            throw new NullReferenceException();
-            L_1803ce848:
-            int num2 = global::WebPort.Raw.L(this._assetsPool)._size;
-            if (!(num2 <= 0))
-            {
-                goto L_1803ce84a;
-            }
-            L_1803ce562:
-            Material material1 = this._baseSpriteMaterial;
-            UnityUITextMeshProGlyphHelper.Asset asset1 = new UnityUITextMeshProGlyphHelper.Asset(material1);
-            if (this._overrideSpriteMaterialProperties)
-            {
-                goto L_1803ce84c;
-            }
-            if (asset1 != null)
-            {
-                goto L_1803ce84e;
-            }
-            throw new NullReferenceException();
-            L_1803ce84e:
-            UnityUITextMeshProGlyphHelper.Asset asset2 = asset1;
-            L_1803ce644:
-            UnityUITextMeshProGlyphHelper.ITMProSpriteAsset tmProSpriteAsset1 = asset2._spriteAsset;
-            Texture2D texture2D2 = sprite.texture;
-            if (tmProSpriteAsset1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            tmProSpriteAsset1.spriteSheet = texture2D2;
-            Material material2 = asset2._material;
-            RuntimeHelpers.RunClassConstructor(typeof(ShaderUtilities).TypeHandle);
-            int num3 = ShaderUtilities.ID_MainTex;
-            Texture2D texture2D3 = sprite.texture;
-            if (material2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            sub_18227bb70(material2, num3, texture2D3);
-            if (this._primaryAsset == null)
-            {
-                throw new NullReferenceException();
-            }
-            UnityUITextMeshProGlyphHelper.ITMProSpriteAsset tmProSpriteAsset2 = this._primaryAsset._spriteAsset;
-            if (tmProSpriteAsset2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            TMP_SpriteAsset tmpSpriteAsset1 = tmProSpriteAsset2.GetSpriteAsset();
-            if (tmpSpriteAsset1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            List<TMP_SpriteAsset> list12 = tmpSpriteAsset1.fallbackSpriteAssets;
-            if (list12 != null)
-            {
-                list13 = list12;
-            }
-            else
-            {
-                List<TMP_SpriteAsset> list14 = new List<TMP_SpriteAsset>();
-                if (this._primaryAsset == null)
+                asset = new UnityUITextMeshProGlyphHelper.Asset(this._baseSpriteMaterial);
+                if (this._overrideSpriteMaterialProperties && asset._material != null)
                 {
-                    throw new NullReferenceException();
+                    int colorId = Shader.PropertyToID("_Color");
+                    if (asset._material.HasProperty(colorId)) asset._material.color = this._spriteMaterialProperties._color;
                 }
-                UnityUITextMeshProGlyphHelper.ITMProSpriteAsset tmProSpriteAsset3 = this._primaryAsset._spriteAsset;
-                if (tmProSpriteAsset3 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                TMP_SpriteAsset tmpSpriteAsset2 = tmProSpriteAsset3.GetSpriteAsset();
-                if (tmpSpriteAsset2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                tmpSpriteAsset2.fallbackSpriteAssets = list14;
-                list13 = list14;
             }
-            if (asset2._spriteAsset == null)
-            {
-                throw new NullReferenceException();
-            }
-            TMP_SpriteAsset tmpSpriteAsset3 = asset2._spriteAsset.GetSpriteAsset();
-            if (list13 == null)
-            {
-                throw new NullReferenceException();
-            }
-            object obj31 = null;
-            global::WebPort.Raw.L(list13)._version += 1;
-            if (global::WebPort.Raw.L(list13)._items == null)
-            {
-                throw new NullReferenceException();
-            }
-            int num4 = global::WebPort.Raw.L(list13)._size;
-            long num5 = unchecked((long)(int)(num4));
-            if (unchecked((uint)(unchecked((int)(num5)))) < unchecked((uint)(global::WebPort.Raw.L(list13)._items.Length)))
-            {
-                global::WebPort.Raw.L(list13)._size = unchecked((int)(num5)) + 0x1;
-                if (unchecked((uint)(unchecked((int)(num5)))) >= unchecked((uint)(global::WebPort.Raw.L(list13)._items.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                global::WebPort.Raw.L(list13)._items[num5] = tmpSpriteAsset3;
-            }
-            else
-            {
-                list13.Add(tmpSpriteAsset3);
-            }
-            if (this._assignedAssets == null)
-            {
-                throw new NullReferenceException();
-            }
-            object obj34 = (global::WebPort.Raw.Add(this._assignedAssets, asset2));
-            asset3 = asset2;
-            return asset2;
-            goto L_1803ce84d;
-            L_1803ce84c:
-            if (asset1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            Material material3 = asset1._material;
-            UnityUITextMeshProGlyphHelper.SpriteMaterialProperties spriteMaterialProperties1 = this._spriteMaterialProperties;
-            bool flag3 = (material3 == null);
-            if (flag3)
-            {
-                asset2 = asset1;
-                goto L_1803ce644;
-            }
-            if (true == flag3)
-            {
-
-            }
-            int num6 = Shader.PropertyToID("_Color");
-            if (material3 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (!(material3.HasProperty(num6)))
-            {
-                asset2 = asset1;
-                goto L_1803ce644;
-            }
-            UnityUITextMeshProGlyphHelper.SpriteMaterialProperties spriteMaterialProperties2 = spriteMaterialProperties1;
-            material3.color = spriteMaterialProperties2._color;
-            asset2 = asset1;
-            goto L_1803ce644;
-            L_1803ce84d:
-            goto L_1803ce84b;
-            L_1803ce84a:
-            int num7 = 0;
-            int num8 = num2;
-            while (this._assetsPool != null)
-            {
-                UnityUITextMeshProGlyphHelper.Asset asset4 = this._assetsPool[num7];
-                if (asset4 != null)
-                {
-                    goto L_1803ce4fe;
-                }
-                if (!(num7 + 1 < num8))
-                {
-                    goto L_1803ce562;
-                }
-                num7 += 1;
-            }
-            list15 = this._assetsPool;
-            throw new NullReferenceException();
-            L_1803ce84b:
-            goto L_1803ce847;
-            L_1803ce846:
-            int num9 = num1;
-            List<UnityUITextMeshProGlyphHelper.Asset> list16 = this._assignedAssets;
-            int num10 = 0;
-            while (true)
-            {
-                if (this._assignedAssets == null)
-                {
-                    list15 = this._assignedAssets;
-                    break;
-                }
-                UnityUITextMeshProGlyphHelper.Asset asset5 = this._assignedAssets[num10];
-                if (asset5 != null)
-                {
-                    if (this._assignedAssets == null)
-                    {
-                        list15 = this._assignedAssets;
-                        break;
-                    }
-                    UnityUITextMeshProGlyphHelper.Asset asset6 = this._assignedAssets[num10];
-                    if (asset6 == null)
-                    {
-                        break;
-                    }
-                    if (asset6._spriteAsset == null)
-                    {
-                        obj22 = asset6._spriteAsset;
-                        break;
-                    }
-                    Texture texture1 = asset6._spriteAsset.spriteSheet;
-                    Texture2D texture2D4 = sprite.texture;
-                    if (texture1 == texture2D4)
-                    {
-                        goto L_1803ce4db;
-                    }
-                }
-                if (!(num10 + 1 < num9))
-                {
-                    goto L_1803ce48a;
-                }
-                num10 += 1;
-            }
-            throw new NullReferenceException();
-            L_1803ce847:
-            L_1803ce843:
-            L_1803ce83f:
-            asset3 = null;
-            return asset3;
-            L_1803ce4db:
-            if (this._assignedAssets == null)
-            {
-                throw new NullReferenceException();
-            }
-            UnityUITextMeshProGlyphHelper.Asset asset7 = this._assignedAssets[num10];
-            asset3 = asset7;
-            return asset7;
-            L_1803ce4fe:
-            if (this._assetsPool == null)
-            {
-                throw new NullReferenceException();
-            }
-            UnityUITextMeshProGlyphHelper.Asset asset8 = this._assetsPool[num7];
-            if (this._assetsPool == null)
-            {
-                throw new NullReferenceException();
-            }
-            this._assetsPool.RemoveAt(num7);
-            if (asset8 != null)
-            {
-                asset2 = asset8;
-                goto L_1803ce644;
-            }
-            goto L_1803ce562;
+            asset._spriteAsset.spriteSheet = sprite.texture;
+            asset._material.SetTexture(ShaderUtilities.ID_MainTex, sprite.texture);
+            TMP_SpriteAsset spriteAsset = this._primaryAsset._spriteAsset.GetSpriteAsset();
+            if (spriteAsset.fallbackSpriteAssets == null) spriteAsset.fallbackSpriteAssets = new List<TMP_SpriteAsset>();
+            spriteAsset.fallbackSpriteAssets.Add(asset._spriteAsset.GetSpriteAsset());
+            this._assignedAssets.Add(asset);
+            return asset;
         }
         // RVA: 0x3CDD20 VA: 0x1803CDD20
         public UnityUITextMeshProGlyphHelper.Asset CreateAsset()
@@ -1088,123 +1037,21 @@ namespace Rewired.Glyphs.UnityUI
         // RVA: 0x3D0780 VA: 0x1803D0780
         public void RemoveUnusedAssets()
         {
-            if (this._assignedAssets == null)
+            int count = this._assignedAssets.Count;
+            if (count - 1 < 0) return;
+            int kept = 0;
+            for (int i = count - 1; i >= 0; i--)
             {
-                var obj9 = this._assignedAssets;
+                UnityUITextMeshProGlyphHelper.Asset asset = this._assignedAssets[i];
+                if (asset == null || this._currentlyUsedAssets.Contains(asset)) continue;
+                if (kept < 2) { kept++; continue; }
+                this._primaryAsset._spriteAsset.GetSpriteAsset().fallbackSpriteAssets.Remove(asset._spriteAsset.GetSpriteAsset());
+                asset._spriteAsset.spriteSheet = null;
+                asset._spriteAsset.Clear();
+                asset._material.SetTexture(ShaderUtilities.ID_MainTex, this._stubTexture);
+                this._assetsPool.Add(asset);
+                this._assignedAssets.RemoveAt(i);
             }
-            else
-            {
-                int num1 = global::WebPort.Raw.L(this._assignedAssets)._size;
-                if ((num1 - 1) < 0)
-                {
-                    return;
-                }
-                int num2 = 0;
-                int num3 = num1 - 1;
-                while (true)
-                {
-                    object obj10;
-                    int num4;
-                    if (this._assignedAssets == null)
-                    {
-                        obj10 = this._assignedAssets;
-                        break;
-                    }
-                    UnityUITextMeshProGlyphHelper.Asset asset1 = this._assignedAssets[num3];
-                    if (asset1 == null)
-                    {
-                        num4 = num2;
-                    }
-                    else
-                    {
-                        List<UnityUITextMeshProGlyphHelper.Asset> list11 = this._currentlyUsedAssets;
-                        if (list11 == null)
-                        {
-                            break;
-                        }
-                        if (list11.Contains(asset1))
-                        {
-                            num4 = num2;
-                        }
-                        else if (num2 >= 2)
-                        {
-                            object obj13;
-                            UnityUITextMeshProGlyphHelper.ITMProSpriteAsset tmProSpriteAsset2;
-                            if (this._primaryAsset == null)
-                            {
-                                obj13 = this._primaryAsset;
-                                break;
-                            }
-                            UnityUITextMeshProGlyphHelper.ITMProSpriteAsset tmProSpriteAsset1 = this._primaryAsset._spriteAsset;
-                            if (tmProSpriteAsset1 == null)
-                            {
-                                obj13 = this._primaryAsset;
-                                break;
-                            }
-                            TMP_SpriteAsset tmpSpriteAsset1 = tmProSpriteAsset1.GetSpriteAsset();
-                            if (tmpSpriteAsset1 == null)
-                            {
-                                break;
-                            }
-                            if (asset1._spriteAsset == null)
-                            {
-                                tmProSpriteAsset2 = asset1._spriteAsset;
-                                break;
-                            }
-                            List<TMP_SpriteAsset> list12 = tmpSpriteAsset1.fallbackSpriteAssets;
-                            TMP_SpriteAsset tmpSpriteAsset2 = asset1._spriteAsset.GetSpriteAsset();
-                            if (list12 == null)
-                            {
-                                break;
-                            }
-                            bool flag2 = list12.Remove(tmpSpriteAsset2);
-                            if (asset1._spriteAsset == null)
-                            {
-                                tmProSpriteAsset2 = asset1._spriteAsset;
-                                break;
-                            }
-                            asset1._spriteAsset.spriteSheet = null;
-                            if (asset1._spriteAsset == null)
-                            {
-                                tmProSpriteAsset2 = asset1._spriteAsset;
-                                break;
-                            }
-                            asset1._spriteAsset.Clear();
-                            Material material1 = asset1._material;
-                            RuntimeHelpers.RunClassConstructor(typeof(ShaderUtilities).TypeHandle);
-                            if (material1 == null)
-                            {
-                                break;
-                            }
-                            sub_18227bb70(material1, ShaderUtilities.ID_MainTex, this._stubTexture);
-                            if (this._assetsPool == null)
-                            {
-                                obj10 = this._assetsPool;
-                                break;
-                            }
-                            object obj20 = (global::WebPort.Raw.Add(this._assetsPool, asset1));
-                            if (this._assignedAssets == null)
-                            {
-                                obj10 = this._assignedAssets;
-                                break;
-                            }
-                            this._assignedAssets.RemoveAt(num3);
-                            num4 = num2;
-                        }
-                        else
-                        {
-                            num4 = num2 + 1;
-                        }
-                    }
-                    if (!((num3 - 1) >= 0))
-                    {
-                        return;
-                    }
-                    num2 = num4;
-                    num3 -= 1;
-                }
-            }
-            throw new NullReferenceException();
         }
         // RVA: 0x3D0A00 VA: 0x1803D0A00
         public void SetDirty(UnityUITextMeshProGlyphHelper.Asset asset)
@@ -1327,7 +1174,101 @@ namespace Rewired.Glyphs.UnityUI
         }
         // RVA: 0x3CF5C0 VA: 0x1803CF5C0
         public static void ParseAttributes(string text, int startIndex, int count, StringBuilder sbKey, StringBuilder sbValue, Dictionary<string, string> results)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.ParseAttributes(string,int,int,StringBuilder,StringBuilder,Dictionary<string, string>)"); }
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            if (startIndex < 0) return;
+            if (startIndex >= text.Length) return;
+            results.Clear();
+            sbKey.Length = 0;
+            sbValue.Length = 0;
+            bool quoted = true;
+            int state = 0;
+            int index = startIndex;
+            try
+            {
+                while (index < count + startIndex)
+                {
+                    char c = text[index];
+                    if (state == 0)
+                    {
+                        if (!UnityUITextMeshProGlyphHelper.IsValidKeyChar(c)) index++;
+                        else { sbKey.Length = 0; state = 1; }
+                    }
+                    else if (state == 1)
+                    {
+                        if (c == '=')
+                        {
+                            if (sbKey.Length == 0) throw new Exception("Key was blank.");
+                            state = 2;
+                            index++;
+                        }
+                        else if (UnityUITextMeshProGlyphHelper.IsValidKeyChar(c))
+                        {
+                            sbKey.Append(char.ToLowerInvariant(c));
+                            index++;
+                        }
+                        else
+                        {
+                            if (!char.IsWhiteSpace(c)) throw new Exception("Error parsing key.");
+                            index++;
+                        }
+                    }
+                    else if (state == 2)
+                    {
+                        if (c == '"')
+                        {
+                            sbValue.Length = 0;
+                            quoted = true;
+                            state = 3;
+                            index++;
+                        }
+                        else if (char.IsDigit(c))
+                        {
+                            sbValue.Length = 0;
+                            quoted = false;
+                            state = 3;
+                        }
+                        else
+                        {
+                            quoted = false;
+                            index++;
+                        }
+                    }
+                    else if (quoted)
+                    {
+                        if (c == '"')
+                        {
+                            UnityUITextMeshProGlyphHelper.Rg2_AddAttribute(sbKey, sbValue, results);
+                            state = 0;
+                        }
+                        else sbValue.Append(c);
+                        index++;
+                    }
+                    else if (index == count - 1 + startIndex)
+                    {
+                        sbValue.Append(c);
+                        UnityUITextMeshProGlyphHelper.Rg2_AddAttribute(sbKey, sbValue, results);
+                        state = 0;
+                        index++;
+                    }
+                    else if (char.IsWhiteSpace(c))
+                    {
+                        UnityUITextMeshProGlyphHelper.Rg2_AddAttribute(sbKey, sbValue, results);
+                        state = 0;
+                        index++;
+                    }
+                    else
+                    {
+                        sbValue.Append(c);
+                        index++;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError(ex);
+            }
+        }
         // RVA: 0x3CEBA0 VA: 0x1803CEBA0
         public static bool IsValidKeyChar(char c)
         {
@@ -1382,7 +1323,32 @@ namespace Rewired.Glyphs.UnityUI
         }
         // RVA: 0x3D1D60 VA: 0x1803D1D60
         public static bool TryGetGlyphsOrText(ActionElementMap aem, UnityUITextMeshProGlyphHelper.DisplayType displayType, List<Sprite> glyphs, List<string> keys, List<UnityUITextMeshProGlyphHelper.GlyphOrText> results)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TryGetGlyphsOrText(ActionElementMap,UnityUITextMeshProGlyphHelper.DisplayType,List<Sprite>,List<string>,List<UnityUITextMeshProGlyphHelper.GlyphOrText>)"); return default; }
+        {
+            if (aem != null && glyphs != null && results != null)
+            {
+                if (((int)displayType & -3) == 0)
+                {
+                    int glyphCount = aem.GetElementIdentifierGlyphs<Sprite>(glyphs);
+                    if (glyphCount > 0)
+                    {
+                        aem.GetElementIdentifierFinalGlyphKeys(keys);
+                        if (keys.Count != glyphs.Count) Debug.LogError("Rewired: Glyph key count does not match glyph count.");
+                        else if (glyphs.Count > 0)
+                        {
+                            for (int i = 0; i < glyphs.Count; i++)
+                                results.Add(new UnityUITextMeshProGlyphHelper.GlyphOrText { glyphKey = keys[i], sprite = glyphs[i] });
+                            return true;
+                        }
+                    }
+                }
+                if ((uint)((int)displayType - 1) <= 1)
+                {
+                    results.Add(new UnityUITextMeshProGlyphHelper.GlyphOrText { name = aem.elementIdentifierName });
+                    return true;
+                }
+            }
+            return false;
+        }
         // RVA: 0x3CEB80 VA: 0x1803CEB80
         public static bool IsGlyphAllowed(UnityUITextMeshProGlyphHelper.DisplayType displayType)
         {
@@ -1712,339 +1678,80 @@ namespace Rewired.Glyphs.UnityUI
             // RVA: 0x3BD420 VA: 0x1803BD420
             public static bool TryParseString(string text, int startIndex, int count, StringBuilder sb1, StringBuilder sb2, Dictionary<string, string> workDictionary, UnityUITextMeshProGlyphHelper.Tag.Pool<UnityUITextMeshProGlyphHelper.ControllerElementTag> pool, out UnityUITextMeshProGlyphHelper.ControllerElementTag result)
             {
-                string num1 = default;
+                string value;
                 result = null;
-                if (string.IsNullOrEmpty(text))
-                {
-                    goto L_1803bdccf;
-                }
-                if (!(startIndex < 0))
-                {
-                    goto L_1803bdcd0;
-                }
-                goto L_1803bdcd1;
-                L_1803bdcd0:
-                if (text != null)
-                {
-                    goto L_1803bdcd2;
-                }
-                throw new NullReferenceException();
-                L_1803bdcd2:
-                if (!(startIndex + count >= text.Length))
-                {
-                    goto L_1803bdcd4;
-                }
-                goto L_1803bdcd5;
-                L_1803bdcd4:
+                if (string.IsNullOrEmpty(text)) return false;
+                if (startIndex < 0) return false;
+                if (startIndex + count >= text.Length) return false;
                 UnityUITextMeshProGlyphHelper.ParseAttributes(text, startIndex, count, sb1, sb2, workDictionary);
-                if (workDictionary != null)
+                if (workDictionary.Count == 0) return false;
+                result = pool.Get();
+                Dictionary<string, string> dictionary = workDictionary;
+                if (workDictionary.TryGetValue("type", out value))
                 {
-                    goto L_1803bdcd6;
-                }
-                throw new NullReferenceException();
-                L_1803bdcd6:
-                int num4 = workDictionary.Count;
-                if (num4 != 0)
-                {
-                    goto L_1803bdcd8;
-                }
-                goto L_1803bdcd9;
-                L_1803bdcd8:
-                if (pool != null)
-                {
-                    goto L_1803bdcda;
-                }
-                throw new NullReferenceException();
-                L_1803bdcda:
-                UnityUITextMeshProGlyphHelper.ControllerElementTag controllerElementTag1 = pool.Get();
-                result = controllerElementTag1;
-                Dictionary<string, string> dictionary21 = workDictionary;
-                if (!(workDictionary.TryGetValue("type", out num1)))
-                {
-                    goto L_1803bdcdc;
-                }
-                Dictionary<string, string> dictionary22 = dictionary21;
-                int num5 = 0;
-                while (true)
-                {
-                    string[] textArray1 = UnityUITextMeshProGlyphHelper.s_displayTypeNames;
-                    if (textArray1 == null)
+                    int i = 0;
+                    while (true)
                     {
-                        break;
+                        string[] names = UnityUITextMeshProGlyphHelper.s_displayTypeNames;
+                        if (names == null) throw new NullReferenceException();
+                        if (i >= names.Length) throw new Exception("Invalid type: " + value);
+                        if (string.Equals(value, names[i], StringComparison.OrdinalIgnoreCase))
+                        {
+                            result.type = UnityUITextMeshProGlyphHelper.s_displayTypeValues[i];
+                            break;
+                        }
+                        i++;
                     }
-                    if (num5 >= textArray1.Length)
+                }
+                else
+                {
+                    result.type = UnityUITextMeshProGlyphHelper.DisplayType.GlyphOrText;
+                }
+                if (dictionary.TryGetValue("playerid", out value))
+                {
+                    result.playerId = int.Parse(value);
+                    Player player = ReInput.players.GetPlayer(result.playerId);
+                    if (player == null) throw new Exception("Invalid Player Id: " + result.playerId.ToString());
+                }
+                else if (dictionary.TryGetValue("playername", out value))
+                {
+                    Player player = ReInput.players.GetPlayer(value);
+                    if (player == null) throw new Exception("Invalid Player name: " + value);
+                    result.playerId = player.id;
+                }
+                if (dictionary.TryGetValue("actionid", out value))
+                {
+                    result.actionId = int.Parse(value);
+                    InputAction action = ReInput.mapping.GetAction(result.actionId);
+                    if (action == null) throw new Exception("Invalid Action Id: " + result.actionId.ToString());
+                }
+                else if (dictionary.TryGetValue("actionname", out value))
+                {
+                    InputAction action = ReInput.mapping.GetAction(value);
+                    if (action == null) throw new Exception("Invalid Action name: " + value);
+                    result.actionId = action.id;
+                }
+                if (dictionary.TryGetValue("actionrange", out value))
+                {
+                    int i = 0;
+                    while (true)
                     {
-                        goto L_1803bdcce;
+                        string[] names = UnityUITextMeshProGlyphHelper.s_axisRangeNames;
+                        if (names == null) throw new NullReferenceException();
+                        if (i >= names.Length) throw new Exception("Invalid Action Range: " + value);
+                        if (string.Equals(value, names[i], StringComparison.OrdinalIgnoreCase))
+                        {
+                            result.actionRange = UnityUITextMeshProGlyphHelper.s_axisRangeValues[i];
+                            break;
+                        }
+                        i++;
                     }
-                    string[] textArray2 = UnityUITextMeshProGlyphHelper.s_displayTypeNames;
-                    if (textArray2 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (unchecked((uint)(num5)) >= unchecked((uint)(textArray2.Length)))
-                    {
-                        throw new IndexOutOfRangeException();
-                    }
-                    string text1 = textArray2[unchecked((long)(int)(num5))];
-                    if (string.Equals(num1, text1, StringComparison.OrdinalIgnoreCase))
-                    {
-                        goto L_1803bd632;
-                    }
-                    num5 += 1;
                 }
-                throw new NullReferenceException();
-                L_1803bdcdc:
-                if (result != null)
+                else
                 {
-                    goto L_1803bdcde;
+                    result.actionRange = AxisRange.Full;
                 }
-                throw new NullReferenceException();
-                L_1803bdcde:
-                result.type = UnityUITextMeshProGlyphHelper.DisplayType.GlyphOrText;
-                Dictionary<string, string> dictionary23 = dictionary21;
-                L_1803bd664:
-                if (!(dictionary23.TryGetValue("playerid", out num1)))
-                {
-                    goto L_1803bdce0;
-                }
-                UnityUITextMeshProGlyphHelper.ControllerElementTag controllerElementTag2 = result;
-                int num6 = int.Parse(num1);
-                if (controllerElementTag2 != null)
-                {
-                    goto L_1803bdce2;
-                }
-                throw new NullReferenceException();
-                L_1803bdce2:
-                controllerElementTag2.playerId = num6;
-                RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                ReInput.PlayerHelper playerHelper1 = ReInput.players;
-                if (result != null)
-                {
-                    goto L_1803bdce4;
-                }
-                throw new NullReferenceException();
-                L_1803bdce4:
-                if (playerHelper1 != null)
-                {
-                    goto L_1803bdce6;
-                }
-                throw new NullReferenceException();
-                L_1803bdce6:
-                int num7 = result.playerId;
-                Player player1 = playerHelper1.GetPlayer(num7);
-                if (player1 != null)
-                {
-                    goto L_1803bdce8;
-                }
-                UnityUITextMeshProGlyphHelper.ControllerElementTag controllerElementTag3 = result;
-                object obj18 = sub_180002170(result);
-                string text2 = controllerElementTag3.playerId.ToString();
-                string text3 = string.Concat("Invalid Player Id: ", text2);
-                Exception exception1 = new Exception(text3);
-                throw exception1;
-                L_1803bdce8:
-                L_1803bd772:
-                if (!(dictionary23.TryGetValue("actionid", out num1)))
-                {
-                    goto L_1803bdcea;
-                }
-                UnityUITextMeshProGlyphHelper.ControllerElementTag controllerElementTag4 = result;
-                int num8 = int.Parse(num1);
-                if (controllerElementTag4 != null)
-                {
-                    goto L_1803bdcec;
-                }
-                throw new NullReferenceException();
-                L_1803bdcec:
-                controllerElementTag4.actionId = num8;
-                RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                ReInput.MappingHelper mappingHelper1 = ReInput.mapping;
-                if (result != null)
-                {
-                    goto L_1803bdcee;
-                }
-                throw new NullReferenceException();
-                L_1803bdcee:
-                if (mappingHelper1 != null)
-                {
-                    goto L_1803bdcf0;
-                }
-                throw new NullReferenceException();
-                L_1803bdcf0:
-                int num9 = result.actionId;
-                InputAction inputAction1 = mappingHelper1.GetAction(num9);
-                if (inputAction1 != null)
-                {
-                    goto L_1803bdcf2;
-                }
-                UnityUITextMeshProGlyphHelper.ControllerElementTag controllerElementTag5 = result;
-                object obj26 = sub_180002170(result);
-                string text4 = controllerElementTag5.actionId.ToString();
-                string text5 = string.Concat("Invalid Action Id: ", text4);
-                Exception exception2 = new Exception(text5);
-                throw exception2;
-                L_1803bdcf2:
-                L_1803bd875:
-                if (!(dictionary23.TryGetValue("actionrange", out num1)))
-                {
-                    goto L_1803bdcf4;
-                }
-                int num10 = 0;
-                while (true)
-                {
-                    string[] textArray3 = UnityUITextMeshProGlyphHelper.s_axisRangeNames;
-                    if (textArray3 == null)
-                    {
-                        break;
-                    }
-                    if (num10 >= textArray3.Length)
-                    {
-                        goto L_1803bdb57;
-                    }
-                    string[] textArray4 = UnityUITextMeshProGlyphHelper.s_axisRangeNames;
-                    if (textArray4 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (unchecked((uint)(num10)) >= unchecked((uint)(textArray4.Length)))
-                    {
-                        throw new IndexOutOfRangeException();
-                    }
-                    string text6 = textArray4[unchecked((long)(int)(num10))];
-                    if (string.Equals(num1, text6, StringComparison.OrdinalIgnoreCase))
-                    {
-                        goto L_1803bd90b;
-                    }
-                    num10 += 1;
-                }
-                throw new NullReferenceException();
-                L_1803bdcf4:
-                if (result != null)
-                {
-                    goto L_1803bdcf6;
-                }
-                throw new NullReferenceException();
-                L_1803bdcf6:
-                result.actionRange = AxisRange.Full;
-                L_1803bd93f:
-                int num11 = 1;
-                return unchecked((byte)(num11)) != 0;
-                goto L_1803bdceb;
-                L_1803bdcea:
-                if (!(dictionary23.TryGetValue("actionname", out num1)))
-                {
-                    Exception exception3 = new Exception("Action name/id missing.");
-                    throw exception3;
-                }
-                RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                ReInput.MappingHelper mappingHelper2 = ReInput.mapping;
-                if (mappingHelper2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                InputAction inputAction2 = mappingHelper2.GetAction(num1);
-                if (inputAction2 == null)
-                {
-                    string text7 = string.Concat("Invalid Action name: ", num1);
-                    Exception exception4 = new Exception(text7);
-                    throw exception4;
-                }
-                if (result == null)
-                {
-                    throw new NullReferenceException();
-                }
-                int num12 = inputAction2.id;
-                result.actionId = num12;
-                goto L_1803bd875;
-                L_1803bdceb:
-                goto L_1803bdce1;
-                L_1803bdce0:
-                if (!(dictionary23.TryGetValue("playername", out num1)))
-                {
-                    Exception exception5 = new Exception("Player name/id missing.");
-                    throw exception5;
-                }
-                RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                ReInput.PlayerHelper playerHelper2 = ReInput.players;
-                if (playerHelper2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Player player2 = playerHelper2.GetPlayer(num1);
-                if (player2 == null)
-                {
-                    string text8 = string.Concat("Invalid Player name: ", num1);
-                    Exception exception6 = new Exception(text8);
-                    throw exception6;
-                }
-                UnityUITextMeshProGlyphHelper.ControllerElementTag controllerElementTag6 = result;
-                int num13 = player2.id;
-                if (controllerElementTag6 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                controllerElementTag6.playerId = num13;
-                goto L_1803bd772;
-                L_1803bdce1:
-                L_1803bdcd9:
-                L_1803bdcd5:
-                L_1803bdcd1:
-                L_1803bdccf:
-                num11 = 0;
-                return unchecked((byte)(num11)) != 0;
-                L_1803bd632:
-                UnityUITextMeshProGlyphHelper.ControllerElementTag controllerElementTag7 = result;
-                UnityUITextMeshProGlyphHelper.DisplayType[] displayTypeArray1 = UnityUITextMeshProGlyphHelper.s_displayTypeValues;
-                if (displayTypeArray1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num5)) >= unchecked((uint)(displayTypeArray1.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                if (controllerElementTag7 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                UnityUITextMeshProGlyphHelper.DisplayType displayType1 = displayTypeArray1[unchecked((long)(int)(num5))];
-                controllerElementTag7.type = displayType1;
-                dictionary23 = dictionary22;
-                goto L_1803bd664;
-                L_1803bd90b:
-                UnityUITextMeshProGlyphHelper.ControllerElementTag controllerElementTag8 = result;
-                AxisRange[] axisRangeArray1 = UnityUITextMeshProGlyphHelper.s_axisRangeValues;
-                if (axisRangeArray1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num10)) >= unchecked((uint)(axisRangeArray1.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                if (controllerElementTag8 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                AxisRange axisRange1 = axisRangeArray1[unchecked((long)(int)(num10))];
-                controllerElementTag8.actionRange = axisRange1;
-                goto L_1803bd93f;
-                L_1803bd9c9:
-                throw new IndexOutOfRangeException();
-                L_1803bdb3e:
-                throw new IndexOutOfRangeException();
-                L_1803bdb52:
-                throw new NullReferenceException();
-                L_1803bdb57:
-                string text9 = string.Concat("Invalid Action Range: ", num1);
-                Exception exception7 = new Exception(text9);
-                throw exception7;
-                L_1803bdcc9:
-                throw new NullReferenceException();
-                L_1803bdcce:
-                string text10 = string.Concat("Invalid type: ", num1);
-                Exception exception8 = new Exception(text10);
-                throw exception8;
+                return true;
             }
         }
 
@@ -2108,213 +1815,50 @@ namespace Rewired.Glyphs.UnityUI
             // RVA: 0x3B9FC0 VA: 0x1803B9FC0
             public static bool TryParseString(string text, int startIndex, int count, StringBuilder sb1, StringBuilder sb2, Dictionary<string, string> workDictionary, UnityUITextMeshProGlyphHelper.Tag.Pool<UnityUITextMeshProGlyphHelper.ActionTag> pool, out UnityUITextMeshProGlyphHelper.ActionTag result)
             {
-                string num1 = default;
+                string value;
                 result = null;
-                if (string.IsNullOrEmpty(text))
-                {
-                    goto L_1803ba4cd;
-                }
-                if (!(startIndex < 0))
-                {
-                    goto L_1803ba4ce;
-                }
-                goto L_1803ba4cf;
-                L_1803ba4ce:
-                if (text != null)
-                {
-                    goto L_1803ba4d0;
-                }
-                throw new NullReferenceException();
-                L_1803ba4d0:
-                if (!(startIndex + count >= text.Length))
-                {
-                    goto L_1803ba4d2;
-                }
-                goto L_1803ba4d3;
-                L_1803ba4d2:
+                if (string.IsNullOrEmpty(text)) return false;
+                if (startIndex < 0) return false;
+                if (startIndex + count >= text.Length) return false;
                 UnityUITextMeshProGlyphHelper.ParseAttributes(text, startIndex, count, sb1, sb2, workDictionary);
-                if (workDictionary != null)
+                if (workDictionary.Count == 0) return false;
+                result = pool.Get();
+                Dictionary<string, string> dictionary = workDictionary;
+                if (dictionary.TryGetValue("id", out value) || dictionary.TryGetValue("actionid", out value))
                 {
-                    goto L_1803ba4d4;
+                    result.actionId = int.Parse(value);
+                    InputAction action = ReInput.mapping.GetAction(result.actionId);
+                    if (action == null) throw new Exception("Invalid Action Id: " + result.actionId.ToString());
                 }
-                throw new NullReferenceException();
-                L_1803ba4d4:
-                int num4 = workDictionary.Count;
-                if (num4 != 0)
+                else
                 {
-                    goto L_1803ba4d6;
+                    if (!dictionary.TryGetValue("name", out value) && !dictionary.TryGetValue("actionname", out value))
+                        throw new Exception("Action name/id missing.");
+                    InputAction action = ReInput.mapping.GetAction(value);
+                    if (action == null) throw new Exception("Invalid Action name: " + value);
+                    result.actionId = action.id;
                 }
-                goto L_1803ba4d7;
-                L_1803ba4d6:
-                if (pool != null)
+                if (dictionary.TryGetValue("range", out value) || dictionary.TryGetValue("actionrange", out value))
                 {
-                    goto L_1803ba4d8;
-                }
-                throw new NullReferenceException();
-                L_1803ba4d8:
-                UnityUITextMeshProGlyphHelper.ActionTag actionTag1 = pool.Get();
-                result = actionTag1;
-                Dictionary<string, string> dictionary21 = workDictionary;
-                if (!(workDictionary.TryGetValue("id", out num1)))
-                {
-                    goto L_1803ba4da;
-                }
-                L_1803ba226:
-                UnityUITextMeshProGlyphHelper.ActionTag actionTag2 = result;
-                int num5 = int.Parse(num1);
-                if (actionTag2 != null)
-                {
-                    goto L_1803ba4dc;
-                }
-                throw new NullReferenceException();
-                L_1803ba4dc:
-                actionTag2.actionId = num5;
-                RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                ReInput.MappingHelper mappingHelper1 = ReInput.mapping;
-                if (result != null)
-                {
-                    goto L_1803ba4de;
-                }
-                throw new NullReferenceException();
-                L_1803ba4de:
-                if (mappingHelper1 != null)
-                {
-                    goto L_1803ba4e0;
-                }
-                throw new NullReferenceException();
-                L_1803ba4e0:
-                int num6 = result.actionId;
-                InputAction inputAction1 = mappingHelper1.GetAction(num6);
-                if (inputAction1 != null)
-                {
-                    goto L_1803ba4e2;
-                }
-                UnityUITextMeshProGlyphHelper.ActionTag actionTag3 = result;
-                object obj13 = sub_180002170(result);
-                string text1 = actionTag3.actionId.ToString();
-                string text2 = string.Concat("Invalid Action Id: ", text1);
-                Exception exception1 = new Exception(text2);
-                throw exception1;
-                L_1803ba4e2:
-                L_1803ba28c:
-                if (dictionary21.TryGetValue("range", out num1))
-                {
-                    goto L_1803ba4e4;
-                }
-                if (!(dictionary21.TryGetValue("actionrange", out num1)))
-                {
-                    goto L_1803ba4e5;
-                }
-                goto L_1803ba4e6;
-                L_1803ba4e5:
-                if (result != null)
-                {
-                    goto L_1803ba4e7;
-                }
-                throw new NullReferenceException();
-                L_1803ba4e7:
-                result.actionRange = AxisRange.Full;
-                L_1803ba377:
-                int num7 = 1;
-                return unchecked((byte)(num7)) != 0;
-                L_1803ba4e6:
-                L_1803ba4e4:
-                int num8 = 0;
-                while (true)
-                {
-                    string[] textArray1 = UnityUITextMeshProGlyphHelper.s_axisRangeNames;
-                    if (textArray1 == null)
+                    int i = 0;
+                    while (true)
                     {
-                        break;
-                    }
-                    if (num8 >= textArray1.Length)
-                    {
-                        goto L_1803ba4cc;
-                    }
-                    string[] textArray2 = UnityUITextMeshProGlyphHelper.s_axisRangeNames;
-                    if (textArray2 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    if (unchecked((uint)(num8)) >= unchecked((uint)(textArray2.Length)))
-                    {
-                        throw new IndexOutOfRangeException();
-                    }
-                    string text3 = textArray2[unchecked((long)(int)(num8))];
-                    if (string.Equals(num1, text3, StringComparison.OrdinalIgnoreCase))
-                    {
-                        goto L_1803ba343;
-                    }
-                    num8 += 1;
-                }
-                throw new NullReferenceException();
-                goto L_1803ba4db;
-                L_1803ba4da:
-                if (dictionary21.TryGetValue("actionid", out num1))
-                {
-                    goto L_1803ba226;
-                }
-                if (!(dictionary21.TryGetValue("name", out num1)))
-                {
-                    if (!(dictionary21.TryGetValue("actionname", out num1)))
-                    {
-                        Exception exception2 = new Exception("Action name/id missing.");
-                        throw exception2;
+                        string[] names = UnityUITextMeshProGlyphHelper.s_axisRangeNames;
+                        if (names == null) throw new NullReferenceException();
+                        if (i >= names.Length) throw new Exception("Invalid Action Range: " + value);
+                        if (string.Equals(value, names[i], StringComparison.OrdinalIgnoreCase))
+                        {
+                            result.actionRange = UnityUITextMeshProGlyphHelper.s_axisRangeValues[i];
+                            break;
+                        }
+                        i++;
                     }
                 }
-                RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                ReInput.MappingHelper mappingHelper2 = ReInput.mapping;
-                if (mappingHelper2 == null)
+                else
                 {
-                    throw new NullReferenceException();
+                    result.actionRange = AxisRange.Full;
                 }
-                InputAction inputAction2 = mappingHelper2.GetAction(num1);
-                if (inputAction2 == null)
-                {
-                    string text4 = string.Concat("Invalid Action name: ", num1);
-                    Exception exception3 = new Exception(text4);
-                    throw exception3;
-                }
-                if (result == null)
-                {
-                    throw new NullReferenceException();
-                }
-                int num9 = inputAction2.id;
-                result.actionId = num9;
-                goto L_1803ba28c;
-                L_1803ba4db:
-                L_1803ba4d7:
-                L_1803ba4d3:
-                L_1803ba4cf:
-                L_1803ba4cd:
-                num7 = 0;
-                return unchecked((byte)(num7)) != 0;
-                L_1803ba343:
-                UnityUITextMeshProGlyphHelper.ActionTag actionTag4 = result;
-                AxisRange[] axisRangeArray1 = UnityUITextMeshProGlyphHelper.s_axisRangeValues;
-                if (axisRangeArray1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (unchecked((uint)(num8)) >= unchecked((uint)(axisRangeArray1.Length)))
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                if (actionTag4 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                AxisRange axisRange1 = axisRangeArray1[unchecked((long)(int)(num8))];
-                actionTag4.actionRange = axisRange1;
-                goto L_1803ba377;
-                L_1803ba4b3:
-                throw new IndexOutOfRangeException();
-                L_1803ba4c7:
-                throw new NullReferenceException();
-                L_1803ba4cc:
-                string text5 = string.Concat("Invalid Action Range: ", num1);
-                Exception exception4 = new Exception(text5);
-                throw exception4;
+                return true;
             }
         }
 
@@ -2372,135 +1916,30 @@ namespace Rewired.Glyphs.UnityUI
             // RVA: 0x3C4FC0 VA: 0x1803C4FC0
             public static bool TryParseString(string text, int startIndex, int count, StringBuilder sb1, StringBuilder sb2, Dictionary<string, string> workDictionary, UnityUITextMeshProGlyphHelper.Tag.Pool<UnityUITextMeshProGlyphHelper.PlayerTag> pool, out UnityUITextMeshProGlyphHelper.PlayerTag result)
             {
-                int num9;
-                string num1 = default;
+                string value;
                 result = null;
-                if (!(string.IsNullOrEmpty(text)))
+                if (string.IsNullOrEmpty(text)) return false;
+                if (startIndex < 0) return false;
+                if (startIndex + count >= text.Length) return false;
+                UnityUITextMeshProGlyphHelper.ParseAttributes(text, startIndex, count, sb1, sb2, workDictionary);
+                if (workDictionary.Count == 0) return false;
+                result = pool.Get();
+                Dictionary<string, string> dictionary = workDictionary;
+                if (dictionary.TryGetValue("id", out value) || dictionary.TryGetValue("playerid", out value))
                 {
-                    if (!(startIndex < 0))
-                    {
-                        if (text == null)
-                        {
-                            throw new NullReferenceException();
-                        }
-                        if (!(startIndex + count >= text.Length))
-                        {
-                            UnityUITextMeshProGlyphHelper.ParseAttributes(text, startIndex, count, sb1, sb2, workDictionary);
-                            if (workDictionary == null)
-                            {
-                                throw new NullReferenceException();
-                            }
-                            int num3 = workDictionary.Count;
-                            if (num3 != 0)
-                            {
-                                if (pool == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                UnityUITextMeshProGlyphHelper.PlayerTag playerTag1 = pool.Get();
-                                result = playerTag1;
-                                Dictionary<string, string> dictionary21 = workDictionary;
-                                if (workDictionary.TryGetValue("id", out num1))
-                                {
-                                    UnityUITextMeshProGlyphHelper.PlayerTag playerTag2 = result;
-                                    int num4 = int.Parse(num1);
-                                    if (playerTag2 == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    playerTag2.playerId = num4;
-                                    RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                                    ReInput.PlayerHelper playerHelper1 = ReInput.players;
-                                    if (result == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    if (playerHelper1 == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    int num5 = result.playerId;
-                                    Player player1 = playerHelper1.GetPlayer(num5);
-                                    if (player1 == null)
-                                    {
-                                        UnityUITextMeshProGlyphHelper.PlayerTag playerTag3 = result;
-                                        object obj9 = sub_180002170(result);
-                                        string text1 = playerTag3.playerId.ToString();
-                                        string text2 = string.Concat("Invalid Player Id: ", text1);
-                                        Exception exception1 = new Exception(text2);
-                                        throw exception1;
-                                    }
-                                }
-                                else if (dictionary21.TryGetValue("playerid", out num1))
-                                {
-                                    UnityUITextMeshProGlyphHelper.PlayerTag playerTag4 = result;
-                                    int num6 = int.Parse(num1);
-                                    if (playerTag4 == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    playerTag4.playerId = num6;
-                                    RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                                    ReInput.PlayerHelper playerHelper2 = ReInput.players;
-                                    if (result == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    if (playerHelper2 == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    int num7 = result.playerId;
-                                    Player player2 = playerHelper2.GetPlayer(num7);
-                                    if (player2 == null)
-                                    {
-                                        UnityUITextMeshProGlyphHelper.PlayerTag playerTag5 = result;
-                                        object obj17 = sub_180002170(result);
-                                        string text3 = playerTag5.playerId.ToString();
-                                        string text4 = string.Concat("Invalid Player Id: ", text3);
-                                        Exception exception2 = new Exception(text4);
-                                        throw exception2;
-                                    }
-                                }
-                                else
-                                {
-                                    if (!(dictionary21.TryGetValue("name", out num1)))
-                                    {
-                                        if (!(dictionary21.TryGetValue("playername", out num1)))
-                                        {
-                                            Exception exception3 = new Exception("Player name/id missing.");
-                                            throw exception3;
-                                        }
-                                    }
-                                    RuntimeHelpers.RunClassConstructor(typeof(ReInput).TypeHandle);
-                                    ReInput.PlayerHelper playerHelper3 = ReInput.players;
-                                    if (playerHelper3 == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    Player player3 = playerHelper3.GetPlayer(num1);
-                                    if (player3 == null)
-                                    {
-                                        string text5 = string.Concat("Invalid Player name: ", num1);
-                                        Exception exception4 = new Exception(text5);
-                                        throw exception4;
-                                    }
-                                    UnityUITextMeshProGlyphHelper.PlayerTag playerTag6 = result;
-                                    int num8 = player3.id;
-                                    if (playerTag6 == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    playerTag6.playerId = num8;
-                                }
-                                num9 = 1;
-                                return unchecked((byte)(num9)) != 0;
-                            }
-                        }
-                    }
+                    result.playerId = int.Parse(value);
+                    Player player = ReInput.players.GetPlayer(result.playerId);
+                    if (player == null) throw new Exception("Invalid Player Id: " + result.playerId.ToString());
                 }
-                num9 = 0;
-                return unchecked((byte)(num9)) != 0;
+                else
+                {
+                    if (!dictionary.TryGetValue("name", out value) && !dictionary.TryGetValue("playername", out value))
+                        throw new Exception("Player name/id missing.");
+                    Player player = ReInput.players.GetPlayer(value);
+                    if (player == null) throw new Exception("Invalid Player name: " + value);
+                    result.playerId = player.id;
+                }
+                return true;
             }
         }
 
@@ -2619,106 +2058,18 @@ namespace Rewired.Glyphs.UnityUI
             // RVA: 0x3BA8F0 VA: 0x1803BA8F0
             public Asset(Material baseMaterial) : base()
             {
-                int num1 = unchecked((int)(UnityUITextMeshProGlyphHelper.Asset.s_idCounter)) + 0x1;
-                uint num2 = UnityUITextMeshProGlyphHelper.Asset.s_idCounter;
-                UnityUITextMeshProGlyphHelper.Asset.s_idCounter = unchecked((uint)(num1));
-                this.id = num2;
-                bool flag1 = UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.CheckVersionSupported();
-                if (!(UnityUITextMeshProGlyphHelper.TMProAssetVersionHelper._isVersionSupportedChecked))
-                {
-                    UnityUITextMeshProGlyphHelper.TMProAssetVersionHelper._isVersionSupportedChecked = true;
-                }
-                if (flag1)
-                {
-                    goto L_1803bab1c;
-                }
-                UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0.TMPro_SpriteAsset tmProSpriteAsset1 = new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0.TMPro_SpriteAsset();
-                TMP_SpriteAsset tmpSpriteAsset1 = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
-                tmProSpriteAsset1._spriteAsset = tmpSpriteAsset1;
-                if (tmProSpriteAsset1._spriteAsset != null)
-                {
-                    goto L_1803bab1e;
-                }
-                object obj11 = tmProSpriteAsset1._spriteAsset;
-                throw new NullReferenceException();
-                L_1803bab1e:
-                tmProSpriteAsset1._spriteAsset.hideFlags = HideFlags.DontSave;
-                if (tmProSpriteAsset1._spriteAsset != null)
-                {
-                    goto L_1803bab20;
-                }
-                var obj12 = tmProSpriteAsset1._spriteAsset;
-                throw new NullReferenceException();
-                L_1803bab20:
-                if (tmProSpriteAsset1._spriteAsset.spriteInfoList != null)
-                {
-                    TMP_SpriteAsset tmpSpriteAsset2 = tmProSpriteAsset1._spriteAsset;
-                }
+                this.id = UnityUITextMeshProGlyphHelper.Asset.s_idCounter;
+                UnityUITextMeshProGlyphHelper.Asset.s_idCounter = this.id + 1;
+                if (UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.CheckVersionSupported())
+                    this._spriteAsset = new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteAsset();
                 else
-                {
-                    TMP_SpriteAsset tmpSpriteAsset3 = tmProSpriteAsset1._spriteAsset;
-                    List<TMP_Sprite> list11 = new List<TMP_Sprite>();
-                    tmpSpriteAsset3.spriteInfoList = list11;
-                }
-                List<UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0> list12 = new List<UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0>();
-                tmProSpriteAsset1._sprites = list12;
-                UnityUITextMeshProGlyphHelper.ITMProSpriteAsset tmProSpriteAsset2 = tmProSpriteAsset1;
-                L_1803bab1b:
-                this._spriteAsset = tmProSpriteAsset2;
-                if (this._spriteAsset == null)
-                {
-                    UnityUITextMeshProGlyphHelper.ITMProSpriteAsset tmProSpriteAsset3 = this._spriteAsset;
-                }
-                else
-                {
-                    TMP_SpriteAsset tmpSpriteAsset4 = this._spriteAsset.GetSpriteAsset();
-                    RuntimeHelpers.RunClassConstructor(typeof(Type).TypeHandle);
-                    Type type1 = Type.GetTypeFromHandle(typeof(UnityUITextMeshProGlyphHelper).TypeHandle);
-                    if (type1 == null)
-                    {
-                        var obj21 = typeof(UnityUITextMeshProGlyphHelper).TypeHandle;
-                    }
-                    else
-                    {
-                        string text1 = type1.Name;
-                        string text2 = this.id.ToString();
-                        string text3 = string.Concat(text1, " SpriteAsset ", text2);
-                        if (tmpSpriteAsset4 != null)
-                        {
-                            tmpSpriteAsset4.name = text3;
-                            string text4 = tmpSpriteAsset4.name;
-                            RuntimeHelpers.RunClassConstructor(typeof(TMP_TextUtilities).TypeHandle);
-                            int num3 = (int)sub_182155640(text4);
-                            tmpSpriteAsset4.hashCode = num3;
-                            uint num4 = this.id;
-                            Material material1 = UnityUITextMeshProGlyphHelper.Asset.CreateMaterial(baseMaterial, num4);
-                            this._material = material1;
-                            if (this._spriteAsset == null)
-                            {
-                                return;
-                            }
-                            tmpSpriteAsset4.material = this._material;
-                            if (this._material == null)
-                            {
-                                obj11 = this._material;
-                            }
-                            else
-                            {
-                                string text5 = this._material.name;
-                                int num5 = (int)sub_182155640(text5);
-                                tmpSpriteAsset4.materialHashCode = num5;
-                                return;
-                            }
-                        }
-                    }
-                }
-                L_1803bab21:
-                L_1803bab1f:
-                throw new NullReferenceException();
-                L_1803bab1c:
-                UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteAsset tmProSpriteAsset4 = new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteAsset();
-                tmProSpriteAsset2 = tmProSpriteAsset4;
-                goto L_1803bab1b;
+                    this._spriteAsset = new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0.TMPro_SpriteAsset();
+                TMP_SpriteAsset spriteAsset = this._spriteAsset.GetSpriteAsset();
+                spriteAsset.name = typeof(UnityUITextMeshProGlyphHelper).Name + " SpriteAsset " + this.id.ToString();
+                spriteAsset.hashCode = TMP_TextUtilities.GetSimpleHashCode(spriteAsset.name);
+                this._material = UnityUITextMeshProGlyphHelper.Asset.CreateMaterial(baseMaterial, this.id);
+                spriteAsset.material = this._material;
+                spriteAsset.materialHashCode = TMP_TextUtilities.GetSimpleHashCode(this._material.name);
             }
             // RVA: 0x3BA5F0 VA: 0x1803BA5F0
             public static Material CreateMaterial(Material baseMaterial, uint id)
@@ -3047,7 +2398,23 @@ namespace Rewired.Glyphs.UnityUI
             }
             // RVA: 0x3C8720 VA: 0x1803C8720
             public static UnityUITextMeshProGlyphHelper.ITMProSprite CreateSprite()
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TMProAssetVersionHelper.CreateSprite()"); return default; }
+            {
+                bool supported = UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.CheckVersionSupported();
+                if (!UnityUITextMeshProGlyphHelper.TMProAssetVersionHelper._isVersionSupportedChecked)
+                    UnityUITextMeshProGlyphHelper.TMProAssetVersionHelper._isVersionSupportedChecked = true;
+                if (!supported)
+                {
+                    UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0 sprite = new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0();
+                    // the game's older TMP had a TMP_Sprite(int) constructor; this TMP's is parameterless and the argument was only the default id/hashCode
+                    sprite.spriteInfo = new TMP_Sprite();
+                    return sprite;
+                }
+                UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0 asset = new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0();
+                asset._spriteGlyph = new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph();
+                asset._spriteCharacter = new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter();
+                asset._spriteCharacter._glyph.SetValue(asset._spriteCharacter._source, asset._spriteGlyph._source);
+                return asset;
+            }
             // RVA: 0x3C8540 VA: 0x1803C8540
             public static UnityUITextMeshProGlyphHelper.ITMProSpriteAsset CreateSpriteAsset()
             {
@@ -3479,7 +2846,13 @@ namespace Rewired.Glyphs.UnityUI
                 }
                 // RVA: 0x3CA120 VA: 0x1803CA120 Slot: 9
                 public void AddSprite(UnityUITextMeshProGlyphHelper.ITMProSprite sprite)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0.TMPro_SpriteAsset.AddSprite(UnityUITextMeshProGlyphHelper.ITMProSprite)"); }
+                {
+                    if (sprite == null) throw new ArgumentException();
+                    UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0 typed = (UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_0_0)sprite;
+                    typed.spriteInfo.id = this._spriteAsset.spriteInfoList.Count;
+                    this._spriteAsset.spriteInfoList.Add(typed.spriteInfo);
+                    this._sprites.Add(typed);
+                }
                 // RVA: 0x3CA3C0 VA: 0x1803CA3C0 Slot: 11
                 public void Clear()
                 {
@@ -3923,7 +3296,22 @@ namespace Rewired.Glyphs.UnityUI
             }
             // RVA: 0x3C90F0 VA: 0x1803C90F0
             public static bool CheckVersionSupported()
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.CheckVersionSupported()"); return default; }
+            {
+                if (UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.s_isVersionSupported.HasValue)
+                    return UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.s_isVersionSupported.Value;
+                try
+                {
+                    new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter();
+                    new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph();
+                    new UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteAsset();
+                    UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.s_isVersionSupported = true;
+                }
+                catch (Exception)
+                {
+                    UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.s_isVersionSupported = false;
+                }
+                return UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.s_isVersionSupported.Value;
+            }
 
             public partial class TMPro_SpriteCharacter
             {
@@ -4098,10 +3486,40 @@ namespace Rewired.Glyphs.UnityUI
                 }
                 // RVA: 0x3CB1C0 VA: 0x1803CB1C0
                 public TMPro_SpriteCharacter() : base()
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter..ctor()"); }
+                {
+                    Type type = UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter.GetReflectedType();
+                    if (type == null) throw new ArgumentNullException("type");
+                    this._source = Activator.CreateInstance(type);
+                    if (this._source == null) throw new ArgumentNullException("source");
+                    this._glyph = type.GetProperty("glyph", BindingFlags.Instance | BindingFlags.Public);
+                    if (this._glyph == null) throw new ArgumentNullException("glyph");
+                    this._unicode = type.GetProperty("unicode", BindingFlags.Instance | BindingFlags.Public);
+                    if (this._unicode == null) throw new ArgumentNullException("unicode");
+                    this._name = type.GetProperty("name", BindingFlags.Instance | BindingFlags.Public);
+                    if (this._name == null) throw new ArgumentNullException("name");
+                    this._scale = type.GetProperty("scale", BindingFlags.Instance | BindingFlags.Public);
+                    if (this._scale == null) throw new ArgumentNullException("scale");
+                    this._glyphIndex = type.GetProperty("glyphIndex", BindingFlags.Instance | BindingFlags.Public);
+                    if (this._glyphIndex == null) throw new ArgumentNullException("glyphIndex");
+                }
                 // RVA: 0x3CB000 VA: 0x1803CB000
                 public static Type GetReflectedType()
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter.GetReflectedType()"); return default; }
+                {
+                    if (UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter.s_type != null)
+                        return UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter.s_type;
+                    Assembly assembly = typeof(TMP_SpriteAsset).Assembly;
+                    Type[] types = assembly.GetTypes();
+                    if (types == null) return null;
+                    for (int i = 0; i < types.Length; i++)
+                    {
+                        if (types[i].FullName == "TMPro.TMP_SpriteCharacter")
+                        {
+                            UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter.s_type = types[i];
+                            break;
+                        }
+                    }
+                    return UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteCharacter.s_type;
+                }
             }
 
             public partial class TMPro_SpriteGlyph
@@ -4135,10 +3553,34 @@ namespace Rewired.Glyphs.UnityUI
                 }
                 // RVA: 0x3CBCA0 VA: 0x1803CBCA0
                 public TMPro_SpriteGlyph() : base()
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph..ctor()"); }
+                {
+                    Type type = UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph.GetReflectedType();
+                    if (type == null) throw new ArgumentNullException("type");
+                    this._source = (Glyph)Activator.CreateInstance(type);
+                    if (this._source == null) throw new ArgumentNullException("glyph");
+                    this._sprite = type.GetField("sprite", BindingFlags.Instance | BindingFlags.Public);
+                    if (this._sprite == null) throw new ArgumentNullException("sprite");
+                    this._source.scale = 1f;
+                    this._source.atlasIndex = 0;
+                }
                 // RVA: 0x3CBAA0 VA: 0x1803CBAA0
                 public static Type GetReflectedType()
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph.GetReflectedType()"); return default; }
+                {
+                    if (UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph.s_type != null)
+                        return UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph.s_type;
+                    Assembly assembly = typeof(TMP_SpriteAsset).Assembly;
+                    Type[] types = assembly.GetTypes();
+                    if (types == null) return null;
+                    for (int i = 0; i < types.Length; i++)
+                    {
+                        if (types[i].FullName == "TMPro.TMP_SpriteGlyph")
+                        {
+                            UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph.s_type = types[i];
+                            break;
+                        }
+                    }
+                    return UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteGlyph.s_type;
+                }
                 // RVA: 0x3CBC60 VA: 0x1803CBC60
                 public static void Initialize(Glyph glyph)
                 {
@@ -4196,118 +3638,23 @@ namespace Rewired.Glyphs.UnityUI
                 // RVA: 0x3CA8B0 VA: 0x1803CA8B0
                 public TMPro_SpriteAsset() : base()
                 {
-                    object obj8;
-                    TMP_SpriteAsset tmpSpriteAsset1 = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
-                    this._spriteAsset = tmpSpriteAsset1;
-                    if (this._spriteAsset == null)
-                    {
-                        obj8 = this._spriteAsset;
-                    }
-                    else
-                    {
-                        this._spriteAsset.hideFlags = HideFlags.DontSave;
-                        RuntimeHelpers.RunClassConstructor(typeof(Type).TypeHandle);
-                        Type type1 = Type.GetTypeFromHandle(typeof(TMP_SpriteAsset).TypeHandle);
-                        if ((bool)sub_1805b65e0(type1, 0))
-                        {
-                            ArgumentNullException argumentNullException1 = new ArgumentNullException("type");
-                            throw argumentNullException1;
-                        }
-                        if (type1 == null)
-                        {
-                            var obj11 = typeof(TMP_SpriteAsset).TypeHandle;
-                        }
-                        else
-                        {
-                            PropertyInfo propertyInfo1 = type1.GetProperty("version", (BindingFlags)(20));
-                            if ((bool)(ReferenceEquals(propertyInfo1, null)))
-                            {
-                                ArgumentNullException argumentNullException2 = new ArgumentNullException("version");
-                                throw argumentNullException2;
-                            }
-                            if (propertyInfo1 != null)
-                            {
-                                propertyInfo1.SetValue(this._spriteAsset, "1.1.0");
-                                PropertyInfo propertyInfo2 = type1.GetProperty("spriteCharacterTable", (BindingFlags)(20));
-                                this._spriteCharacterTable = propertyInfo2;
-                                if ((bool)(ReferenceEquals(this._spriteCharacterTable, null)))
-                                {
-                                    ArgumentNullException argumentNullException3 = new ArgumentNullException("spriteCharacterTable");
-                                    throw argumentNullException3;
-                                }
-                                PropertyInfo propertyInfo3 = this._spriteCharacterTable;
-                                if (propertyInfo3 != null)
-                                {
-                                    object obj17 = propertyInfo3.GetValue(this._spriteAsset);
-                                    if (obj17 != null)
-                                    {
-                                        IList list = obj17 as IList;
-                                        if (list == null)
-                                        {
-                                            throw new InvalidCastException();
-                                        }
-                                        this._spriteCharacterTableList = list;
-                                        IList list1 = obj17 as IList;
-                                        if (list1 == null)
-                                        {
-                                            throw new InvalidCastException();
-                                        }
-                                    }
-                                    else
-                                    {
-                                        this._spriteCharacterTableList = null;
-                                    }
-                                    if (this._spriteCharacterTableList == null)
-                                    {
-                                        ArgumentNullException argumentNullException4 = new ArgumentNullException("spriteCharacterTableList");
-                                        throw argumentNullException4;
-                                    }
-                                    PropertyInfo propertyInfo4 = type1.GetProperty("spriteGlyphTable", (BindingFlags)(20));
-                                    this._spriteGlyphTable = propertyInfo4;
-                                    if ((bool)(ReferenceEquals(this._spriteGlyphTable, null)))
-                                    {
-                                        ArgumentNullException argumentNullException5 = new ArgumentNullException("spriteGlyphTable");
-                                        throw argumentNullException5;
-                                    }
-                                    if (this._spriteGlyphTable == null)
-                                    {
-                                        obj8 = this._spriteGlyphTable;
-                                    }
-                                    else
-                                    {
-                                        object obj23 = this._spriteGlyphTable.GetValue(this._spriteAsset);
-                                        if (obj23 != null)
-                                        {
-                                            IList list2 = obj23 as IList;
-                                            if (list2 == null)
-                                            {
-                                                throw new InvalidCastException();
-                                            }
-                                            this._spriteGlyphTableList = list2;
-                                            IList list3 = obj23 as IList;
-                                            if (list3 == null)
-                                            {
-                                                throw new InvalidCastException();
-                                            }
-                                        }
-                                        else
-                                        {
-                                            this._spriteGlyphTableList = null;
-                                        }
-                                        if (this._spriteGlyphTableList == null)
-                                        {
-                                            ArgumentNullException argumentNullException6 = new ArgumentNullException("spriteGlyphTableList");
-                                            throw argumentNullException6;
-                                        }
-                                        List<UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0> list11 = new List<UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0>();
-                                        this._sprites = list11;
-                                        return;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    throw new NullReferenceException();
+                    this._spriteAsset = ScriptableObject.CreateInstance<TMP_SpriteAsset>();
+                    if (this._spriteAsset == null) throw new NullReferenceException();
+                    this._spriteAsset.hideFlags = HideFlags.DontSave;
+                    Type type = typeof(TMP_SpriteAsset);
+                    if (type == null) throw new ArgumentNullException("type");
+                    PropertyInfo version = type.GetProperty("version", BindingFlags.Instance | BindingFlags.Public);
+                    if (version == null) throw new ArgumentNullException("version");
+                    version.SetValue(this._spriteAsset, "1.1.0");
+                    this._spriteCharacterTable = type.GetProperty("spriteCharacterTable", BindingFlags.Instance | BindingFlags.Public);
+                    if (this._spriteCharacterTable == null) throw new ArgumentNullException("spriteCharacterTable");
+                    this._spriteCharacterTableList = (IList)this._spriteCharacterTable.GetValue(this._spriteAsset);
+                    if (this._spriteCharacterTableList == null) throw new ArgumentNullException("spriteCharacterTableList");
+                    this._spriteGlyphTable = type.GetProperty("spriteGlyphTable", BindingFlags.Instance | BindingFlags.Public);
+                    if (this._spriteGlyphTable == null) throw new ArgumentNullException("spriteGlyphTable");
+                    this._spriteGlyphTableList = (IList)this._spriteGlyphTable.GetValue(this._spriteAsset);
+                    if (this._spriteGlyphTableList == null) throw new ArgumentNullException("spriteGlyphTableList");
+                    this._sprites = new List<UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0>();
                 }
                 // RVA: 0x365300 VA: 0x180365300 Slot: 7
                 public TMP_SpriteAsset GetSpriteAsset()
@@ -4329,7 +3676,16 @@ namespace Rewired.Glyphs.UnityUI
                 }
                 // RVA: 0x3C9ED0 VA: 0x1803C9ED0 Slot: 9
                 public void AddSprite(UnityUITextMeshProGlyphHelper.ITMProSprite sprite)
-{ global::WebPort.NotPorted.Hit("Rewired.Glyphs.UnityUI.UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0.TMPro_SpriteAsset.AddSprite(UnityUITextMeshProGlyphHelper.ITMProSprite)"); }
+                {
+                    if (sprite == null) throw new ArgumentException();
+                    UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0 typed = (UnityUITextMeshProGlyphHelper.TMProSprite_AssetV1_1_0)sprite;
+                    int count = this._spriteCharacterTableList.Count;
+                    typed._spriteGlyph._source.index = (uint)count;
+                    typed._spriteCharacter._glyphIndex.SetValue(typed._spriteCharacter._source, (object)(uint)count);
+                    this._spriteCharacterTableList.Add(typed._spriteCharacter._source);
+                    this._spriteGlyphTableList.Add(typed._spriteGlyph._source);
+                    this._sprites.Add(typed);
+                }
                 // RVA: 0x3CA320 VA: 0x1803CA320 Slot: 11
                 public void Clear()
                 {

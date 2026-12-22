@@ -13,6 +13,24 @@ using Assets.Scripts.Objects.Pooling;
 using Assets.Scripts.Saves___Serialization.Progression.Stats;
 using Assets.Scripts.UI.InGame.Rewards.Effects;
 using Assets.Scripts.Utility;
+using System.Linq;
+using UnityEngine.UI;
+using TMPro;
+using Assets.Scripts.Inventory__Items__Pickups.Upgrades;
+using Assets.Scripts.Saves___Serialization.Progression;
+using Assets.Scripts.Saves___Serialization.Progression.Achievements;
+using Assets.Scripts.Saves___Serialization.Progression.Challenges;
+using Assets.Scripts.Saves___Serialization.Progression.Unlocks;
+using Assets.Scripts.Saves___Serialization.SaveFiles;
+using Assets.Scripts.UI;
+using Assets.Scripts.UI.HUD;
+using Assets.Scripts.UI.InGame.Levelup;
+using Assets.Scripts.UI.InGame.Rewards;
+using Assets.Scripts.UI.Localization;
+using Assets.Scripts.UI.Menu.Windows;
+using Assets.Scripts._Data;
+using Assets.Scripts._Data.ShopItems;
+using Assets.Scripts._Data.Tomes;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5572
 
@@ -90,23 +108,11 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Upgrades
         // RVA: 0x44FA30 VA: 0x18044FA30
         public StatModifier GetRandomModifier(StatModifier randomModifier, float multiplier)
         {
-            StatModifier statModifier1 = new StatModifier();
-            if (randomModifier != null)
-            {
-                if (statModifier1 != null)
-                {
-                    EStat eStat1 = randomModifier.stat;
-                    statModifier1.stat = eStat1;
-                    float real1 = randomModifier.modification;
-                    RuntimeHelpers.RunClassConstructor(typeof(Math).TypeHandle);
-                    double real2 = Math.Round(real1, 2, MidpointRounding.ToEven);
-                    statModifier1.modification = (float)(real2);
-                    EStatModifyType eStatModifyType1 = randomModifier.modifyType;
-                    statModifier1.modifyType = eStatModifyType1;
-                    return statModifier1;
-                }
-            }
-            throw new NullReferenceException();
+            StatModifier statModifier = new StatModifier();
+            statModifier.stat = randomModifier.stat;
+            statModifier.modification = (float)Math.Round(randomModifier.modification * multiplier, 2, MidpointRounding.ToEven);
+            statModifier.modifyType = randomModifier.modifyType;
+            return statModifier;
         }
         // RVA: 0x3804B0 VA: 0x1803804B0
         public UpgradeData() : base()

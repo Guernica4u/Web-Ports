@@ -1,0 +1,34 @@
+using System;
+using System.Collections.Generic;
+using Assets.Scripts.Actors.Enemies;
+using UnityEngine;
+
+// Hand-ported from the recovered bodies; lost values were read from the machine code.
+namespace Assets.Scripts.Camera
+{
+    public partial class MinimapCamera
+    {
+    }
+}
+
+public partial class MinimapUi
+{
+    // Reconstructed guard: the recovered class has no OnEnable. The live OnRotationUpdated
+    // (PortUiA.cs) is the recovered unguarded loop, so this sanitizes directionLetters
+    // (null array and null entries) as soon as the component is enabled, before the first
+    // rotation event can reach it.
+    private void OnEnable()
+    {
+        if (this.directionLetters == null)
+        {
+            this.directionLetters = Array.Empty<Transform>();
+            return;
+        }
+        int kept = 0;
+        for (int i = 0; i < this.directionLetters.Length; i++)
+        {
+            if (this.directionLetters[i] != null) this.directionLetters[kept++] = this.directionLetters[i];
+        }
+        if (kept != this.directionLetters.Length) Array.Resize(ref this.directionLetters, kept);
+    }
+}

@@ -154,10 +154,6 @@ public partial class ChallengesUi
         LocalizationUtility.GetLocalizedStringReference("ChallengesUi", key).GetLocalizedString(new object[] { args });
 }
 
-public partial class CharacterDisplay
-{
-}
-
 public partial class HatSelectionPopupWindow
 {
 }

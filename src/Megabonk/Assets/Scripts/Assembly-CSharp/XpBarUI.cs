@@ -1,11 +1,11 @@
+using Assets.Scripts.Inventory__Items__Pickups;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
 using System.Linq;
 using Easing = UnityEngine.UIElements.Experimental.Easing;
 using Actors.Enemies;
 using Assets.Scripts.Actors.Enemies;
 using Assets.Scripts.Inventory.Stats;
-using Assets.Scripts.Inventory__Items__Pickups;
 using Assets.Scripts.Inventory__Items__Pickups.Interactables;
-using Assets.Scripts.Inventory__Items__Pickups.Items;
 using Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations;
 using Assets.Scripts.Inventory__Items__Pickups.Stats;
 using Assets.Scripts.Inventory__Items__Pickups.Weapons;
@@ -280,56 +280,20 @@ public partial class XpBarUI : MonoBehaviour
     // RVA: 0x548420 VA: 0x180548420
     public void Start()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (!(myPlayer1 != null))
-        {
-            return;
-        }
-        MyPlayer myPlayer2 = MyPlayer.Instance;
-        if (myPlayer2 != null)
-        {
-            if (MyPlayer.Instance.inventory == null)
-            {
-                return;
-            }
-            MyPlayer myPlayer3 = MyPlayer.Instance;
-            if (myPlayer3 != null)
-            {
-                if (myPlayer3.inventory == null)
-                {
-                    var obj6 = myPlayer3.inventory;
-                }
-                else
-                {
-                    this.Refresh(myPlayer3.inventory.playerXp);
-                    return;
-                }
-            }
-        }
-        throw new NullReferenceException();
+        MyPlayer player = MyPlayer.Instance;
+        if (player == null) return;
+        if (player.inventory == null) return;
+        this.Refresh(player.inventory.playerXp);
     }
     // RVA: 0x548260 VA: 0x180548260
     public void Refresh(PlayerXp playerXp) { this.desiredRatio = Ratio(playerXp); this.SetLevelText(playerXp.level); }
     // RVA: 0x548320 VA: 0x180548320
     public void SetLevelText(int level)
     {
-        int num1 = level;
-        TextMeshProUGUI textMeshProUgui1 = this.t_levelText;
-        Dictionary<string, string> dictionary21 = new Dictionary<string, string>();
-        string text1 = num1.ToString();
-        if (dictionary21 != null)
-        {
-            dictionary21.Add("level", text1);
-            string text2 = LocalizationUtility.GetLocalizedString("Game_HUD", "LEVEL", dictionary21);
-            if (textMeshProUgui1 != null)
-            {
-                textMeshProUgui1.text = text2;
-                return;
-            }
-        }
-        throw new NullReferenceException();
+        Dictionary<string, string> args = new Dictionary<string, string>();
+        args.Add("level", level.ToString());
+        string text = LocalizationUtility.GetLocalizedString("Game_HUD", "LEVEL", args);
+        this.t_levelText.text = text;
     }
     // RVA: 0x5480E0 VA: 0x1805480E0
     public void OnInventoryInitialized(PlayerInventory pInventory)
@@ -345,74 +309,17 @@ public partial class XpBarUI : MonoBehaviour
     // RVA: 0x548530 VA: 0x180548530
     public void Update()
     {
-        float real8;
-        float real9;
-        Transform transform3;
-        float real10;
-        if (this.xpBar != null)
-        {
-            goto L_18054873e;
-        }
-        RawImage rawImage1 = this.xpBar;
-        L_18054873d:
-        throw new NullReferenceException();
-        L_18054873e:
+        Transform bar = this.xpBar.transform;
+        Vector3 scale = bar.localScale;
+        float t = Mathf.Clamp01(Time.deltaTime * 8f);
         if (LevelupScreen.isLevelingUp)
         {
-            Transform transform1 = this.xpBar.transform;
-            if (this.xpBar == null)
-            {
-                throw new NullReferenceException();
-            }
-            Transform transform2 = this.xpBar.transform;
-            if (transform2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            Vector3 vector31 = transform2.localScale;
-            float real1 = vector31.x;
-            float real2 = vector31.y;
-            float real3 = vector31.z;
-            float real4 = Time.deltaTime;
-            float real5 = (0f > real4 * 8.0f) == true ? 0f : ((real4 * 8.0f) > (1.0f)) == false ? real4 * 8.0f : 1.0f;
-            if (transform1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            real8 = (1.0f - real2) * real5 + real2;
-            real9 = (1.0f - real1) * real5 + real1;
-            transform3 = transform1;
-            real10 = (1.0f - real3) * real5 + real3;
+            bar.localScale = new Vector3(Mathf.Lerp(scale.x, 1f, t), Mathf.Lerp(scale.y, 1f, t), Mathf.Lerp(scale.z, 1f, t));
         }
         else
         {
-            Transform transform4 = this.xpBar.transform;
-            if (this.xpBar == null)
-            {
-                throw new NullReferenceException();
-            }
-            Transform transform5 = this.xpBar.transform;
-            if (transform5 == null)
-            {
-                throw new NullReferenceException();
-            }
-            Vector3 vector32 = transform5.localScale;
-            float real11 = this.desiredRatio;
-            float real12 = vector32.x;
-            float real13 = vector32.y;
-            float real14 = vector32.z;
-            float real15 = Time.deltaTime;
-            float real16 = (0f > real15 * 8.0f) == true ? 0f : ((real15 * 8.0f) > (1.0f)) == false ? real15 * 8.0f : 1.0f;
-            if (transform4 == null)
-            {
-                throw new NullReferenceException();
-            }
-            real8 = (1.0f - real13) * real16 + real13;
-            real9 = (real11 - real12) * real16 + real12;
-            transform3 = transform4;
-            real10 = (1.0f - real14) * real16 + real14;
+            bar.localScale = new Vector3(Mathf.Lerp(scale.x, this.desiredRatio, t), Mathf.Lerp(scale.y, 1f, t), Mathf.Lerp(scale.z, 1f, t));
         }
-        transform3.localScale = new Vector3 { x = real9, y = real8, z = real10 };
     }
     // RVA: 0x548100 VA: 0x180548100
     public void OnLevelUp(int level)
@@ -422,38 +329,13 @@ public partial class XpBarUI : MonoBehaviour
     // RVA: 0x548180 VA: 0x180548180
     public void OnLevelupShow()
     {
-        if (this.xpBar == null)
-        {
-            throw new NullReferenceException();
-        }
         this.xpBar.material = this.rainbow;
     }
     // RVA: 0x548110 VA: 0x180548110
     public void OnLevelupHide()
     {
-        RawImage rawImage1;
-        if (this.xpBar == null)
-        {
-            rawImage1 = this.xpBar;
-        }
-        else
-        {
-            this.xpBar.material = this.defaultMaterial;
-            if (this.xpBar == null)
-            {
-                rawImage1 = this.xpBar;
-            }
-            else
-            {
-                Transform transform1 = this.xpBar.transform;
-                if (transform1 != null)
-                {
-                    transform1.localScale = new Vector3 { x = 0.0f, y = 1.0f, z = 1.0f };
-                    return;
-                }
-            }
-        }
-        throw new NullReferenceException();
+        this.xpBar.material = this.defaultMaterial;
+        this.xpBar.transform.localScale = new Vector3(0f, 1f, 1f);
     }
     // RVA: 0x3321F0 VA: 0x1803321F0
     public XpBarUI() : base()

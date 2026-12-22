@@ -22,68 +22,9 @@ using Assets.Scripts._Data.Tomes;
 using Utility;
 
 // Hand-ported: run progression (weapon stats, offers, random items), timers and small display helpers.
-public partial class DataManager
-{
-    public SkinData GetSkin(ECharacter character, int savedIndex)
-    {
-        List<SkinData> l = this.skinData[character];
-        return l[savedIndex < 0 || savedIndex >= l.Count ? 0 : savedIndex];
-    }
-}
-
-public partial class QuickQuestsWindow
-{
-    public int GetTie(MyAchievement a)
-    {
-        if (this.randomTieBreaker == null) this.randomTieBreaker = new Dictionary<MyAchievement, int>();
-        if (this.randomTieBreaker.TryGetValue(a, out int v)) return v;
-        v = UnityEngine.Random.Range(int.MinValue, int.MaxValue);
-        this.randomTieBreaker[a] = v;
-        return v;
-    }
-}
-
 public partial class ShopItemData
 {
-    public int GetMaxLevel()
-    {
-        string a = this.eShopItem == EShopItem.Weapons ? "a_weaponSlots" : this.eShopItem == EShopItem.Tomes ? "a_tomeSlots" : null;
-        if (a == null) return this.maxLevel;
-        return (MyAchievements.IsUnlockedInternalNameAch(a) ? 1 : 0) + (MyAchievements.IsUnlockedInternalNameAch(a + "2") ? 1 : 0);
-    }
-
     public bool IsMaxLevel() => SaveManager.__field_Instance.progression.shopItems[this.eShopItem] >= this.GetMaxLevel();
-}
-
-public partial class CharacterDisplay
-{
-    public void OnCharacterSelected(CharacterData characterData)
-    {
-        if (characterData == null || this.currentCharacter == characterData) return;
-        CharacterData c = characterData.isEnabled ? characterData : null;
-        this.currentCharacter = c;
-        if (c == null) return;
-        this.playerRenderer.SetCharacter(c, null, Vector3.zero);
-        this.playerRenderer.SetIdle();
-        this.playerRenderer.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-        if (!MyAchievements.IsUnlocked(c, out string _)) this.playerRenderer.SetMaterial(this.lockedMaterial);
-    }
-}
-
-public partial class StatsUi
-{
-    public static string FormatStat(EStat stat, float value)
-    {
-        switch ((int)stat)
-        {
-            case 4: case 5: case 15: case 17: case 18: case 27: case 30: case 38: return string.Format("{0:N0}%", value * 100f);
-            case 9: case 10: case 11: case 12: case 23: case 24: case 31: case 39: case 40: case 41: case 49: return string.Format("{0:N1}x", value);
-            case 19: return string.Format("{0:N1}x", value + value);
-            case 25: return string.Format("{0:N2}x", value);
-            case 32: return string.Format("{0:N1}x", Mathf.Min(value, 10f));
-            default: return string.Format("{0:N0}", value);
-        }
-    }
 }
 
 public partial class GameTimer
@@ -136,25 +77,10 @@ public partial class GameTimer
     }
 }
 
-namespace Assets.Scripts.Saves___Serialization.Progression.Stats
-{
-    public static partial class TrackStats
-    {
-        public static void OnInteracted(BaseInteractable interactable, bool success)
-        {
-            if (interactable == null || !success) return;
-            if (interactable is InteractablePot) { TrackStats.AddValue(EMyStat.potsBroken, 1); TrackStats.A_PotBroken?.Invoke(); }
-            if (interactable is InteractableShrineMagnet) TrackStats.AddValue(EMyStat.shrineSucc, 1);
-        }
-    }
-}
-
 namespace Assets.Scripts.Utility
 {
     public static partial class MyColorUtility
     {
-        public static Color GetRarityColorBackground(EItemRarity rarity) => Color.Lerp(GetItemRarityColor(rarity), Color.black, 0.8f);
-
         public static Color GetRarityColorBackground(ERarity rarity)
         {
             Color c;
@@ -171,35 +97,6 @@ namespace Assets.Scripts.Utility
         }
 
         public static Color GetStatCategoryColor(EStatCategory statCategory) => statCategoryColors[statCategory];
-
-        public static Color GetDamageEffectColor(EDamageEffect effect)
-        {
-            switch (effect)
-            {
-                case EDamageEffect.Bonk: return bonkColor;
-                case EDamageEffect.Megacrit: return critMegaColor;
-                case EDamageEffect.Poison: return poisonColor;
-                case EDamageEffect.Fire: return fireColor;
-                case EDamageEffect.Execute: return executeColor;
-                case EDamageEffect.Cursed: return new Color(0.5f, 0.5f, 0.5f, 1f);
-                case EDamageEffect.Echo: return echoColor;
-                case EDamageEffect.Bloodmark: return bloodmarkColor;
-                default: throw new Exception("Color not implemented for effect: " + effect);
-            }
-        }
-
-        public static Color GetRankColor(int rank)
-        {
-            switch (rank / 40)
-            {
-                case 0: return rankTier1Color;
-                case 1: return rankTier2Color;
-                case 2: return rankTier3Color;
-                case 3: return rankTier4Color;
-                case 4: return rankTier5Color;
-                default: return rankTier6Color;
-            }
-        }
 
         public static Color PickupToColor(EPickup ePickup)
         {

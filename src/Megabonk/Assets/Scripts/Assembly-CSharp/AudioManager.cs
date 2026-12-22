@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using UnityEngine.Audio;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4644
 
@@ -46,38 +48,14 @@ public partial class AudioManager : MonoBehaviour
     // RVA: 0x34BBC0 VA: 0x18034BBC0
     public void Awake()
     {
-        AudioManager audioManager1 = AudioManager.Instance;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (audioManager1 != null)
+        if (AudioManager.Instance != null)
         {
-            GameObject gameObject1 = this.gameObject;
-            UnityEngine.Object.Destroy(gameObject1); return;
+            UnityEngine.Object.Destroy(this.gameObject);
+            return;
         }
-        else
-        {
-            AudioSource audioSource1;
-            AudioManager.Instance = this;
-            if (this.xp == null)
-            {
-                audioSource1 = this.xp;
-            }
-            else
-            {
-                float real1 = this.xp.volume;
-                this.baseXpVolume = real1;
-                if (this.gold == null)
-                {
-                    audioSource1 = this.gold;
-                }
-                else
-                {
-                    float real2 = this.gold.volume;
-                    this.baseGoldVolume = real2;
-                    return;
-                }
-            }
-            throw new NullReferenceException();
-        }
+        AudioManager.Instance = this;
+        if (this.xp != null) this.baseXpVolume = this.xp.volume;
+        if (this.gold != null) this.baseGoldVolume = this.gold.volume;
     }
     // RVA: 0x34C310 VA: 0x18034C310
     public void Start()
@@ -244,161 +222,57 @@ public partial class AudioManager : MonoBehaviour
     // RVA: 0x34C2E0 VA: 0x18034C2E0
     public void PlayXp()
     {
-        if (this.xp == null)
-        {
-            throw new NullReferenceException();
-        }
+        if (this.xp == null) return;
         this.xp.Play();
-        this.xpPerInterval += 1;
+        this.xpPerInterval++;
     }
     // RVA: 0x34C1B0 VA: 0x18034C1B0
     public void PlayGold()
     {
-        if (this.gold == null)
-        {
-            throw new NullReferenceException();
-        }
+        if (this.gold == null) return;
         this.gold.Play();
-        this.goldPerInterval += 1;
+        this.goldPerInterval++;
     }
     // RVA: 0x34C2C0 VA: 0x18034C2C0
     public void PlaySilver()
     {
-        if (this.silver == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.silver.Play(); return;
+        if (this.silver != null) this.silver.Play();
     }
     // RVA: 0x34C1E0 VA: 0x18034C1E0
     public void PlayNewMenuButton()
     {
-        if (this.newMenuButton == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.newMenuButton.Play(0f, 1.0f); return;
+        if (this.newMenuButton != null) this.newMenuButton.Play(0f, 1f);
     }
     // RVA: 0x34C570 VA: 0x18034C570
     public void Update()
     {
-        AudioSource audioSource1;
-        if (this.xp == null)
-        {
-            audioSource1 = this.xp;
-        }
-        else
-        {
-            AudioSource audioSource2 = this.xp;
-            float real1 = this.xp.volume;
-            float real2 = this.xpVolumeMultiplier * this.baseXpVolume * this.xpAndGoldVolume;
-            float real3 = Time.deltaTime;
-            float real4 = (0f > real3 * 0.4f) == true ? 0f : ((real3 * 0.4f) > (1.0f)) == false ? real3 * 0.4f : 1.0f;
-            audioSource2.volume = (real2 - real1) * real4 + real1;
-            if (this.gold == null)
-            {
-                audioSource1 = this.gold;
-            }
-            else
-            {
-                AudioSource audioSource3 = this.gold;
-                float real5 = this.gold.volume;
-                float real6 = this.goldVolumeMultiplier * this.baseGoldVolume * this.xpAndGoldVolume;
-                float real7 = Time.deltaTime;
-                float real8 = (0f > real7 * 0.4f) == true ? 0f : ((real7 * 0.4f) > (1.0f)) == false ? real7 * 0.4f : 1.0f;
-                audioSource3.volume = (real6 - real5) * real8 + real5;
-                RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-                if ((this.nextIntervalCheck > MyTime.time) == true)
-                {
-                    float real9 = this.nextIntervalCheck;
-                }
-                else
-                {
-                    int num1 = this.minPerInterval;
-                    float real10 = MyTime.time + this.interval;
-                    this.nextIntervalCheck = real10;
-                    float real15;
-                    if (this.xpPerInterval > num1)
-                    {
-                        int num2 = this.xpPerInterval;
-                        int num3 = this.minPerInterval;
-                        int num4 = this.maxPerInterval;
-                        int num5 = this.minPerInterval;
-                        float real11 = (float)(num4 - num5);
-                        float real12 = (float)(num2 - num3) / real11;
-                        float real13 = (0f > real12) == true ? 0f : (real12 > 1.0f) == false ? real12 : 1.0f;
-                        float real14 = (0f > real13) == true ? 0f : ((real13) > (1.0f)) == false ? real13 : 1.0f;
-                        real15 = real14 * -0.14999998f + 1.0f;
-                    }
-                    else
-                    {
-                        real15 = 1.0f;
-                    }
-                    this.xpVolumeMultiplier = real15;
-                    int num6 = this.minPerInterval;
-                    float real16;
-                    if (this.goldPerInterval <= num6)
-                    {
-                        real16 = 1.0f;
-                    }
-                    else
-                    {
-                        int num7 = this.goldPerInterval;
-                        int num8 = this.minPerInterval;
-                        int num9 = this.maxPerInterval;
-                        int num10 = this.minPerInterval;
-                        float real17 = (float)(num9 - num10);
-                        float real18 = (float)(num7 - num8) / real17;
-                        float real19 = (0f > real18) == true ? 0f : (real18 > 1.0f) == false ? real18 : 1.0f;
-                        float real20 = (0f > real19) == true ? 0f : ((real19) > (1.0f)) == false ? real19 : 1.0f;
-                        real16 = real20 * -0.14999998f + 1.0f;
-                    }
-                    this.goldVolumeMultiplier = real16;
-                    this.xpPerInterval = 0;
-                    this.goldPerInterval = 0;
-                }
-                return;
-            }
-        }
-        throw new NullReferenceException();
+        // 0.4f from 0x34C5EA
+        float k = Mathf.Clamp01(Time.deltaTime * 0.4f);
+        if (this.xp != null)
+            this.xp.volume = Mathf.Lerp(this.xp.volume, this.xpVolumeMultiplier * this.baseXpVolume * this.xpAndGoldVolume, k);
+        if (this.gold != null)
+            this.gold.volume = Mathf.Lerp(this.gold.volume, this.goldVolumeMultiplier * this.baseGoldVolume * this.xpAndGoldVolume, k);
+
+        if (this.nextIntervalCheck > MyTime.time) return;
+        this.nextIntervalCheck = MyTime.time + this.interval;
+        this.xpVolumeMultiplier = Au_IntervalVolume(this.xpPerInterval, this.minPerInterval, this.maxPerInterval);
+        this.goldVolumeMultiplier = Au_IntervalVolume(this.goldPerInterval, this.minPerInterval, this.maxPerInterval);
+        this.xpPerInterval = 0;
+        this.goldPerInterval = 0;
     }
     // RVA: 0x34BD00 VA: 0x18034BD00
     public void LateUpdate()
     {
         if (this.queueEnter)
         {
-            goto L_18034bd3e;
+            if (this.uiClick != null) this.uiClick.Play(0f, 1f);
         }
-        if (!(this.queueSelect))
+        else if (this.queueSelect)
         {
-            goto L_18034bd40;
+            if (this.uiSelect != null) this.uiSelect.Play(0f, 1f);
         }
-        RandomSfx randomSfx1 = this.uiSelect;
-        L_18034bd3d:
-        if (randomSfx1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        randomSfx1.Play(0f, 1.0f);
-        goto L_18034bd41;
-        L_18034bd40:
-        L_18034bd2a:
-        if (this.queueEnter)
-        {
-            randomSfx1 = this.uiClick;
-            goto L_18034bd3d;
-        }
-        L_18034bd41:
         this.queueSelect = false;
         this.queueEnter = false;
-        return;
-        L_18034bd3e:
-        if (!this.queueSelect)
-        {
-            goto L_18034bd2a;
-        }
-        randomSfx1 = this.uiClick;
-        goto L_18034bd3d;
     }
     // RVA: 0x34C130 VA: 0x18034C130
     public void PlayButtonSelect()
@@ -444,47 +318,19 @@ public partial class AudioManager : MonoBehaviour
     // RVA: 0x34C210 VA: 0x18034C210
     public void PlaySfx(AudioClip clip)
     {
-        RandomSfx randomSfx1 = this.customSfx;
-        AudioClip[] audioClipArray1 = new AudioClip[1];
-        if (audioClipArray1 != null)
-        {
-            if (unchecked((uint)(audioClipArray1.Length)) <= 0)
-            {
-                throw new IndexOutOfRangeException();
-            }
-            audioClipArray1[0x0] = clip;
-            if (randomSfx1 != null)
-            {
-                randomSfx1.sounds = audioClipArray1;
-                if (this.customSfx == null)
-                {
-                    RandomSfx randomSfx2 = this.customSfx;
-                }
-                else
-                {
-                    this.customSfx.Play(0f, 1.0f); return;
-                }
-            }
-        }
-        throw new NullReferenceException();
+        if (this.customSfx == null) return;
+        this.customSfx.sounds = new AudioClip[] { clip };
+        this.customSfx.Play(0f, 1f);
     }
     // RVA: 0x34BCD0 VA: 0x18034BCD0
     public void Bullseye()
     {
-        if (this.bullseye == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.bullseye.Play(0f, 1.0f); return;
+        if (this.bullseye != null) this.bullseye.Play(0f, 1f);
     }
     // RVA: 0x34C190 VA: 0x18034C190
     public void PlayDungeonDoorEnter()
     {
-        if (this.dungeonDoorEnter == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.dungeonDoorEnter.Play(); return;
+        if (this.dungeonDoorEnter != null) this.dungeonDoorEnter.Play();
     }
     // RVA: 0x34C820 VA: 0x18034C820
     public AudioManager() : base()

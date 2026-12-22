@@ -1,3 +1,5 @@
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Player.Movement;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -36,79 +38,33 @@ public partial class MyGlyphDisplay : MonoBehaviour
     // RVA: 0x370CE0 VA: 0x180370CE0
     public void SetAction(string action)
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MyInputManager).TypeHandle);
-        Player player1 = MyInputManager.GetPlayer();
-        Controller controller1 = MyInputManager.GetLastActiveController();
-        if (player1 != null)
+        ActionElementMap elementMap = null;
+        Player player = MyInputManager.GetPlayer();
+        Controller controller = MyInputManager.GetLastActiveController();
+        if (player != null && controller != null && player.controllers != null && player.controllers.maps != null)
         {
-            object obj7;
-            if (player1.controllers == null)
+            ControllerMap controllerMap = player.controllers.maps.GetMap(controller, "Default", "Default");
+            if (controllerMap != null)
             {
-                obj7 = player1.controllers;
-            }
-            else if (player1.controllers.maps == null)
-            {
-                obj7 = player1.controllers.maps;
-            }
-            else
-            {
-                ActionElementMap actionElementMap1;
-                ControllerMap controllerMap1 = player1.controllers.maps.GetMap(controller1, "Default", "Default");
-                if (controllerMap1 == null)
-                {
-                    actionElementMap1 = null;
-                }
-                else
-                {
-                    ActionElementMap[] actionElementMapArray1 = controllerMap1.GetElementMapsWithAction(action);
-                    if (actionElementMapArray1 == null)
-                    {
-                        actionElementMap1 = null;
-                    }
-                    else
-                    {
-                        ActionElementMap actionElementMap2 = Enumerable.FirstOrDefault<ActionElementMap>(actionElementMapArray1);
-                        actionElementMap1 = actionElementMap2;
-                    }
-                }
-                this.Set(actionElementMap1); return;
+                ActionElementMap[] maps = controllerMap.GetElementMapsWithAction(action);
+                if (maps != null && maps.Length > 0) elementMap = maps[0]; // Enumerable.FirstOrDefault
             }
         }
-        throw new NullReferenceException();
+        this.Set(elementMap);
     }
     // RVA: 0x370DD0 VA: 0x180370DD0
     public void Set(ActionElementMap elementMap)
     {
-        RectTransform rectTransform1 = this.rectTransform;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (rectTransform1 == null)
-        {
-            RectTransform rectTransform2 = (((Component)this)).GetComponent<RectTransform>();
-            this.rectTransform = rectTransform2;
-        }
+        if (this.rectTransform == null) this.rectTransform = this.GetComponent<RectTransform>();
         this.elementMap = elementMap;
         if (elementMap == null)
         {
-            object obj7;
-            if (this.i_glyph == null)
-            {
-                obj7 = this.i_glyph;
-            }
-            else
-            {
-                this.i_glyph.enabled = false;
-                if (this.t_text == null)
-                {
-                    obj7 = this.t_text;
-                }
-                else
-                {
-                    this.t_text.enabled = false; return;
-                }
-            }
-            throw new NullReferenceException();
+            if (this.i_glyph != null) this.i_glyph.enabled = false;
+            if (this.t_text != null) this.t_text.enabled = false;
+            return;
         }
-        this.RefreshGlyphSize(); return;
+        if (this.i_glyph == null || this.t_text == null) return;
+        this.RefreshGlyphSize();
     }
     // RVA: 0x370AC0 VA: 0x180370AC0
     public void RefreshGlyphSize()

@@ -81,123 +81,26 @@ public partial class HoverAnimations : MonoBehaviour
     // RVA: 0x3562A0 VA: 0x1803562A0
     public void Update()
     {
-        object obj13;
-        object obj20;
-        AudioSource audioSource3;
-        float real16;
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (myPlayer1 == null)
-        {
-            return;
-        }
-        MyPlayer myPlayer2 = MyPlayer.Instance;
-        if (myPlayer2 != null)
-        {
-            goto L_180356665;
-        }
-        L_180356664:
-        throw new NullReferenceException();
-        L_180356665:
-        if (myPlayer2.playerMovement == null)
-        {
-            throw new NullReferenceException();
-        }
-        float real1 = myPlayer2.playerMovement.GetSpeedHorizontal();
-        float real2 = (0f > real1 / 60.0f) == true ? 0f : ((real1 / 60.0f) > (1.0f)) == false ? real1 / 60.0f : 1.0f;
-        float real3 = (0f > real2) == true ? 0f : ((real2) > (1.0f)) == false ? real2 : 1.0f;
-        float real4;
-        if (1 != 0)
-        {
-            real4 = this.currentPitch;
-        }
-        else
-        {
-            float real5 = this.currentPitch;
-            RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-            real4 = real5;
-        }
-        float real6 = MyTime.deltaTime + MyTime.deltaTime;
-        float real7 = (0f > real6) == true ? 0f : ((real6) > (1.0f)) == false ? real6 : 1.0f;
-        float real8 = (real3 * 6.0f + 1.0f - real4) * real7 + real4;
-        this.currentPitch = real8;
-        AudioSource audioSource1 = this.audioHoverLoop;
-        float real9 = MyTime.time * 0.6f;
-        float real10 = Mathf.Floor(MyTime.time * 0.6f / 0.3f);
-        float real11 = (0f > real9 - real10 * 0.3f) == true ? 0f : ((real9 - real10 * 0.3f) > (0.3f)) == false ? real9 - real10 * 0.3f : 0.3f;
-        if (audioSource1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        float real12 = global::WebPort.Raw.Abs(real11 - 0.15f);
-        audioSource1.pitch = 0.15f - (global::WebPort.Raw.Abs(real11 - 0.15f)) + real8;
-        MyPlayer myPlayer3 = MyPlayer.Instance;
-        if (myPlayer3 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (myPlayer3.playerMovement == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (myPlayer3.playerMovement.grounded)
-        {
-            goto L_180356667;
-        }
-        MyPlayer myPlayer4 = MyPlayer.Instance;
-        if (myPlayer4 != null)
-        {
-            goto L_180356669;
-        }
-        throw new NullReferenceException();
-        L_180356669:
-        if (myPlayer4.playerMovement != null)
-        {
-            goto L_18035666b;
-        }
-        obj13 = myPlayer4.playerMovement;
-        throw new NullReferenceException();
-        L_18035666b:
-        bool flag2 = myPlayer4.playerMovement.IsCrouching();
-        bool flag3 = !(flag2);
-        if ((flag3) == false)
-        {
-            goto L_18035666d;
-        }
-        if (this.audioSpin == null)
-        {
-            throw new NullReferenceException();
-        }
-        AudioSource audioSource2 = this.audioSpin;
-        float real13 = this.audioSpin.volume;
-        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-        float real14 = MyTime.deltaTime * 7.0f;
-        float real15 = (0f > real14) == true ? 0f : ((real14) > (1.0f)) == false ? real14 : 1.0f;
-        audioSource3 = audioSource2;
-        real16 = (0.09f - real13) * real15 + real13;
-        goto L_18035666e;
-        L_18035666d:
-        L_18035655a:
-        if (this.audioSpin == null)
-        {
-            throw new NullReferenceException();
-        }
-        AudioSource audioSource4 = this.audioSpin;
-        float real17 = this.audioSpin.volume;
-        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-        float real18 = MyTime.deltaTime * 7.0f;
-        float real19 = (0f > real18) == true ? 0f : ((real18) > (1.0f)) == false ? real18 : 1.0f;
-        audioSource3 = audioSource4;
-        real16 = (0f - real17) * real19 + real17;
-        L_18035666e:
-        audioSource3.volume = real16;
-        return;
-        goto L_180356668;
-        L_180356667:
-        var obj24 = myPlayer3.playerMovement;
-        goto L_18035655a;
-        L_180356668: ;
+        MyPlayer player = MyPlayer.Instance;
+        if (player == null) return;
+        PlayerMovement movement = player.playerMovement;
+        if (movement == null) return;
+
+        // pitch follows horizontal speed: target = clamp01(speed / 60) * 6 + 1
+        float speedFactor = Mathf.Clamp01(movement.GetSpeedHorizontal() / 60f);
+        this.currentPitch = Mathf.Lerp(this.currentPitch, speedFactor * 6f + 1f, Mathf.Clamp01(MyTime.deltaTime * 2f));
+
+        // 0.6 Hz triangle wave over a 0.3 s period drives the hover-loop pitch
+        float t = MyTime.time * 0.6f;
+        t -= Mathf.Floor(t / 0.3f) * 0.3f;
+        if (this.audioHoverLoop == null) return;
+        this.audioHoverLoop.pitch = 0.15f - Mathf.Abs(t - 0.15f) + this.currentPitch;
+
+        player = MyPlayer.Instance;
+        if (player == null || player.playerMovement == null) return;
+        if (this.audioSpin == null) return;
+        float target = !player.playerMovement.grounded && !player.playerMovement.IsCrouching() ? 0.09f : 0f;
+        this.audioSpin.volume = Mathf.Lerp(this.audioSpin.volume, target, Mathf.Clamp01(MyTime.deltaTime * 7f));
     }
     // RVA: 0x3560B0 VA: 0x1803560B0
     public void OnLanded(float speed)
@@ -227,44 +130,15 @@ public partial class HoverAnimations : MonoBehaviour
     // RVA: 0x355B70 VA: 0x180355B70
     public void LateUpdate()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-        float real1 = Mathf.Sin(MyTime.time * this.sinSpeed);
-        if (this.player == null)
-        {
-            Transform transform1 = this.player;
-        }
-        else
-        {
-            float real2 = (real1 * 0.5f + 0.5f) * this.height;
-            Transform transform2 = this.player.transform;
-            float real3 = real2 * Vector3.up.z + this.defaultPos.z;
-            Vector3 vector31 = Vector3.down;
-            float real4 = this.currentLandingOffset;
-            float real6 = real4 * Vector3.down.y + (real2 * Vector3.up.y + this.defaultPos.y);
-            float real7 = real4 * Vector3.down.z + (real2 * Vector3.up.z + this.defaultPos.z);
-            float real8 = (this.currentLandingOffset * vector31).x + ((real2 * Vector3.up).x + this.defaultPos.x);
-            if (transform2 == null)
-            {
-                float real9 = Vector3.down.y;
-                float real10 = Vector3.down.x;
-            }
-            else
-            {
-                float real13 = real2 * Vector3.up.z + this.defaultPos.z;
-                transform2.localPosition = new Vector3 { x = real8, y = real6, z = real7 };
-                float real14 = MyTime.deltaTime * this.landingResetSpeed;
-                float real15 = (0f > real14) == true ? 0f : ((real14) > (1.0f)) == false ? real14 : 1.0f;
-                float real16 = (0f - this.landingOffset) * real15 + this.landingOffset;
-                float real17 = this.currentLandingOffset;
-                this.landingOffset = real16;
-                float real18 = MyTime.deltaTime * this.landingSpeed;
-                float real19 = (0f > real18) == true ? 0f : ((real18) > (1.0f)) == false ? real18 : 1.0f;
-                float real20 = (real16 - this.currentLandingOffset) * real19 + real17;
-                this.currentLandingOffset = real20;
-                this.LeanRotation(); return;
-            }
-        }
-        throw new NullReferenceException();
+        float sin = Mathf.Sin(MyTime.time * this.sinSpeed);
+        float bob = (sin * 0.5f + 0.5f) * this.height;
+        if (this.player == null) return;
+        Transform t = this.player.transform;
+        if (t == null) return;
+        t.localPosition = this.defaultPos + Vector3.up * bob + Vector3.down * this.currentLandingOffset;
+        this.landingOffset = Mathf.Lerp(this.landingOffset, 0f, Mathf.Clamp01(MyTime.deltaTime * this.landingResetSpeed));
+        this.currentLandingOffset = Mathf.Lerp(this.currentLandingOffset, this.landingOffset, Mathf.Clamp01(MyTime.deltaTime * this.landingSpeed));
+        this.LeanRotation();
     }
     // RVA: 0x355DE0 VA: 0x180355DE0
     public void LeanRotation()
@@ -289,114 +163,25 @@ public partial class HoverAnimations : MonoBehaviour
     // RVA: 0x355900 VA: 0x180355900
     public void FixedUpdate()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (myPlayer1 == null)
+        MyPlayer player = MyPlayer.Instance;
+        if (player == null || player.playerMovement == null) return;
+        Vector3 velocity = player.playerMovement.GetVelocity();
+        float fallSpeed = velocity.y - this.lastVelY;
+        if (fallSpeed > this.minLandingSpeed || fallSpeed < -this.minLandingSpeed)
         {
-            return;
-        }
-        MyPlayer myPlayer2 = MyPlayer.Instance;
-        if (myPlayer2 != null)
-        {
-            PlayerMovement playerMovement1;
-            if (myPlayer2.playerMovement == null)
+            if (this.nextLandingReadyTime <= MyTime.time)
             {
-                playerMovement1 = myPlayer2.playerMovement;
-            }
-            else
-            {
-                float real6;
-                Vector3 vector31 = myPlayer2.playerMovement.GetVelocity();
-                if ((vector31.y - this.lastVelY > this.minLandingSpeed) == true)
+                this.nextLandingReadyTime = MyTime.time + this.landingInterval;
+                // only a hard landing (positive speed) squashes the character
+                if (fallSpeed >= this.minLandingSpeed)
                 {
-                    float real1 = vector31.z;
-                    float real2 = vector31.y;
-                    float real3 = vector31.x;
-                    float real4 = vector31.y - this.lastVelY;
-                    RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-                    float real5 = this.nextLandingReadyTime;
-                    if ((real5 > MyTime.time) != true)
-                    {
-                        this.nextLandingReadyTime = MyTime.time + this.landingInterval;
-                        if ((this.minLandingSpeed > real4) == true)
-                        {
-                            real6 = this.minLandingSpeed;
-                        }
-                        else
-                        {
-                            float real7 = (real4 - this.minLandingSpeed) / (this.maxLandingSpeed - this.minLandingSpeed);
-                            float real8 = (0f > real7) == true ? 0f : ((real7) > (1.0f)) == false ? real7 : 1.0f;
-                            float real9 = (0f > real8) == true ? 0f : (real8 > 1.0f) == true ? 1.0f : real8;
-                            float real10 = (this.maxLandingOffset - this.minLandingOffset) * real9 + this.minLandingOffset;
-                            float real11 = (real8 * 0.5f > 0.2f ? real8 * 0.5f : 0.2f);
-                            this.landingOffset = real10;
-                            float real12 = this.currentPitch - real11;
-                            this.currentPitch = real12;
-                            float real13 = this.minLandingOffset;
-                        }
-                    }
-                }
-                else
-                {
-                    float real14 = (-(this.minLandingSpeed));
-                    if (((real14) > (vector31.y - this.lastVelY)) == false)
-                    {
-                        float real15 = vector31.z;
-                        float real16 = vector31.y;
-                        float real17 = vector31.x;
-                        float real18 = vector31.y - this.lastVelY;
-                    }
-                    else
-                    {
-                        float real19 = vector31.z;
-                        float real20 = vector31.y;
-                        float real21 = vector31.x;
-                        float real22 = vector31.y - this.lastVelY;
-                        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-                        float real23 = this.nextLandingReadyTime;
-                        if ((real23 > MyTime.time) != true)
-                        {
-                            this.nextLandingReadyTime = MyTime.time + this.landingInterval;
-                            if ((this.minLandingSpeed > real22) == true)
-                            {
-                                real6 = this.minLandingSpeed;
-                            }
-                            else
-                            {
-                                float real24 = (real22 - this.minLandingSpeed) / (this.maxLandingSpeed - this.minLandingSpeed);
-                                float real25 = (0f > real24) == true ? 0f : ((real24) > (1.0f)) == false ? real24 : 1.0f;
-                                float real26 = (0f > real25) == true ? 0f : (real25 > 1.0f) == true ? 1.0f : real25;
-                                float real27 = (this.maxLandingOffset - this.minLandingOffset) * real26 + this.minLandingOffset;
-                                float real28 = (real25 * 0.5f > 0.2f ? real25 * 0.5f : 0.2f);
-                                this.landingOffset = real27;
-                                float real29 = this.currentPitch - real28;
-                                this.currentPitch = real29;
-                                float real30 = this.minLandingOffset;
-                            }
-                        }
-                    }
-                }
-                MyPlayer myPlayer3 = MyPlayer.Instance;
-                if (myPlayer3 != null)
-                {
-                    if (myPlayer3.playerMovement == null)
-                    {
-                        playerMovement1 = myPlayer3.playerMovement;
-                    }
-                    else
-                    {
-                        vector31 = myPlayer3.playerMovement.GetVelocity();
-                        this.lastVelY = vector31.y;
-                        float real31 = vector31.z;
-                        float real32 = vector31.y;
-                        float real33 = vector31.x;
-                        return;
-                    }
+                    float amount = Mathf.Clamp01((fallSpeed - this.minLandingSpeed) / (this.maxLandingSpeed - this.minLandingSpeed));
+                    this.landingOffset = Mathf.Lerp(this.minLandingOffset, this.maxLandingOffset, amount);
+                    this.currentPitch -= Mathf.Max(amount * 0.5f, 0.2f);
                 }
             }
         }
-        throw new NullReferenceException();
+        this.lastVelY = velocity.y;
     }
     // RVA: 0x356670 VA: 0x180356670
     public HoverAnimations() : base()

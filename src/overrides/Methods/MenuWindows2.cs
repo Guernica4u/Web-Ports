@@ -625,20 +625,6 @@ public partial class ChallengesUi
     }
 }
 
-public partial class CharacterDisplay
-{
-    public void OnCharacterSelected(CharacterData characterData)
-    {
-        if (characterData == null || this.currentCharacter == characterData) return;
-        CharacterData c = characterData.isEnabled ? characterData : null;
-        this.currentCharacter = c;
-        this.playerRenderer.SetCharacter(c, null, Vector3.zero);
-        this.playerRenderer.SetIdle();
-        this.playerRenderer.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-        if (!MyAchievements.IsUnlocked(c, out string requirement)) this.playerRenderer.SetMaterial(this.lockedMaterial);
-    }
-}
-
 public partial class HatSelectionPopupWindow
 {
     public void Update()

@@ -1,5 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Audio;
+using System.Collections;
 using System.Linq;
 using System.Reflection;
 using Assets.Scripts.Audio.Music;
@@ -99,32 +100,9 @@ public partial class PlayerSfxs : MonoBehaviour
     // RVA: 0x50BFF0 VA: 0x18050BFF0
     public void Update()
     {
-        Rigidbody rigidbody1;
-        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-        if (MyTime.paused)
-        {
-            return;
-        }
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        if (myPlayer1 == null)
-        {
-            rigidbody1 = null;
-        }
-        else
-        {
-            if (myPlayer1.playerMovement == null)
-            {
-                throw new NullReferenceException();
-            }
-            var obj5 = myPlayer1.playerMovement;
-            rigidbody1 = obj5.rb;
-        }
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (rigidbody1 == null)
-        {
-            return;
-        }
+        if (MyTime.paused) return;
+        MyPlayer player = MyPlayer.Instance;
+        if (player == null || player.playerMovement == null || player.playerMovement.rb == null) return;
         this.UpdateSliding();
         this.UpdateWind();
     }
@@ -137,352 +115,96 @@ public partial class PlayerSfxs : MonoBehaviour
     // RVA: 0x50B5E0 VA: 0x18050B5E0
     public void Flex()
     {
-        if (this.sourceFlex == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.sourceFlex.Play(0f, 1.0f); return;
+        if (this.sourceFlex != null) this.sourceFlex.Play(0f, 1f);
     }
     // RVA: 0x50B7D0 VA: 0x18050B7D0
     public void StartGrind()
     {
-        RandomSfx randomSfx1 = this.sourceGrindAction;
-        AudioClip[] audioClipArray1 = new AudioClip[1];
-        if (audioClipArray1 != null)
+        if (this.sourceGrindAction != null)
         {
-            if (unchecked((uint)(audioClipArray1.Length)) <= 0)
-            {
-                throw new IndexOutOfRangeException();
-            }
-            audioClipArray1[0x0] = this.grindStart;
-            if (randomSfx1 != null)
-            {
-                object obj7;
-                randomSfx1.sounds = audioClipArray1;
-                if (this.sourceGrindAction == null)
-                {
-                    obj7 = this.sourceGrindAction;
-                }
-                else
-                {
-                    this.sourceGrindAction.Play(0f, 1.0f);
-                    if (this.sourceGrindLoop == null)
-                    {
-                        obj7 = this.sourceGrindLoop;
-                    }
-                    else
-                    {
-                        this.sourceGrindLoop.Play(0f, 1.0f);
-                        if (this.grindFx == null)
-                        {
-                            obj7 = this.grindFx;
-                        }
-                        else
-                        {
-                            this.grindFx.SetActive(true); return;
-                        }
-                    }
-                }
-            }
+            this.sourceGrindAction.sounds = new AudioClip[] { this.grindStart };
+            this.sourceGrindAction.Play(0f, 1f);
         }
-        throw new NullReferenceException();
+        if (this.sourceGrindLoop != null) this.sourceGrindLoop.Play(0f, 1f);
+        if (this.grindFx != null) this.grindFx.SetActive(true);
     }
     // RVA: 0x50BA10 VA: 0x18050BA10
     public void StopGrind()
     {
-        RandomSfx randomSfx1 = this.sourceGrindAction;
-        AudioClip[] audioClipArray1 = new AudioClip[1];
-        if (audioClipArray1 != null)
+        if (this.sourceGrindAction != null)
         {
-            if (unchecked((uint)(audioClipArray1.Length)) <= 0)
-            {
-                throw new IndexOutOfRangeException();
-            }
-            audioClipArray1[0x0] = this.grindStop;
-            if (randomSfx1 != null)
-            {
-                object obj7;
-                randomSfx1.sounds = audioClipArray1;
-                if (this.sourceGrindAction == null)
-                {
-                    obj7 = this.sourceGrindAction;
-                }
-                else
-                {
-                    this.sourceGrindAction.Play(0f, 1.0f);
-                    if (this.sourceGrindLoop == null)
-                    {
-                        obj7 = this.sourceGrindLoop;
-                    }
-                    else
-                    {
-                        this.sourceGrindLoop.Stop();
-                        if (this.grindFx == null)
-                        {
-                            obj7 = this.grindFx;
-                        }
-                        else
-                        {
-                            this.grindFx.SetActive(false); return;
-                        }
-                    }
-                }
-            }
+            this.sourceGrindAction.sounds = new AudioClip[] { this.grindStop };
+            this.sourceGrindAction.Play(0f, 1f);
         }
-        throw new NullReferenceException();
+        if (this.sourceGrindLoop != null) this.sourceGrindLoop.Stop();
+        if (this.grindFx != null) this.grindFx.SetActive(false);
     }
     // RVA: 0x50BAF0 VA: 0x18050BAF0
     public void UpdateSliding()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        if (myPlayer1 == null)
+        MyPlayer player = MyPlayer.Instance;
+        if (player == null) return;
+        if (player.inventory == null) return;
+        if (player.character == ECharacter.TonyMcZoom) return;
+
+        if (player.IsDead())
         {
+            if (this.slideLoop != null && this.slideLoop.isPlaying) this.slideLoop.Stop();
             return;
         }
-        if (MyPlayer.Instance.inventory == null)
+
+        if (player.playerMovement == null) return;
+        int state = (int)player.playerMovement.GetMovementState();
+        // sliding = bit 8 set and bit 4 clear (recovered bit test, 0x50BC65..0x50BC6A)
+        int sliding = (state & 8) != 0 ? (~(state >> 4) & 1) : 0;
+        float target = sliding == 0 ? 0f : 0.35f; // 0.35f from 0x50BC74
+
+        if (this.slideLoop == null) return;
+        this.slideLoop.volume = Mathf.Lerp(this.slideLoop.volume, target, Mathf.Clamp01(Time.deltaTime * 12f)); // 12f from 0x50BCAE
+        if (sliding == 0)
         {
-            return;
+            if (0.05f >= this.slideLoop.volume) // 0.05f from 0x50BD5E
+            {
+                this.slideLoop.volume = 0f;
+                this.slideLoop.Stop();
+            }
         }
-        MyPlayer myPlayer2 = MyPlayer.Instance;
-        if (myPlayer2 != null)
+        else if (!this.slideLoop.isPlaying)
         {
-            goto L_18050bda8;
-        }
-        L_18050bda7:
-        throw new NullReferenceException();
-        L_18050bda8:
-        if (MyPlayer.Instance.character != ECharacter.TonyMcZoom)
-        {
-            int num1;
-            MyPlayer myPlayer3 = MyPlayer.Instance;
-            if (myPlayer3 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (!(myPlayer3.IsDead()))
-            {
-                goto L_18050bdaa;
-            }
-            if (this.slideLoop != null)
-            {
-                goto L_18050bdac;
-            }
-            var obj10 = this.slideLoop;
-            throw new NullReferenceException();
-            L_18050bdac:
-            if (this.slideLoop.isPlaying)
-            {
-                goto L_18050bdae;
-            }
-            goto L_18050bdaf;
-            L_18050bdae:
-            L_18050bd95:
-            if (this.slideLoop == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.slideLoop.Stop();
-            L_18050bdaf:
-            goto L_18050bdab;
-            L_18050bdaa:
-            MyPlayer myPlayer4 = MyPlayer.Instance;
-            if (myPlayer4 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (myPlayer4.playerMovement == null)
-            {
-                throw new NullReferenceException();
-            }
-            EMovementState eMovementState1 = myPlayer4.playerMovement.GetMovementState();
-            if ((unchecked((sbyte)(unchecked((int)(eMovementState1)))) & 8) != 0)
-            {
-                MyPlayer myPlayer5 = MyPlayer.Instance;
-                if (myPlayer5 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                if (myPlayer5.playerMovement == null)
-                {
-                    throw new NullReferenceException();
-                }
-                EMovementState eMovementState2 = myPlayer5.playerMovement.GetMovementState();
-                num1 = ~unchecked((int)((uint)(unchecked((int)(eMovementState2))) >> (int)(4))) & 1;
-            }
-            else
-            {
-                num1 = 0;
-            }
-            float real1 = unchecked((sbyte)(num1)) == 0 ? 0f : 0.35f;
-            if (this.slideLoop == null)
-            {
-                throw new NullReferenceException();
-            }
-            AudioSource audioSource1 = this.slideLoop;
-            float real2 = this.slideLoop.volume;
-            float real3 = Time.deltaTime;
-            float real4 = (0f > real3 * 12.0f) == true ? 0f : ((real3 * 12.0f) > (1.0f)) == false ? real3 * 12.0f : 1.0f;
-            audioSource1.volume = (real1 - real2) * real4 + real2;
-            if (this.slideLoop == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (unchecked((sbyte)(num1)) == 0)
-            {
-                float real5 = this.slideLoop.volume;
-                if (((0.05f) >= (real5)) != false)
-                {
-                    if (this.slideLoop == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    this.slideLoop.volume = 0f;
-                    goto L_18050bd95;
-                }
-            }
-            else if (this.slideLoop.isPlaying)
-            {
-            }
-            else
-            {
-                if (this.slideStart == null)
-                {
-                    throw new NullReferenceException();
-                }
-                this.slideStart.Play(0f, 1.0f);
-                if (this.slideLoop == null)
-                {
-                    throw new NullReferenceException();
-                }
-                this.slideLoop.Play();
-            }
-            L_18050bdab: ;
+            if (this.slideStart != null) this.slideStart.Play(0f, 1f);
+            this.slideLoop.Play();
         }
     }
     // RVA: 0x50BDB0 VA: 0x18050BDB0
     public void UpdateWind()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (myPlayer1 == null)
-        {
-            return;
-        }
-        MyPlayer myPlayer2 = MyPlayer.Instance;
-        if (myPlayer2 != null)
-        {
-            if (myPlayer2.playerMovement == null)
-            {
-                PlayerMovement playerMovement1 = myPlayer2.playerMovement;
-            }
-            else
-            {
-                object obj15;
-                object obj16;
-                Vector3 vector31 = myPlayer2.playerMovement.GetVelocity();
-                float real1 = vector31.z;
-                float real2 = vector31.y;
-                float real3 = vector31.x;
-                RuntimeHelpers.RunClassConstructor(typeof(Math).TypeHandle);
-                double real4 = (double)(real2 * real2 + real3 * real3 + real1 * real1);
-                double real5 = (0f > real4) == true ? Math.Sqrt(real4) : Math.Sqrt(real4);
-                float real6 = (float)(real5) - this.minSpeed;
-                float real7;
-                if ((0f > real6) == true)
-                {
-                    real7 = 0f;
-                }
-                else if (((real6) > (this.maxSpeed)) == false)
-                {
-                    obj15 = this.maxSpeed;
-                    real7 = real6;
-                }
-                else
-                {
-                    obj15 = this.maxSpeed;
-                    real7 = this.maxSpeed;
-                }
-                float real8 = this.avgSpeed;
-                float real9 = Time.deltaTime;
-                float real10 = (0f > real9 * 4.0f) == true ? 0f : ((real9 * 4.0f) > (1.0f)) == false ? real9 * 4.0f : 1.0f;
-                float real11 = (real7 - real8) * real10 + real8;
-                this.avgSpeed = real11;
-                if (this.windAudio == null)
-                {
-                    obj16 = this.windAudio;
-                    float real12 = real11 / this.maxSpeed;
-                }
-                else
-                {
-                    float real13 = real11 / this.maxSpeed;
-                    this.windAudio.volume = real11 / this.maxSpeed * this.maxVolume;
-                    if (this.windAudio == null)
-                    {
-                        obj16 = this.windAudio;
-                    }
-                    else
-                    {
-                        float real14 = real13 * this.maxPitch + 1.0f;
-                        this.windAudio.pitch = real13 * this.maxPitch + 1.0f;
-                        return;
-                    }
-                }
-            }
-        }
-        throw new NullReferenceException();
+        MyPlayer player = MyPlayer.Instance;
+        if (player == null) return;
+        if (player.playerMovement == null || this.windAudio == null) return;
+
+        Vector3 velocity = player.playerMovement.GetVelocity();
+        float speed = (float)Math.Sqrt(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z);
+        float over = speed - this.minSpeed;
+        float target = over < 0f ? 0f : (over > this.maxSpeed ? this.maxSpeed : over);
+        this.avgSpeed = Mathf.Lerp(this.avgSpeed, target, Mathf.Clamp01(Time.deltaTime * 4f)); // 4f from 0x50BF4E
+
+        float ratio = this.avgSpeed / this.maxSpeed;
+        this.windAudio.volume = ratio * this.maxVolume;
+        this.windAudio.pitch = ratio * this.maxPitch + 1f;
     }
     // RVA: 0x50B760 VA: 0x18050B760
     public void OnPause(bool pause)
     {
-        RandomSfx randomSfx1;
-        object obj2;
-        if (this.sourceGrindLoop == null)
+        if (this.sourceGrindLoop != null && this.sourceGrindLoop.s != null)
         {
-            randomSfx1 = this.sourceGrindLoop;
+            if (pause) this.sourceGrindLoop.s.Pause();
+            else this.sourceGrindLoop.s.UnPause();
         }
-        else if (pause)
+        if (this.windAudio != null)
         {
-            if (this.sourceGrindLoop.s == null)
-            {
-                randomSfx1 = this.sourceGrindLoop;
-                obj2 = this.sourceGrindLoop.s;
-            }
-            else
-            {
-                this.sourceGrindLoop.s.Pause();
-                if (this.windAudio == null)
-                {
-                    obj2 = this.windAudio;
-                }
-                else
-                {
-                    this.windAudio.Pause(); return;
-                }
-            }
+            if (pause) this.windAudio.Pause();
+            else this.windAudio.UnPause();
         }
-        else
-        {
-            if (this.sourceGrindLoop.s == null)
-            {
-                randomSfx1 = this.sourceGrindLoop;
-                obj2 = this.sourceGrindLoop.s;
-            }
-            else
-            {
-                this.sourceGrindLoop.s.UnPause();
-                if (this.windAudio == null)
-                {
-                    obj2 = this.windAudio;
-                }
-                else
-                {
-                    this.windAudio.UnPause(); return;
-                }
-            }
-        }
-        throw new NullReferenceException();
     }
     // RVA: 0x50C0F0 VA: 0x18050C0F0
     public PlayerSfxs() : base()

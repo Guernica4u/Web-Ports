@@ -50,8 +50,10 @@ public partial class UiAnimation : MonoBehaviour
     // RVA: 0x52D250 VA: 0x18052D250
     public void CrossFadeAndScaleIn(float time, EEasing easing = (EEasing)0)
     {
-        if (!this.checkedChildren) { this.checkedChildren = true; this.subElements = this.GetComponentsInChildren<MaskableGraphic>(); }
+        // The machine code checks/collects the children before each of the two fades.
+        this.CheckSubElements();
         foreach (MaskableGraphic g in this.subElements) g.CrossFadeAlpha(0f, 0f, true);
+        this.CheckSubElements();
         foreach (MaskableGraphic g in this.subElements) g.CrossFadeAlpha(1f, time, true);
         this.Scale(0f, 0f, easing);
         this.Scale(1f, time, easing);

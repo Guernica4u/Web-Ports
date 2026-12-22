@@ -1,3 +1,6 @@
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+using Assets.Scripts.UI.InGame.Rewards;
+using Assets.Scripts.UI.Localization;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4649
 
@@ -408,47 +411,40 @@ public partial class MusicController : MonoBehaviour
     // RVA: 0x3593D0 VA: 0x1803593D0
     public void OnStageStarted()
     {
-        object obj1;
-        this.desiredVolumeMultiplier = 0.0f;
+        this.desiredVolumeMultiplier = 0f;
         if (this.zoneInfluences == null)
         {
-            obj1 = this.zoneInfluences;
+            Mu_Log("OnStageStarted: zoneInfluences is null");
+            return;
         }
-        else
+        this.zoneInfluences.Clear();
+        this.zoneMultiplier = 1f;
+
+        if (MapController.isFinalBossStage) return;
+
+        RunConfig runConfig = MapController.runConfig;
+        if (runConfig == null)
         {
-            this.zoneInfluences.Clear();
-            this.zoneMultiplier = 1.0f;
-            RuntimeHelpers.RunClassConstructor(typeof(MapController).TypeHandle);
-            if (MapController.isFinalBossStage)
-            {
-                return;
-            }
-            RunConfig runConfig1 = MapController.runConfig;
-            RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-            MusicTrack musicTrack1 = MusicUtility.GetMusicTrackToPlay(runConfig1);
-            this.PlayMusicTrack(musicTrack1);
-            this.desiredVolume = 1.0f;
-            if (this.musicSource == null)
-            {
-                obj1 = this.musicSource;
-            }
-            else
-            {
-                this.musicSource.volume = 1.0f; return;
-            }
+            Mu_Log("OnStageStarted: MapController.runConfig is null");
+            return;
         }
-        throw new NullReferenceException();
+        MusicTrack track = MusicUtility.GetMusicTrackToPlay(runConfig);
+        this.PlayMusicTrack(track);
+        this.desiredVolume = 1f;
+        if (this.musicSource == null)
+        {
+            Mu_Log("OnStageStarted: musicSource is null on MusicController (scene reference not bound)");
+            return;
+        }
+        this.musicSource.volume = 1f;
     }
     // RVA: 0x359370 VA: 0x180359370
     public void OnSceneTransitionStart()
     {
-        if (this.zoneInfluences == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.zoneInfluences.Clear();
-        this.zoneMultiplier = 1.0f;
-        this.desiredVolumeMultiplier = 0.0f;
+        if (this.zoneInfluences != null) this.zoneInfluences.Clear();
+        else Mr_Log("OnSceneTransitionStart: zoneInfluences is null");
+        this.zoneMultiplier = 1f;
+        this.desiredVolumeMultiplier = 0f;
     }
     // RVA: 0x3598E0 VA: 0x1803598E0
     public void StopMusic()
@@ -458,707 +454,231 @@ public partial class MusicController : MonoBehaviour
     // RVA: 0x359780 VA: 0x180359780
     public void PlayStageMusic()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(MapController).TypeHandle);
-        RunConfig runConfig1 = MapController.runConfig;
-        RuntimeHelpers.RunClassConstructor(typeof(MusicUtility).TypeHandle);
-        MusicTrack musicTrack1 = MusicUtility.GetMusicTrackToPlay(runConfig1);
-        this.PlayMusicTrack(musicTrack1);
-        this.desiredVolume = 1.0f;
+        RunConfig runConfig = MapController.runConfig;
+        if (runConfig == null)
+        {
+            Mu_Log("PlayStageMusic: MapController.runConfig is null");
+            return;
+        }
+        MusicTrack track = MusicUtility.GetMusicTrackToPlay(runConfig);
+        this.PlayMusicTrack(track);
+        this.desiredVolume = 1f;
         if (this.musicSource == null)
         {
-            throw new NullReferenceException();
+            Mu_Log("PlayStageMusic: musicSource is null on MusicController (scene reference not bound)");
+            return;
         }
-        this.musicSource.volume = 1.0f; return;
+        this.musicSource.volume = 1f;
     }
     // RVA: 0x359540 VA: 0x180359540
     public void PlayMenuTrack()
     {
-        object obj1;
-        if (this.zoneInfluences == null)
-        {
-            obj1 = this.zoneInfluences;
-        }
-        else
-        {
-            this.zoneInfluences.Clear();
-            this.zoneMultiplier = 1.0f;
-            this.PlayMusicTrack(this.menuMusicTrack);
-            this.desiredVolume = 0.75f;
-            if (this.musicSource == null)
-            {
-                obj1 = this.musicSource;
-            }
-            else
-            {
-                this.musicSource.volume = 0.75f; return;
-            }
-        }
-        throw new NullReferenceException();
+        if (this.zoneInfluences != null) this.zoneInfluences.Clear();
+        else Mr_Log("PlayMenuTrack: zoneInfluences is null");
+        this.zoneMultiplier = 1f;
+        this.PlayMusicTrack(this.menuMusicTrack);
+        this.desiredVolume = 0.75f;
+        if (this.musicSource != null) this.musicSource.volume = 0.75f;
+        else Mr_Log("PlayMenuTrack: musicSource is null");
     }
     // RVA: 0x3595C0 VA: 0x1803595C0
     public void PlayMusicTrack(MusicTrack musicTrack)
     {
-        object obj8;
-        MusicTrack musicTrack1 = this.currentTrack;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (musicTrack1 != null)
+        if (this.currentTrack != null && this.currentTrack != musicTrack)
+            this.currentTrack.UnloadFromMemory();
+
+        if (this.currentTrack == musicTrack)
         {
-            goto L_180359778;
+            // Same track requested again: only restart when the volume was faded out.
+            if (float.IsNaN(this.desiredVolumeMultiplier)) return;
+            if (this.desiredVolumeMultiplier != 0f) return;
         }
-        L_18035966e:
-        MusicTrack musicTrack2 = this.currentTrack;
-        if (musicTrack2 == musicTrack)
-        {
-            goto L_18035977a;
-        }
-        L_18035969c:
+
         this.currentTrack = musicTrack;
-        if (musicTrack != null)
+        if (musicTrack == null)
         {
-            goto L_18035977c;
+            Mu_Log("PlayMusicTrack: musicTrack is null (GetMusicTrackToPlay returned no track)");
+            return;
         }
-        L_180359777:
-        throw new NullReferenceException();
-        L_18035977c:
         musicTrack.LoadToMemory();
-        AudioClip audioClip1 = musicTrack.intro;
-        bool flag3 = (audioClip1 != null);
+
         if (this.musicSource == null)
         {
-            throw new NullReferenceException();
+            Mu_Log("PlayMusicTrack: musicSource is null on MusicController (scene reference not bound)");
+            return;
         }
-        if (flag3)
+
+        if (musicTrack.intro != null)
         {
             this.musicSource.clip = musicTrack.intro;
-            if (this.musicSource == null)
-            {
-                throw new NullReferenceException();
-            }
             this.musicSource.loop = false;
             this.isPlayingIntro = true;
-            if (musicTrack.intro == null)
-            {
-                throw new NullReferenceException();
-            }
-            float real1 = musicTrack.intro.length;
-            this.introLength = real1;
+            this.introLength = musicTrack.intro.length;
         }
         else
         {
             this.musicSource.loop = true;
             this.isPlayingIntro = false;
-            if (this.musicSource == null)
-            {
-                throw new NullReferenceException();
-            }
             this.musicSource.clip = musicTrack.loop;
         }
-        if (this.musicSource == null)
-        {
-            throw new NullReferenceException();
-        }
         this.musicSource.Play();
-        this.desiredVolumeMultiplier = 1.0f;
-        return;
-        goto L_18035977b;
-        L_18035977a:
-        float real2 = this.desiredVolumeMultiplier;
-        if (float.IsNaN(real2))
-        {
-            return;
-        }
-        if (!(this.desiredVolumeMultiplier == 0f || float.IsNaN(this.desiredVolumeMultiplier)))
-        {
-            return;
-        }
-        goto L_18035969c;
-        L_18035977b:
-        goto L_180359779;
-        L_180359778:
-        MusicTrack musicTrack3 = this.currentTrack;
-        if (!(musicTrack3 != musicTrack))
-        {
-            goto L_18035966e;
-        }
-        if (this.currentTrack == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.currentTrack.UnloadFromMemory();
-        goto L_18035966e;
-        L_180359779: ;
+        this.desiredVolumeMultiplier = 1f;
     }
     // RVA: 0x359130 VA: 0x180359130
     public void OnMainMenu()
     {
-        object obj1;
-        this.currentDangerPitch = 1.0f;
-        if (this.zoneInfluences == null)
+        this.currentDangerPitch = 1f;
+        if (this.zoneInfluences != null) this.zoneInfluences.Clear();
+        else Mr_Log("OnMainMenu: zoneInfluences is null");
+        this.zoneMultiplier = 1f;
+        this.PlayMusicTrack(this.menuMusicTrack);
+        this.desiredVolume = 0.75f;
+        if (this.musicSource != null) this.musicSource.volume = 0.75f;
+        else Mr_Log("OnMainMenu: musicSource is null");
+        // Original dereferences DataManager.Instance.unsortedMusic directly.
+        DataManager dataManager = DataManager.Instance;
+        if (dataManager == null)
         {
-            obj1 = this.zoneInfluences;
+            Mr_Log("OnMainMenu: DataManager.Instance is null");
+            return;
         }
-        else
+        if (dataManager.unsortedMusic == null)
         {
-            this.zoneInfluences.Clear();
-            this.zoneMultiplier = 1.0f;
-            this.PlayMusicTrack(this.menuMusicTrack);
-            this.desiredVolume = 0.75f;
-            if (this.musicSource == null)
-            {
-                obj1 = this.musicSource;
-            }
-            else
-            {
-                this.musicSource.volume = 0.75f;
-                if (DataManager.Instance == null)
-                {
-                    var obj2 = DataManager.Instance;
-                }
-                else
-                {
-                    List<MusicTrack> list11 = DataManager.Instance.unsortedMusic;
-                    if (list11 != null)
-                    {
-                        List<MusicTrack>.Enumerator list12 = list11.GetEnumerator();
-                        List<MusicTrack>.Enumerator list13 = list12;
-                        ;
-                        long num1 = 0;
-                        object obj7 = null;
-                        try
-                        {
-                            while (true)
-                            {
-                                if (!(list13.MoveNext()))
-                                {
-                                    break;
-                                }
-                                MusicTrack musicTrack1 = this.menuMusicTrack;
-                                RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                                if (list13.Current != musicTrack1)
-                                {
-                                    if (list13.Current == null)
-                                    {
-                                        throw new NullReferenceException();
-                                    }
-                                    list13.Current.UnloadFromMemory();
-                                }
-                            }
-                        }
-                        catch (System.Exception __ex)
-                        {
-                            ;
-                            throw;
-                        }
-                        list13.Dispose();
-                        return;
-                    }
-                }
-            }
+            Mr_Log("OnMainMenu: DataManager.unsortedMusic is null");
+            return;
         }
-        throw new NullReferenceException();
-        L_1803592fc:
-        throw new NullReferenceException();
+        foreach (MusicTrack musicTrack in dataManager.unsortedMusic)
+        {
+            if (musicTrack == null) continue;
+            if (musicTrack != this.menuMusicTrack) musicTrack.UnloadFromMemory();
+        }
     }
     // RVA: 0x35A110 VA: 0x18035A110
     public void Update()
     {
-        MusicTrack musicTrack1;
         if (this.isPlayingIntro)
         {
-            goto L_18035a2df;
-        }
-        L_18035a1cc:
-        this.UpdateZoneInfluences();
-        float real1 = this.desiredVolumeMultiplier;
-        float real2 = this.volumeMultiplier;
-        float real3 = Time.deltaTime;
-        float real4 = (0f > real3 * 3.0f) == true ? 0f : ((real3 * 3.0f) > (1.0f)) == false ? real3 * 3.0f : 1.0f;
-        float real5 = (real1 - real2) * real4 + real2;
-        this.volumeMultiplier = real5;
-        if (this.musicSource != null)
-        {
-            goto L_18035a2e1;
-        }
-        var obj9 = this.musicSource;
-        L_18035a2de:
-        throw new NullReferenceException();
-        L_18035a2e1:
-        float real6 = real5 * this.desiredVolume * this.zoneMultiplier;
-        this.musicSource.volume = real5 * this.desiredVolume * this.zoneMultiplier;
-        this.UpdateDesiredLowpass();
-        if (this.lowpassFilter == null)
-        {
-            throw new NullReferenceException();
-        }
-        AudioLowPassFilter audioLowPassFilter1 = this.lowpassFilter;
-        float real7 = this.lowpassFilter.cutoffFrequency;
-        float real8 = this.desiredLowpass;
-        float real9 = Time.deltaTime;
-        float real10 = (0f > real9 * 8.0f) == true ? 0f : ((real9 * 8.0f) > (1.0f)) == false ? real9 * 8.0f : 1.0f;
-        audioLowPassFilter1.cutoffFrequency = (real8 - real7) * real10 + real7;
-        this.UpdatePitch(); return;
-        goto L_18035a2e0;
-        L_18035a2df:
-        if (this.musicSource == null)
-        {
-            throw new NullReferenceException();
-        }
-        float real11 = this.musicSource.time;
-        float real12 = this.introLength - 0.02f;
-        if ((real11 >= real12) != true)
-        {
+            // Original dereferences musicSource and currentTrack directly.
             if (this.musicSource == null)
             {
-                throw new NullReferenceException();
+                Mr_Log("Update: musicSource is null; intro skipped");
+                this.isPlayingIntro = false;
             }
-            if (this.musicSource.isPlaying)
+            else if (this.musicSource.time >= this.introLength - 0.02f || !this.musicSource.isPlaying)
             {
-                goto L_18035a1cc;
+                if (this.currentTrack == null)
+                {
+                    Mr_Log("Update: currentTrack is null; intro skipped");
+                    this.isPlayingIntro = false;
+                }
+                else
+                {
+                    this.musicSource.clip = this.currentTrack.loop;
+                    this.musicSource.loop = true;
+                    this.musicSource.Play();
+                    this.isPlayingIntro = false;
+                }
             }
         }
-        if (this.currentTrack == null)
+
+        this.UpdateZoneInfluences();
+        this.volumeMultiplier = Mathf.Lerp(this.volumeMultiplier, this.desiredVolumeMultiplier, Mathf.Clamp01(Time.deltaTime * 3f));
+        if (this.musicSource != null)
         {
-            throw new NullReferenceException();
+            this.musicSource.volume = this.volumeMultiplier * this.desiredVolume * this.zoneMultiplier;
         }
-        if (this.musicSource == null)
+        else
         {
-            throw new NullReferenceException();
+            Mr_Log("Update: musicSource is null");
         }
-        this.musicSource.clip = this.currentTrack.loop;
-        if (this.musicSource == null)
+        this.UpdateDesiredLowpass();
+        if (this.lowpassFilter != null)
         {
-            throw new NullReferenceException();
+            this.lowpassFilter.cutoffFrequency = Mathf.Lerp(this.lowpassFilter.cutoffFrequency, this.desiredLowpass, Mathf.Clamp01(Time.deltaTime * 8f));
         }
-        this.musicSource.loop = true;
-        if (this.musicSource == null)
+        else
         {
-            throw new NullReferenceException();
+            Mr_Log("Update: lowpassFilter is null");
         }
-        this.musicSource.Play();
-        this.isPlayingIntro = false;
-        goto L_18035a1cc;
-        L_18035a2e0: ;
+        this.UpdatePitch();
     }
     // RVA: 0x359C90 VA: 0x180359C90
     public void UpdatePitch()
     {
-        object obj4;
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (!(myPlayer1 == null))
+        MyPlayer myPlayer = MyPlayer.Instance;
+        if (myPlayer == null)
         {
-            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-            SaveManager saveManager1 = SaveManager.__field_Instance;
-            if (saveManager1 != null)
+            this.Mr_ResetPitchToDefault();
+            return;
+        }
+
+        // Original dereferences SaveManager.Instance.config.cfVisualsSettings directly.
+        SaveManager saveManager = SaveManager.Instance;
+        if (saveManager != null && saveManager.config != null && saveManager.config.cfVisualsSettings != null &&
+            saveManager.config.cfVisualsSettings.low_hp_effects != 0)
+        {
+            if (myPlayer.playerEffects != null)
             {
-                if (saveManager1.config == null)
+                float dangerRatio = myPlayer.playerEffects.GetDangerRatioMusic();
+                if (dangerRatio > 0.01f)
                 {
-                    var obj6 = saveManager1.config;
+                    float targetPitch = (1f - dangerRatio * 0.25f) * this.defaultPitch;
+                    this.currentDangerPitch = Mathf.Lerp(this.currentDangerPitch, targetPitch, Mathf.Clamp01(Time.deltaTime * 0.5f));
+                }
+                else if (this.currentDangerPitch >= 0.99f)
+                {
+                    this.currentDangerPitch = 1f;
                 }
                 else
                 {
-                    CFVisualsSettings cfVisualsSettings1 = saveManager1.config.cfVisualsSettings;
-                    if (cfVisualsSettings1 != null)
-                    {
-                        if (saveManager1.config.cfVisualsSettings.low_hp_effects != 0)
-                        {
-                            MyPlayer myPlayer2 = MyPlayer.Instance;
-                            if (myPlayer2 != null)
-                            {
-                                if (myPlayer2.playerEffects == null)
-                                {
-                                    obj4 = myPlayer2.playerEffects;
-                                }
-                                else
-                                {
-                                    float real7;
-                                    float real9;
-                                    float real10;
-                                    float real12;
-                                    float real3 = myPlayer2.playerEffects.GetDangerRatioMusic();
-                                    if ((real3 > 0.01f) == true)
-                                    {
-                                        float real4 = (1.0f - real3 * 0.25f) * this.defaultPitch;
-                                        float real5 = this.currentDangerPitch;
-                                        float real6 = Time.deltaTime;
-                                        float real11;
-                                        if ((0f > real6 * 0.5f) == true)
-                                        {
-                                            real7 = real4;
-                                            real9 = 0f;
-                                            real10 = real4;
-                                            real11 = real5;
-                                        }
-                                        else if (((real6 * 0.5f) > (1.0f)) == false)
-                                        {
-                                            real9 = real6 * 0.5f;
-                                            real10 = real4;
-                                            real11 = real5;
-                                        }
-                                        else
-                                        {
-                                            real9 = 1.0f;
-                                            real10 = real4;
-                                            real11 = real5;
-                                        }
-                                        real12 = (real10 - real11) * real9 + real11;
-                                    }
-                                    else if ((this.currentDangerPitch >= 0.99f) == true)
-                                    {
-                                        real12 = 1.0f;
-                                        float real13 = this.currentDangerPitch;
-                                    }
-                                    else
-                                    {
-                                        float real14 = this.currentDangerPitch;
-                                        float real15 = Time.deltaTime;
-                                        if ((0f > real15 + real15) == true)
-                                        {
-                                            real7 = 1.0f;
-                                            real9 = 0f;
-                                            real10 = real7;
-                                            real12 = (real7 - real14) * real9 + real14;
-                                        }
-                                        else if (((real15 + real15) > (1.0f)) == false)
-                                        {
-                                            real9 = real15 + real15;
-                                            real10 = 1.0f;
-                                            real12 = (real10 - real14) * real9 + real14;
-                                        }
-                                        else
-                                        {
-                                            real9 = 1.0f;
-                                            real10 = 1.0f;
-                                            real12 = (real10 - real14) * real9 + real14;
-                                        }
-                                    }
-                                    this.currentDangerPitch = real12;
-                                    if (this.musicSource == null)
-                                    {
-                                        obj4 = this.musicSource;
-                                    }
-                                    else
-                                    {
-                                        this.musicSource.pitch = this.currentDangerPitch; return;
-                                    }
-                                }
-                            }
-                        }
-                        else if (this.musicSource == null)
-                        {
-                            obj4 = this.musicSource;
-                        }
-                        else
-                        {
-                            float real2 = this.musicSource.pitch;
-                            if (!(float.IsNaN(real2) || float.IsNaN(this.defaultPitch)))
-                            {
-                                if (real2 == this.defaultPitch || float.IsNaN(real2) || float.IsNaN(this.defaultPitch))
-                                {
-                                    return;
-                                }
-                            }
-                            if (this.musicSource == null)
-                            {
-                                obj4 = this.musicSource;
-                            }
-                            else
-                            {
-                                this.musicSource.pitch = this.defaultPitch; return;
-                            }
-                        }
-                    }
+                    this.currentDangerPitch = Mathf.Lerp(this.currentDangerPitch, 1f, Mathf.Clamp01(Time.deltaTime + Time.deltaTime));
                 }
+                if (this.musicSource != null) this.musicSource.pitch = this.currentDangerPitch;
+                else Mr_Log("UpdatePitch: musicSource is null");
+                return;
             }
+            // Original NREs here; fall back to the default pitch instead.
+            Mr_Log("UpdatePitch: MyPlayer.playerEffects is null");
         }
-        else if (this.musicSource == null)
-        {
-            obj4 = this.musicSource;
-        }
-        else
-        {
-            float real1 = this.musicSource.pitch;
-            if (!(float.IsNaN(real1) || float.IsNaN(this.defaultPitch)))
-            {
-                if (real1 == this.defaultPitch || float.IsNaN(real1) || float.IsNaN(this.defaultPitch))
-                {
-                    return;
-                }
-            }
-            if (this.musicSource == null)
-            {
-                obj4 = this.musicSource;
-            }
-            else
-            {
-                this.musicSource.pitch = this.defaultPitch; return;
-            }
-        }
-        throw new NullReferenceException();
+        this.Mr_ResetPitchToDefault();
     }
     // RVA: 0x3598F0 VA: 0x1803598F0
     public void UpdateDesiredLowpass()
     {
-        object obj7;
-        float real1 = Time.time;
-        if ((this.nextCheckTime > real1) == true)
+        if (this.nextCheckTime > Time.time) return;
+        this.desiredLowpass = 22000f;
+        this.nextCheckTime = Time.time + this.checkCooldown;
+        if (MyTime.paused) this.desiredLowpass = (float)this.lowpassLow;
+
+        MapData currentMap = MapController.currentMap;
+        if (currentMap != null && currentMap.eMap == EMap.Graveyard)
         {
-            float real2 = this.nextCheckTime;
+            // Original checks RsgController.Instance != null, then dereferences roomBoss.
+            RsgController rsgController = RsgController.Instance;
+            if (rsgController != null && rsgController.roomBoss != null && rsgController.roomBoss.isBossDefeated)
+            {
+                // Original dereferences GameManager.Instance directly.
+                if (GameManager.Instance != null && !GameManager.Instance.IsFinalSwarm())
+                    this.desiredLowpass = (float)this.lowpassLow;
+                else if (GameManager.Instance == null)
+                    Mr_Log("UpdateDesiredLowpass: GameManager.Instance is null");
+            }
+        }
+
+        if (!MapController.isFinalBossStage) return;
+        if (this.finalFightController == null)
+        {
+            this.finalFightController = UnityEngine.Object.FindAnyObjectByType<FinalFightController>();
             return;
         }
-        float real3 = Time.time;
-        this.desiredLowpass = 22000.0f;
-        this.nextCheckTime = real3 + this.checkCooldown;
-        RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-        if (MyTime.paused)
+        if (!this.finalFightController.isBossDefeated) return;
+        if (GameManager.Instance == null)
         {
-            float real4 = (float)(this.lowpassLow);
-            this.desiredLowpass = real4;
+            Mr_Log("UpdateDesiredLowpass: GameManager.Instance is null");
+            return;
         }
-        RuntimeHelpers.RunClassConstructor(typeof(MapController).TypeHandle);
-        MapData mapData1 = MapController.__field_currentMap;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (!(mapData1 != null))
-        {
-            if (!MapController.isFinalBossStage)
-            {
-                return;
-            }
-            FinalFightController finalFightController1 = this.finalFightController;
-            if (finalFightController1 == null)
-            {
-                FinalFightController finalFightController2 = UnityEngine.Object.FindAnyObjectByType<FinalFightController>();
-                this.finalFightController = finalFightController2;
-                return;
-            }
-            FinalFightController finalFightController3 = this.finalFightController;
-            if (finalFightController3 != null)
-            {
-                if (!(finalFightController3.isBossDefeated))
-                {
-                    return;
-                }
-                if (GameManager.Instance == null)
-                {
-                    obj7 = GameManager.Instance;
-                }
-                else
-                {
-                    if (GameManager.Instance.IsFinalSwarm())
-                    {
-                        return;
-                    }
-                    this.desiredLowpass = (float)(this.lowpassLow);
-                    return;
-                }
-            }
-        }
-        else
-        {
-            MapData mapData2 = MapController.__field_currentMap;
-            if (mapData2 != null)
-            {
-                if ((MapController.__field_currentMap).eMap != EMap.Graveyard)
-                {
-                    if (!MapController.isFinalBossStage)
-                    {
-                        return;
-                    }
-                    var obj9 = this.finalFightController;
-                    if (obj9 == null)
-                    {
-                        FinalFightController finalFightController4 = UnityEngine.Object.FindAnyObjectByType<FinalFightController>();
-                        this.finalFightController = finalFightController4;
-                        return;
-                    }
-                    FinalFightController finalFightController5 = this.finalFightController;
-                    if (finalFightController5 != null)
-                    {
-                        if (!(finalFightController5.isBossDefeated))
-                        {
-                            return;
-                        }
-                        if (GameManager.Instance == null)
-                        {
-                            obj7 = GameManager.Instance;
-                        }
-                        else
-                        {
-                            if (GameManager.Instance.IsFinalSwarm())
-                            {
-                                return;
-                            }
-                            this.desiredLowpass = (float)(this.lowpassLow);
-                            return;
-                        }
-                    }
-                }
-                else
-                {
-                    RuntimeHelpers.RunClassConstructor(typeof(RsgController).TypeHandle);
-                    RsgController rsgController1 = RsgController.Instance;
-                    if (!(rsgController1 != null))
-                    {
-                        if (!MapController.isFinalBossStage)
-                        {
-                            return;
-                        }
-                        var obj13 = this.finalFightController;
-                        if (obj13 == null)
-                        {
-                            FinalFightController finalFightController6 = UnityEngine.Object.FindAnyObjectByType<FinalFightController>();
-                            this.finalFightController = finalFightController6;
-                            return;
-                        }
-                        FinalFightController finalFightController7 = this.finalFightController;
-                        if (finalFightController7 != null)
-                        {
-                            if (!(finalFightController7.isBossDefeated))
-                            {
-                                return;
-                            }
-                            if (GameManager.Instance == null)
-                            {
-                                obj7 = GameManager.Instance;
-                            }
-                            else
-                            {
-                                if (GameManager.Instance.IsFinalSwarm())
-                                {
-                                    return;
-                                }
-                                this.desiredLowpass = (float)(this.lowpassLow);
-                                return;
-                            }
-                        }
-                    }
-                    else if (RsgController.Instance == null)
-                    {
-                        var obj16 = RsgController.Instance;
-                    }
-                    else
-                    {
-                        GraveyardBossRoom graveyardBossRoom1 = RsgController.Instance.roomBoss;
-                        if (graveyardBossRoom1 != null)
-                        {
-                            if (!RsgController.Instance.roomBoss.isBossDefeated)
-                            {
-                                if (!MapController.isFinalBossStage)
-                                {
-                                    return;
-                                }
-                                var obj18 = this.finalFightController;
-                                if (obj18 == null)
-                                {
-                                    FinalFightController finalFightController8 = UnityEngine.Object.FindAnyObjectByType<FinalFightController>();
-                                    this.finalFightController = finalFightController8;
-                                    return;
-                                }
-                                FinalFightController finalFightController9 = this.finalFightController;
-                                if (finalFightController9 != null)
-                                {
-                                    if (!(finalFightController9.isBossDefeated))
-                                    {
-                                        return;
-                                    }
-                                    if (GameManager.Instance == null)
-                                    {
-                                        obj7 = GameManager.Instance;
-                                    }
-                                    else
-                                    {
-                                        if (GameManager.Instance.IsFinalSwarm())
-                                        {
-                                            return;
-                                        }
-                                        this.desiredLowpass = (float)(this.lowpassLow);
-                                        return;
-                                    }
-                                }
-                            }
-                            else if (GameManager.Instance == null)
-                            {
-                                obj7 = GameManager.Instance;
-                            }
-                            else if (GameManager.Instance.IsFinalSwarm())
-                            {
-                                if (!MapController.isFinalBossStage)
-                                {
-                                    return;
-                                }
-                                var obj21 = this.finalFightController;
-                                if (obj21 == null)
-                                {
-                                    FinalFightController finalFightController10 = UnityEngine.Object.FindAnyObjectByType<FinalFightController>();
-                                    this.finalFightController = finalFightController10;
-                                    return;
-                                }
-                                FinalFightController finalFightController11 = this.finalFightController;
-                                if (finalFightController11 != null)
-                                {
-                                    if (!(finalFightController11.isBossDefeated))
-                                    {
-                                        return;
-                                    }
-                                    if (GameManager.Instance == null)
-                                    {
-                                        obj7 = GameManager.Instance;
-                                    }
-                                    else
-                                    {
-                                        if (GameManager.Instance.IsFinalSwarm())
-                                        {
-                                            return;
-                                        }
-                                        this.desiredLowpass = (float)(this.lowpassLow);
-                                        return;
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                float real5 = (float)(this.lowpassLow);
-                                this.desiredLowpass = real5;
-                                if (!MapController.isFinalBossStage)
-                                {
-                                    return;
-                                }
-                                var obj24 = this.finalFightController;
-                                if (obj24 == null)
-                                {
-                                    FinalFightController finalFightController12 = UnityEngine.Object.FindAnyObjectByType<FinalFightController>();
-                                    this.finalFightController = finalFightController12;
-                                    return;
-                                }
-                                FinalFightController finalFightController13 = this.finalFightController;
-                                if (finalFightController13 != null)
-                                {
-                                    if (!(finalFightController13.isBossDefeated))
-                                    {
-                                        return;
-                                    }
-                                    if (GameManager.Instance == null)
-                                    {
-                                        obj7 = GameManager.Instance;
-                                    }
-                                    else
-                                    {
-                                        if (GameManager.Instance.IsFinalSwarm())
-                                        {
-                                            return;
-                                        }
-                                        this.desiredLowpass = (float)(this.lowpassLow);
-                                        return;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        throw new NullReferenceException();
+        if (GameManager.Instance.IsFinalSwarm()) return;
+        this.desiredLowpass = (float)this.lowpassLow;
     }
     // RVA: 0x3321E0 VA: 0x1803321E0
     public void OnSettingUpdated(string name, object oldValue, object newValue)
@@ -1168,87 +688,42 @@ public partial class MusicController : MonoBehaviour
     public void SetMusicVolume(float volume)
     {
         this.desiredVolume = volume;
-        if (this.musicSource == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.musicSource.volume = volume; return;
+        if (this.musicSource != null) this.musicSource.volume = volume;
+        else Mr_Log("SetMusicVolume: musicSource is null");
     }
     // RVA: 0x359840 VA: 0x180359840
     public void RegisterZoneInfluence(MusicPauseZone zone, float influence)
     {
         if (this.zoneInfluences == null)
         {
-            throw new NullReferenceException();
+            Mr_Log("RegisterZoneInfluence: zoneInfluences is null");
+            return;
         }
-        this.zoneInfluences[zone] = influence; return;
+        this.zoneInfluences[zone] = influence;
     }
     // RVA: 0x359F10 VA: 0x180359F10
     public void UpdateZoneInfluences()
     {
-        float real1 = this.zoneMultiplier;
-        float real2 = Time.deltaTime;
-        float real3 = (0f > real2) == true ? 0f : ((real2) > (1.0f)) == false ? real2 : 1.0f;
-        float real4 = (1.0f - real1) * real3 + real1;
-        this.zoneMultiplier = real4;
+        this.zoneMultiplier = Mathf.Lerp(this.zoneMultiplier, 1f, Mathf.Clamp01(Time.deltaTime));
         if (this.zoneInfluences == null)
         {
-            Dictionary<MusicPauseZone, float> dictionary21 = this.zoneInfluences;
+            Mr_Log("UpdateZoneInfluences: zoneInfluences is null");
+            return;
         }
-        else
+        foreach (float influence in this.zoneInfluences.Values)
         {
-            Dictionary<MusicPauseZone, float>.ValueCollection dictionary22 = this.zoneInfluences.Values;
-            if (dictionary22 != null)
+            if (this.zoneMultiplier > influence)
             {
-                Dictionary<MusicPauseZone, float>.ValueCollection.Enumerator dictionary23 = dictionary22.GetEnumerator();
-                Dictionary<MusicPauseZone, float>.ValueCollection.Enumerator dictionary24 = dictionary23;
-                ;
-                long num1 = 0;
-                object obj17 = null;
-                try
-                {
-                    float real6 = 7.0f;
-                    float real7 = 1.0f;
-                    float real8 = 0f;
-                    while (true)
-                    {
-                        if (!(dictionary24.MoveNext()))
-                        {
-                            break;
-                        }
-                        if ((this.zoneMultiplier > dictionary24.Current) == false)
-                        {
-                            var obj18 = this.zoneMultiplier;
-                        }
-                        else
-                        {
-                            float real9 = this.zoneMultiplier;
-                            float real10 = Time.deltaTime;
-                            float real11 = (real8 > real10 * real6) == true ? real8 : (real10 * real6 > real7) == false ? real10 * real6 : real7;
-                            this.zoneMultiplier = (dictionary24.Current - real9) * real11 + real9;
-                        }
-                    }
-                }
-                catch (System.Exception __ex)
-                {
-                    ;
-                    throw;
-                }
-                dictionary24.Dispose();
-                return;
+                this.zoneMultiplier = Mathf.Lerp(this.zoneMultiplier, influence, Mathf.Clamp01(Time.deltaTime * 7f));
             }
         }
-        throw new NullReferenceException();
     }
     // RVA: 0x359320 VA: 0x180359320
     public void OnPlayerDied()
     {
-        AudioSource audioSource1 = (((Component)this)).GetComponent<AudioSource>();
-        if (audioSource1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        audioSource1.Stop(); return;
+        AudioSource audioSource = this.GetComponent<AudioSource>();
+        if (audioSource != null) audioSource.Stop();
+        else Mr_Log("OnPlayerDied: no AudioSource on MusicController");
     }
     // RVA: 0x3588C0 VA: 0x1803588C0
     public void OnChestOpening()

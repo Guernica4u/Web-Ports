@@ -1,3 +1,4 @@
+
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4896
 
@@ -22,116 +23,13 @@ public partial class EffectPlayer : MonoBehaviour
     // RVA: 0x517A00 VA: 0x180517A00
     public void OnEnable()
     {
-        unsafe
-        {
-            if (!(this.playOnEnable))
-            {
-                return;
-            }
-            RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-            if ((this.nextPlayTime > MyTime.time) == true)
-            {
-                float real1 = this.nextPlayTime;
-                return;
-            }
-            float real2 = MyTime.time + this.psMinInterval;
-            this.nextPlayTime = real2;
-            if (this.ps != null)
-            {
-                goto L_180517b53;
-            }
-            var obj3 = this.ps;
-            L_180517b52:
-            throw new NullReferenceException();
-            L_180517b53:
-            this.ps.Play();
-            AudioSpamFilter audioSpamFilter1 = this.audioSpamFilter;
-            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-            if (audioSpamFilter1 != null)
-            {
-                if (this.audioSpamFilter == null)
-                {
-                    throw new NullReferenceException();
-                }
-                this.audioSpamFilter.OnEnable();
-            }
-            else
-            {
-                RandomSfx randomSfx1 = this.randomSfx;
-                if (randomSfx1 != null)
-                {
-                    if (this.randomSfx == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    this.randomSfx.Play(0f, 1.0f);
-                }
-            }
-            if (this.A_Played == null)
-            {
-                Action action1 = this.A_Played;
-            }
-            else
-            {
-                this.A_Played.Invoke();
-            }
-            return;
-        }
+        if (!this.playOnEnable) return;
+        this.Ir_Play();
     }
     // RVA: 0x517CA0 VA: 0x180517CA0
     public void Play()
     {
-        unsafe
-        {
-            RuntimeHelpers.RunClassConstructor(typeof(MyTime).TypeHandle);
-            if ((this.nextPlayTime > MyTime.time) == true)
-            {
-                float real1 = this.nextPlayTime;
-                return;
-            }
-            float real2 = MyTime.time + this.psMinInterval;
-            this.nextPlayTime = real2;
-            if (this.ps != null)
-            {
-                goto L_180517de9;
-            }
-            var obj3 = this.ps;
-            L_180517de8:
-            throw new NullReferenceException();
-            L_180517de9:
-            this.ps.Play();
-            AudioSpamFilter audioSpamFilter1 = this.audioSpamFilter;
-            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-            if (audioSpamFilter1 != null)
-            {
-                if (this.audioSpamFilter == null)
-                {
-                    throw new NullReferenceException();
-                }
-                this.audioSpamFilter.OnEnable();
-            }
-            else
-            {
-                RandomSfx randomSfx1 = this.randomSfx;
-                if (randomSfx1 != null)
-                {
-                    if (this.randomSfx == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    this.randomSfx.Play(0f, 1.0f);
-                }
-            }
-            if (this.A_Played == null)
-            {
-                Action action1 = this.A_Played;
-            }
-            else
-            {
-                this.A_Played.Invoke();
-            }
-            return;
-        }
+        this.Ir_Play();
     }
     // RVA: 0x517B60 VA: 0x180517B60
     public void OnValidate()

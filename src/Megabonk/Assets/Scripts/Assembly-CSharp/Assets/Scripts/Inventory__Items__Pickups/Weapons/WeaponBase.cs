@@ -13,17 +13,9 @@ using Assets.Scripts.UI.InGame.Rewards;
 using Assets.Scripts._Data;
 using Assets.Scripts._Data.Tomes;
 using Utility;
-using System.Collections;
-using UnityEngine.EventSystems;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.PostProcessing;
-using UnityEngine.UI;
-using Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations;
-using Assets.Scripts.Saves___Serialization.Progression;
-using Assets.Scripts.Saves___Serialization.Progression.Challenges;
-using Assets.Scripts.Settings___Saves.SaveFiles;
-using Assets.Scripts.UI;
-using Assets.Scripts._Data.MapsAndStages;
+using Assets.Scripts.Inventory.Stats;
+using Assets.Scripts.Inventory__Items__Pickups.Weapons.Projectiles;
+using Assets.Scripts.Objects.Pooling;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5554
 
@@ -119,10 +111,19 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
         // RVA: 0x431F60 VA: 0x180431F60
         public void Upgrade(List<StatModifier> upgradeOffer)
         {
+            if (upgradeOffer != null && upgradeOffer.Count > 0)
+            {
+                this.upgrades.Add(upgradeOffer);
+            }
             this.level += 1;
-            if (upgradeOffer == null || upgradeOffer.Count == 0) return;
-            this.upgrades.Add(upgradeOffer);
-            foreach (StatModifier m in upgradeOffer) this.UpdateStat(m.stat);
+            if (upgradeOffer == null)
+            {
+                return;
+            }
+            foreach (StatModifier statModifier in upgradeOffer)
+            {
+                this.UpdateStat(statModifier.stat);
+            }
         }
         // RVA: 0x431840 VA: 0x180431840
         public void UpdateStat(EStat stat)

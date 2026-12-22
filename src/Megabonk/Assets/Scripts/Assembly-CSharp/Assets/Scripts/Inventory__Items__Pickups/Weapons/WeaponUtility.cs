@@ -733,88 +733,12 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
         // RVA: 0x4353C0 VA: 0x1804353C0
         public static float GetDamageProjectile(ProjectileBase projectile)
         {
-            if (projectile != null)
+            float num = projectile.weaponBase.weaponStats[EStat.DamageMultiplier] * PlayerStats.GetStat(EStat.DamageMultiplier);
+            for (int i = 0; i < projectile.bounces; i++)
             {
-                WeaponBase weaponBase1;
-                if (projectile.weaponBase == null)
-                {
-                    weaponBase1 = projectile.weaponBase;
-                }
-                else
-                {
-                    int num1 = projectile.bounces;
-                    Dictionary<EStat, float> dictionary21 = projectile.weaponBase.weaponStats;
-                    if (dictionary21 == null)
-                    {
-                        weaponBase1 = projectile.weaponBase;
-                    }
-                    else
-                    {
-                        int num2;
-                        float real3;
-                        float real11;
-                        float real7;
-                        WeaponBase weaponBase2 = projectile.weaponBase;
-                        float real1 = dictionary21[((global::Assets.Scripts.Menu.Shop.EStat)((int)(12)))];
-                        float real2 = PlayerStats.GetStat(EStat.DamageMultiplier);
-                        if (num1 < 8)
-                        {
-                            num2 = 0;
-                            real3 = real2 * real1;
-                            real11 = 1.0f;
-                        }
-                        else
-                        {
-                            int num3 = 0;
-                            float real4 = real2 * real1;
-                            float real5 = 1.0f;
-                            while (true)
-                            {
-                                float real6;
-                                if ((real4 > real5) == true)
-                                {
-                                    real6 = real4;
-                                }
-                                else
-                                {
-                                    real6 = (real5 > real5) == true ? real5 : (real5 > real5) == true ? real5 : (real5 > real5) == true ? real5 : (real5 > real5) == true ? real5 : (real5 > real5) == true ? real5 : (real5 > real5) == true ? real5 : real5;
-                                }
-                                if (!(num3 + 8 < (num1 - 0x7)))
-                                {
-                                    num2 = num3 + 8;
-                                    real3 = real6;
-                                    real11 = real5;
-                                    break;
-                                }
-                                num3 += 8;
-                                real4 = real6;
-                            }
-                        }
-                        if (num2 >= num1)
-                        {
-                            real7 = real3;
-                        }
-                        else
-                        {
-                            int num4 = num2;
-                            float real8 = real3;
-                            while (true)
-                            {
-                                float real10 = (real8 > real11) == true ? real8 : real11;
-                                if (!(num4 + 1 < num1))
-                                {
-                                    real7 = real10;
-                                    break;
-                                }
-                                num4 += 1;
-                                real8 = real10;
-                            }
-                        }
-                        return real7;
-                    }
-                }
+                num = Mathf.Max(num, 1f);
             }
-            throw new NullReferenceException();
+            return num;
         }
         // RVA: 0x435D30 VA: 0x180435D30
         public static float GetWeaponRange(WeaponBase weaponBase)

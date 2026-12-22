@@ -25,24 +25,6 @@ using Assets.Scripts.Utility;
 using Assets.Scripts._Data.Tomes;
 using Utility;
 
-namespace Assets.Scripts.Inventory__Items__Pickups
-{
-    public static partial class RunUnlockables
-    {
-    }
-
-    public partial class TomeInventory
-    {
-
-        private bool AllMaxed()
-        {
-            foreach (ETome tome in this.tomeLevels.Keys)
-                if (!this.IsMaxLevel(tome)) return false;
-            return true;
-        }
-    }
-}
-
 namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
 {
     public partial class WeaponInventory
@@ -62,11 +44,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
     {
     }
 
-    // The original walks live lists; index loops / copies keep that safe when an item changes the inventory.
-    public partial class ItemInventory
-    {
-    }
-
     public static partial class ItemFactory
     {
     }
@@ -74,10 +51,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Items
 
 namespace Assets.Scripts.Inventory__Items__Pickups.Stats
 {
-    public partial class PlayerStatusEffects
-    {
-    }
-
     public static partial class StatUtility
     {
         private static bool IsPercentStat(EStat stat)

@@ -1,3 +1,6 @@
+using Assets.Scripts.Saves___Serialization.Progression.Stats;
+using Assets.Scripts.UI.Localization;
+using Assets.Scripts.Utility;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4981
 
@@ -532,206 +535,41 @@ public partial class DeathScreen : MonoBehaviour
         // RVA: 0x5454D0 VA: 0x1805454D0 Slot: 6
         bool IEnumerator.MoveNext()
         {
-            object obj5;
-            object obj9;
-            int num1 = this.__1__state;
-            if (num1 == 0)
+            int state = this.__1__state;
+            if (state == 0)
             {
                 this.__1__state = -1;
-                if (this.__4__this == null)
-                {
-                    obj5 = this.__4__this;
-                }
-                else
-                {
-                    DeathScreenBlocksUI deathScreenBlocksUi1 = (this.__4__this).blocksUi;
-                    if (deathScreenBlocksUi1 == null)
-                    {
-                        obj5 = this.__4__this;
-                    }
-                    else
-                    {
-                        deathScreenBlocksUi1.transitionTime = 2.0f;
-                        deathScreenBlocksUi1.started = true;
-                        DeathScreen deathScreen1 = this.__4__this;
-                        GameObject gameObject1 = deathScreenBlocksUi1.gameObject;
-                        if (gameObject1 != null)
-                        {
-                            gameObject1.SetActive(true);
-                            if (deathScreenBlocksUi1.material == null)
-                            {
-                                obj9 = deathScreenBlocksUi1.material;
-                            }
-                            else
-                            {
-                                deathScreenBlocksUi1.material.SetFloat("_Progress", 0f);
-                                if (deathScreenBlocksUi1.audio == null)
-                                {
-                                    obj9 = deathScreenBlocksUi1.audio;
-                                }
-                                else
-                                {
-                                    deathScreenBlocksUi1.audio.Play();
-                                    if (deathScreen1.playerOnlyRender == null)
-                                    {
-                                        obj9 = deathScreen1.playerOnlyRender;
-                                    }
-                                    else
-                                    {
-                                        GameObject gameObject2 = deathScreen1.playerOnlyRender.gameObject;
-                                        if (gameObject2 != null)
-                                        {
-                                            PlayerCamera playerCamera1;
-                                            gameObject2.SetActive(true);
-                                            if (PlayerCamera.Instance == null)
-                                            {
-                                                playerCamera1 = PlayerCamera.Instance;
-                                            }
-                                            else if (deathScreen1.playerOnlyRender == null)
-                                            {
-                                                obj9 = deathScreen1.playerOnlyRender;
-                                                playerCamera1 = PlayerCamera.Instance;
-                                            }
-                                            else
-                                            {
-                                                deathScreen1.playerOnlyRender.texture = PlayerCamera.Instance.deathRenderTexture;
-                                                WaitForSeconds waitForSeconds1 = new WaitForSeconds(2.0f);
-                                                this.__2__current = waitForSeconds1;
-                                                this.__1__state = 1;
-                                                return true;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                DeathScreenBlocksUI blocksUi = this.__4__this.blocksUi;
+                blocksUi.transitionTime = 2f;
+                blocksUi.started = true;
+                blocksUi.gameObject.SetActive(true);
+                blocksUi.material.SetFloat("_Progress", 0f);
+                blocksUi.audio.Play();
+                this.__4__this.playerOnlyRender.gameObject.SetActive(true);
+                this.__4__this.playerOnlyRender.texture = PlayerCamera.Instance.deathRenderTexture;
+                this.__2__current = new WaitForSeconds(2f);
+                this.__1__state = 1;
+                return true;
             }
-            else if (num1 == 1)
+            if (state == 1)
             {
                 this.__1__state = -1;
-                if (this.__4__this == null)
-                {
-                    obj5 = this.__4__this;
-                }
-                else
-                {
-                    DeathScreenBlocksUI deathScreenBlocksUi2 = (this.__4__this).blocksUi;
-                    if (deathScreenBlocksUi2 == null)
-                    {
-                        obj5 = this.__4__this;
-                    }
-                    else
-                    {
-                        DeathScreen deathScreen2 = this.__4__this;
-                        GameObject gameObject3 = deathScreenBlocksUi2.gameObject;
-                        if (gameObject3 != null)
-                        {
-                            gameObject3.SetActive(false);
-                            if (deathScreen2.deadUiWindow == null)
-                            {
-                                obj9 = deathScreen2.deadUiWindow;
-                            }
-                            else
-                            {
-                                deathScreen2.deadUiWindow.SetActive(true);
-                                if (deathScreen2.background == null)
-                                {
-                                    obj9 = deathScreen2.background;
-                                }
-                                else
-                                {
-                                    deathScreen2.background.SetActive(true);
-                                    if (deathScreen2.canvasGroup == null)
-                                    {
-                                        obj9 = deathScreen2.canvasGroup;
-                                    }
-                                    else
-                                    {
-                                        GameObject gameObject4 = deathScreen2.canvasGroup.gameObject;
-                                        if (gameObject4 != null)
-                                        {
-                                            gameObject4.SetActive(true);
-                                            if (deathScreen2.canvasGroup == null)
-                                            {
-                                                obj9 = deathScreen2.canvasGroup;
-                                            }
-                                            else
-                                            {
-                                                Transform transform1 = deathScreen2.canvasGroup.transform;
-                                                if (transform1 != null)
-                                                {
-                                                    Vector3 vector31 = Vector3.zero;
-                                                    float real1 = vector31.z;
-                                                    float real2 = Vector3.zero.x;
-                                                    float real3 = Vector3.zero.y;
-                                                    Vector3 vector32 = Vector3.zero;
-                                                    transform1.localScale = new Vector3 { x = real2, y = real3, z = real1 };
-                                                    WaitForSeconds waitForSeconds2 = new WaitForSeconds(1.2f);
-                                                    this.__2__current = waitForSeconds2;
-                                                    this.__1__state = 2;
-                                                    return true;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                this.__4__this.blocksUi.gameObject.SetActive(false);
+                this.__4__this.deadUiWindow.SetActive(true);
+                this.__4__this.background.SetActive(true);
+                this.__4__this.canvasGroup.gameObject.SetActive(true);
+                this.__4__this.canvasGroup.transform.localScale = Vector3.zero;
+                this.__2__current = new WaitForSeconds(1.2f);
+                this.__1__state = 2;
+                return true;
             }
-            else
-            {
-                if (num1 != 2)
-                {
-                    var obj22 = this.__4__this;
-                    return false;
-                }
-                this.__1__state = -1;
-                if (this.__4__this == null)
-                {
-                    obj5 = this.__4__this;
-                }
-                else
-                {
-                    UiAnimation uiAnimation1 = (this.__4__this).b_continue;
-                    if (uiAnimation1 == null)
-                    {
-                        obj5 = this.__4__this;
-                    }
-                    else
-                    {
-                        DeathScreen deathScreen3 = this.__4__this;
-                        GameObject gameObject5 = uiAnimation1.gameObject;
-                        if (gameObject5 != null)
-                        {
-                            gameObject5.SetActive(true);
-                            if (deathScreen3.b_continue == null)
-                            {
-                                obj9 = deathScreen3.b_continue;
-                            }
-                            else
-                            {
-                                deathScreen3.b_continue.ScaleIn(2.0f, EEasing.OutCirc);
-                                if (deathScreen3.b_continue == null)
-                                {
-                                    obj9 = deathScreen3.b_continue;
-                                }
-                                else
-                                {
-                                    MyButton myButton1 = deathScreen3.b_continue.GetComponent<MyButton>();
-                                    RuntimeHelpers.RunClassConstructor(typeof(ButtonManager).TypeHandle);
-                                    ButtonManager.ForceHoverButton(myButton1);
-                                    return false;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            throw new NullReferenceException();
+            if (state != 2) return false;
+
+            this.__1__state = -1;
+            this.__4__this.b_continue.gameObject.SetActive(true);
+            this.__4__this.b_continue.ScaleIn(2f, EEasing.OutCirc);
+            ButtonManager.ForceHoverButton(this.__4__this.b_continue.GetComponent<MyButton>());
+            return false;
         }
         // RVA: 0x545880 VA: 0x180545880 Slot: 8
         void IEnumerator.Reset()

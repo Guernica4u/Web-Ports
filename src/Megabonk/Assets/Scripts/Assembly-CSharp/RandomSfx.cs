@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using UnityEngine.Audio;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4653
 
@@ -29,109 +31,27 @@ public partial class RandomSfx : MonoBehaviour
     // RVA: 0x35E580 VA: 0x18035E580
     public void Init()
     {
-        float real1;
-        if (float.IsNaN(this.defaultVolume))
-        {
-            real1 = this.defaultVolume;
-            return;
-        }
-        if (!(this.defaultVolume == -1.0f || float.IsNaN(this.defaultVolume)))
-        {
-            real1 = this.defaultVolume;
-            return;
-        }
-        AudioSource audioSource1 = this.s;
-        RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-        if (audioSource1 == null)
-        {
-            AudioSource audioSource2 = (((Component)this)).GetComponent<AudioSource>();
-            this.s = audioSource2;
-        }
-        AudioSource audioSource3 = this.s;
-        if (!(audioSource3 != null))
-        {
-            return;
-        }
-        if (this.s == null)
-        {
-            throw new NullReferenceException();
-        }
-        float real2 = this.s.volume;
-        this.defaultVolume = real2;
+        if (float.IsNaN(this.defaultVolume)) return;
+        if (this.defaultVolume != -1f && !float.IsNaN(this.defaultVolume)) return;
+        if (this.s == null) this.s = this.GetComponent<AudioSource>();
+        if (this.s == null) return;
+        this.defaultVolume = this.s.volume;
     }
     // RVA: 0x35E700 VA: 0x18035E700
     public void Play(float delay = 0.0f, float volumeMultiplier = 1.0f)
     {
-        AudioSource audioSource4;
         this.Init();
-        if (this.sounds == null)
-        {
-            return;
-        }
-        if (unchecked((long)(uint)(this.sounds.Length)) == 0)
-        {
-            var obj5 = this.sounds;
-            return;
-        }
-        AudioSource audioSource1 = this.s;
-        float real1 = this.defaultVolume;
-        float real2 = UnityEngine.Random.Range((-(this.randomVolume)), this.randomVolume);
-        if (audioSource1 != null)
-        {
-            goto L_18035e84b;
-        }
-        L_18035e84a:
-        throw new NullReferenceException();
-        L_18035e84b:
-        audioSource1.volume = real1 * volumeMultiplier * (real2 + 1.0f);
-        if (this.sounds == null)
-        {
-            throw new NullReferenceException();
-        }
-        int num1 = this.sounds.Length;
-        AudioSource audioSource2 = this.s;
-        AudioClip[] audioClipArray2 = this.sounds;
-        int num2 = UnityEngine.Random.Range(0, num1) /* shared icall */;
-        if (unchecked((uint)(num2)) >= unchecked((uint)(audioClipArray2.Length)))
-        {
-            throw new IndexOutOfRangeException();
-        }
-        if (audioSource2 == null)
-        {
-            throw new NullReferenceException();
-        }
-        AudioClip audioClip1 = audioClipArray2[unchecked((long)(int)(num2))];
-        audioSource2.clip = audioClip1;
-        float real3 = this.maxPitch;
-        float real4 = this.minPitch;
-        AudioSource audioSource3 = this.s;
-        float real5 = UnityEngine.Random.Range(real4, real3);
-        if (audioSource3 == null)
-        {
-            throw new NullReferenceException();
-        }
-        audioSource3.pitch = real5 /* shared implementation */;
-        if (this.s == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (this.s.enabled)
-        {
-            if (this.s == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.s.PlayDelayed(delay);
-        }
+        if (this.sounds == null || this.sounds.Length == 0) return;
+        if (this.s == null) return;
+        this.s.volume = this.defaultVolume * volumeMultiplier * (UnityEngine.Random.Range(-this.randomVolume, this.randomVolume) + 1f);
+        this.s.clip = this.sounds[UnityEngine.Random.Range(0, this.sounds.Length)];
+        this.s.pitch = UnityEngine.Random.Range(this.minPitch, this.maxPitch);
+        if (this.s.enabled) this.s.PlayDelayed(delay);
     }
     // RVA: 0x35E860 VA: 0x18035E860
     public void Stop()
     {
-        if (this.s == null)
-        {
-            throw new NullReferenceException();
-        }
-        this.s.Stop(); return;
+        if (this.s != null) this.s.Stop();
     }
     // RVA: 0x35E670 VA: 0x18035E670
     public void OnValidate()

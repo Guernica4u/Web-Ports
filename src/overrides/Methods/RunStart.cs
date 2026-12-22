@@ -208,7 +208,7 @@ namespace Assets.Scripts.Game.Spawning.New.Summoners
                 if (budget >= data.creditCost && MyTime.stageTimer > data.canSpawnAfterTime) candidates.Add(e);
             }
             if (candidates.Count == 0) return false;
-            selectedEnemy = candidates[MyRandom.random.Next(0, candidates.Count)];
+            selectedEnemy = candidates[UnityEngine.Random.Range(0, candidates.Count)];
             this.enemyPool.Remove(selectedEnemy);
             this.currentEnemies.Add(selectedEnemy);
             this.cards = this.GenerateCards(this.GetEnemies());

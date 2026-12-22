@@ -1,3 +1,6 @@
+using System.Collections;
+using TMPro;
+using Assets.Scripts.UI;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4972
 
@@ -195,30 +198,11 @@ public partial class XpAndGoldHUD : MonoBehaviour
     // RVA: 0x546D00 VA: 0x180546D00
     public bool IsActive()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-        SaveManager saveManager1 = SaveManager.__field_Instance;
-        if (saveManager1 != null)
-        {
-            object obj2;
-            if (saveManager1.config == null)
-            {
-                obj2 = saveManager1.config;
-            }
-            else
-            {
-                CFVisualsSettings cfVisualsSettings1 = saveManager1.config.cfVisualsSettings;
-                if (cfVisualsSettings1 == null)
-                {
-                    obj2 = saveManager1.config;
-                }
-                else
-                {
-                    int num1 = saveManager1.config.cfVisualsSettings.xp_gold_hud;
-                    return num1 == 1;
-                }
-            }
-        }
-        throw new NullReferenceException();
+        SaveManager saveManager = SaveManager.__field_Instance;
+        if (saveManager == null) return false;
+        if (saveManager.config == null) return false;
+        if (saveManager.config.cfVisualsSettings == null) return false;
+        return saveManager.config.cfVisualsSettings.xp_gold_hud == 1;
     }
     // RVA: 0x3321F0 VA: 0x1803321F0
     public XpAndGoldHUD() : base()

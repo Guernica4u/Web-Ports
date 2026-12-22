@@ -72,118 +72,19 @@ public static partial class SteamLeaderboardsManagerNew
     // RVA: 0x5288D0 VA: 0x1805288D0
     public static void Init()
     {
-    unsafe
-    {
-    RuntimeHelpers.RunClassConstructor(typeof(SteamLeaderboardsManagerNew).TypeHandle);
-    SteamLeaderboardsManagerNew.initialized = true;
-    SteamLeaderboardNew steamLeaderboardNew1 = SteamLeaderboardsManagerNew.leaderboardBannedPlayers;
-    if (steamLeaderboardNew1 != null)
-    {
-        Dictionary<string, SteamLeaderboardNew> dictionary21 = SteamLeaderboardsManagerNew.lbNameToLeaderboard;
-        if (dictionary21 != null)
+        if (!SteamManager.initialized) return;
+        initialized = true;
+        lbNameToLeaderboard[leaderboardBannedPlayers.lbName] = leaderboardBannedPlayers;
+        FindLeaderboard(leaderboardBannedPlayers.lbName);
+        foreach (SteamLeaderboardNew leaderboard in leaderboardNames)
         {
-            dictionary21[steamLeaderboardNew1.lbName] = SteamLeaderboardsManagerNew.leaderboardBannedPlayers;
-            SteamLeaderboardNew steamLeaderboardNew2 = SteamLeaderboardsManagerNew.leaderboardBannedPlayers;
-            if (steamLeaderboardNew2 != null)
-            {
-                SteamLeaderboardsManagerNew.FindLeaderboard(steamLeaderboardNew2.lbName);
-                List<SteamLeaderboardNew> list11 = SteamLeaderboardsManagerNew.leaderboardNames;
-                if (list11 != null)
-                {
-                    List<SteamLeaderboardNew>.Enumerator list12 = list11.GetEnumerator();
-                    List<SteamLeaderboardNew>.Enumerator list13 = list12;
-                    ;
-                    long num1 = 0;
-                    object obj12 = null;
-                    try
-                    {
-                        while (true)
-                        {
-                            if (!(list13.MoveNext()))
-                            {
-                                break;
-                            }
-                            RuntimeHelpers.RunClassConstructor(typeof(SteamLeaderboardsManagerNew).TypeHandle);
-                            if (list13.Current == null)
-                            {
-                                throw new NullReferenceException();
-                            }
-                            Dictionary<string, SteamLeaderboardNew> dictionary22 = SteamLeaderboardsManagerNew.lbNameToLeaderboard;
-                            if (dictionary22 == null)
-                            {
-                                throw new NullReferenceException();
-                            }
-                            dictionary22[list13.Current.lbName] = list13.Current;
-                            Dictionary<string, SteamLeaderboardNew> dictionary23 = SteamLeaderboardsManagerNew.lbNameToLeaderboard;
-                            if (dictionary23 == null)
-                            {
-                                throw new NullReferenceException();
-                            }
-                            dictionary23[list13.Current.lbNameFriends] = list13.Current;
-                            SteamLeaderboardsManagerNew.FindLeaderboard(list13.Current.lbName);
-                            SteamLeaderboardsManagerNew.FindLeaderboard(list13.Current.lbNameFriends);
-                        }
-                    }
-                    catch (System.Exception __ex)
-                    {
-                        ;
-                        throw;
-                    }
-                    list13.Dispose();
-                    Action<SteamLeaderboardNew> action11 = SteamLeaderboardNew.A_LeaderboardReady;
-                    Action<SteamLeaderboardNew> action12 = new Action<SteamLeaderboardNew>(SteamLeaderboardsManagerNew.OnLeaderboardReady);
-                    Delegate delegate1 = Delegate.Combine(action11, action12);
-                    if (delegate1 != null)
-                    {
-                        Action<SteamLeaderboardNew> action13 = delegate1 as Action<SteamLeaderboardNew>;
-                        if (action13 == null)
-                        {
-                            throw new InvalidCastException();
-                        }
-                        SteamLeaderboardNew.A_LeaderboardReady = action13;
-                        Action<SteamLeaderboardNew> action14 = delegate1 as Action<SteamLeaderboardNew>;
-                        if (action14 == null)
-                        {
-                            throw new InvalidCastException();
-                        }
-                    }
-                    else
-                    {
-                        SteamLeaderboardNew.A_LeaderboardReady = null;
-                    }
-                    RuntimeHelpers.RunClassConstructor(typeof(SteamManager).TypeHandle);
-                    Action action1 = SteamManager.A_UpdateComponents;
-                    Action action2 = new Action(SteamLeaderboardsManagerNew.Update);
-                    Delegate delegate2 = Delegate.Combine(action1, action2);
-                    if (delegate2 != null)
-                    {
-                        Action action = delegate2 as Action;
-                        if (action == null)
-                        {
-                            throw new InvalidCastException();
-                        }
-                        SteamManager.A_UpdateComponents = action;
-                        Action action3 = delegate2 as Action;
-                        if (action3 == null)
-                        {
-                            throw new InvalidCastException();
-                        }
-                        return;
-                    }
-                    SteamManager.A_UpdateComponents = null;
-                    return;
-                }
-            }
+            lbNameToLeaderboard[leaderboard.lbName] = leaderboard;
+            lbNameToLeaderboard[leaderboard.lbNameFriends] = leaderboard;
+            FindLeaderboard(leaderboard.lbName);
+            FindLeaderboard(leaderboard.lbNameFriends);
         }
-    }
-    throw new NullReferenceException();
-    L_180528ce9:
-    throw new NullReferenceException();
-    L_180528cef:
-    throw new NullReferenceException();
-    L_180528cf4:
-    throw new NullReferenceException();
-    }
+        SteamLeaderboardNew.A_LeaderboardReady += OnLeaderboardReady;
+        SteamManager.A_UpdateComponents += Update;
     }
     // RVA: 0x529360 VA: 0x180529360
     public static void OnDestroy()

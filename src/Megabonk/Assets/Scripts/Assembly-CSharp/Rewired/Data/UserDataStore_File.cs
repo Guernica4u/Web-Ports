@@ -1,3 +1,4 @@
+using System.Collections;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5251
 
@@ -300,13 +301,70 @@ namespace Rewired.Data
             }
             // RVA: 0x3837A0 VA: 0x1803837A0 Slot: 4
             public bool Save()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_File.DataStore.Save()"); return default; }
+            {
+                try
+                {
+                    UserDataStore_File.IDataHandler dataHandler = this._dataHandler;
+                    string text = JsonWriter.ToJson(this._data);
+                    if (dataHandler == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    return dataHandler.Save(this._absFilePath, text);
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError(exception);
+                }
+                return false;
+            }
             // RVA: 0x3835F0 VA: 0x1803835F0 Slot: 5
             public bool Load()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_File.DataStore.Load()"); return default; }
+            {
+                try
+                {
+                    if (this._dataHandler == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    string text;
+                    bool flag = this._dataHandler.Load(this._absFilePath, out text);
+                    if (flag)
+                    {
+                        Dictionary<string, object> dictionary = JsonParser.FromJson<Dictionary<string, object>>(text);
+                        this._data = dictionary ?? new Dictionary<string, object>();
+                    }
+                    return flag;
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError(exception);
+                }
+                return false;
+            }
             // RVA: 0x3834C0 VA: 0x1803834C0 Slot: 6
             public bool Clear()
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_File.DataStore.Clear()"); return default; }
+            {
+                try
+                {
+                    if (this._dataHandler == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    bool flag = this._dataHandler.Clear(this._absFilePath);
+                    if (this._data == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    this._data.Clear();
+                    return flag;
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError(exception);
+                }
+                return false;
+            }
         }
 
         public sealed partial class LocalFileDataHandler : UserDataStore_File.IDataHandler
@@ -336,13 +394,112 @@ namespace Rewired.Data
             }
             // RVA: 0x38B050 VA: 0x18038B050 Slot: 4
             public bool Load(string absoluteFilePath, out string data)
-{ data = default; global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_File.LocalFileDataHandler.Load(string,string)"); return default; }
+            {
+                data = null;
+                if (string.IsNullOrEmpty(absoluteFilePath))
+                {
+                    return false;
+                }
+                if (!File.Exists(absoluteFilePath))
+                {
+                    return false;
+                }
+                try
+                {
+                    if (this._dataFormatDelegate == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    switch (this._dataFormatDelegate())
+                    {
+                        case UserDataStore_File.DataFormat.Text:
+                            data = File.ReadAllText(absoluteFilePath);
+                            return !string.IsNullOrEmpty(data);
+                        case UserDataStore_File.DataFormat.Binary:
+                        {
+                            byte[] bytes = File.ReadAllBytes(absoluteFilePath);
+                            if (this._codec == null)
+                            {
+                                throw new NullReferenceException();
+                            }
+                            data = this._codec.Decode(bytes);
+                            return bytes != null && bytes.Length > 0;
+                        }
+                        default:
+                            throw new NotImplementedException();
+                    }
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError(exception);
+                }
+                return false;
+            }
             // RVA: 0x38B1C0 VA: 0x18038B1C0 Slot: 5
             public bool Save(string absoluteFilePath, string data)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_File.LocalFileDataHandler.Save(string,string)"); return default; }
+            {
+                if (string.IsNullOrEmpty(absoluteFilePath))
+                {
+                    return false;
+                }
+                try
+                {
+                    string directory = Path.GetDirectoryName(absoluteFilePath);
+                    if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
+                    {
+                        Directory.CreateDirectory(directory);
+                    }
+                    if (this._dataFormatDelegate == null)
+                    {
+                        throw new NullReferenceException();
+                    }
+                    switch (this._dataFormatDelegate())
+                    {
+                        case UserDataStore_File.DataFormat.Text:
+                            File.WriteAllText(absoluteFilePath, data);
+                            break;
+                        case UserDataStore_File.DataFormat.Binary:
+                        {
+                            if (this._codec == null)
+                            {
+                                throw new NullReferenceException();
+                            }
+                            byte[] bytes = this._codec.Encode(data);
+                            File.WriteAllBytes(absoluteFilePath, bytes);
+                            break;
+                        }
+                        default:
+                            throw new NotImplementedException();
+                    }
+                    return true;
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError(exception);
+                }
+                return false;
+            }
             // RVA: 0x38AFE0 VA: 0x18038AFE0 Slot: 6
             public bool Clear(string absoluteFilePath)
-{ global::WebPort.NotPorted.Hit("Rewired.Data.UserDataStore_File.LocalFileDataHandler.Clear(string)"); return default; }
+            {
+                if (string.IsNullOrEmpty(absoluteFilePath))
+                {
+                    return false;
+                }
+                try
+                {
+                    if (File.Exists(absoluteFilePath))
+                    {
+                        File.Delete(absoluteFilePath);
+                        return true;
+                    }
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError(exception);
+                }
+                return false;
+            }
         }
 
         public abstract partial class Codec

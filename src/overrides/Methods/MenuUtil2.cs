@@ -225,25 +225,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
 {
     public static partial class StatUtility
     {
-        public static string GetModificationString(EStatModifyType modifyType, EStat stat, float value, bool addOneToMultiplication = true, bool usePrefix = true)
-        {
-            string prefix = "", suffix = "";
-            switch (modifyType)
-            {
-                case EStatModifyType.Addition: suffix = "%"; value *= 100f; break;
-                case EStatModifyType.Multiplication: suffix = "x"; if (addOneToMultiplication) value += 1f; break;
-                case EStatModifyType.Flat:
-                    if (stat == EStat.Armor || stat == EStat.Evasion || stat == EStat.Lifesteal || stat == EStat.CritChance || stat == EStat.CritDamage
-                        || stat == EStat.FallDamageReduction || stat == EStat.Luck || stat == EStat.Difficulty) { suffix = "%"; value *= 100f; }
-                    else if (value >= 0f) prefix = "+";
-                    break;
-            }
-            if (!usePrefix) prefix = "";
-            float rounded = (float)Math.Round(value, 2, MidpointRounding.ToEven);
-            if (suffix == "x") return prefix + global::Assets.Scripts.Utility.MyStringUtil.ShowOnlyDecimals(rounded) + suffix;
-            bool whole = Math.Round(rounded, 1, MidpointRounding.ToEven) % 1.0 == 0.0;
-            return string.Format(whole ? "{0}{1:N0}{2}" : "{0}{1:N1}{2}", prefix, rounded, suffix);
-        }
         public static EStatCategory GetStatCategory(EStat eStat)
         {
             int s = (int)eStat;
@@ -253,19 +234,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
             if (s >= 29 && s <= 41) return EStatCategory.Utility;
             UnityEngine.Debug.LogError("Stat has not been categorized by idot developer: " + eStat);
             return EStatCategory.Null;
-        }
-        public static string GetUpgradeDescriptionTomeModifier(StatModifier modifier, TomeData tomeData, string color = "#ffffff")
-        {
-            float from = 0f, to = modifier.modification;
-            bool first = true;
-            if (tomeData != null && MyPlayer.Instance.inventory.tomeInventory.HasTome(tomeData.eTome))
-            {
-                from = MyPlayer.Instance.inventory.tomeInventory.tomeUpgrade[tomeData.eTome].modification;
-                to += from;
-                first = false;
-            }
-            return Tooltip.GetTooltipString(modifier.stat, "#ffe88a") + ": " + GetModificationString(modifier.modifyType, modifier.stat, from, first, false)
-                + " <sprite name=arrow> <color=green>" + GetModificationString(modifier.modifyType, modifier.stat, to, first, false) + "</color>";
         }
     }
 }

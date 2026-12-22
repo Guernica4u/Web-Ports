@@ -1885,73 +1885,13 @@ namespace Assets.Scripts.Actors.Enemies
         // RVA: 0x4AC480 VA: 0x1804AC480
         public void ClearAllDebuffs()
         {
-            unsafe
+            List<EnemyDebuff> snapshot = new List<EnemyDebuff>(this.debuffs.Values);
+            foreach (EnemyDebuff d in snapshot)
             {
-                object obj4;
-                Enemy enemy1 = this;
-                if (this.debuffs == null)
-                {
-                    obj4 = this.debuffs;
-                }
-                else
-                {
-                    var enumerable11 = this.debuffs.Values;
-                    List<EnemyDebuff> list11 = Enumerable.ToList(enumerable11);
-                    if (list11 != null)
-                    {
-                        Enemy enemy2;
-                        List<EnemyDebuff>.Enumerator list12 = list11.GetEnumerator();
-                        List<EnemyDebuff>.Enumerator list13 = list12;
-                        ;
-                        long num1 = 0;
-                        object obj10 = null;
-                        try
-                        {
-                            while (true)
-                            {
-                                if (!(list13.MoveNext()))
-                                {
-                                    break;
-                                }
-                                if (list13.Current == null)
-                                {
-                                    throw new NullReferenceException();
-                                }
-                                EDebuff eDebuff1 = list13.Current.GetDebuffType();
-                                this.RemoveDebuff(eDebuff1, true);
-                            }
-                        }
-                        catch (System.Exception __ex)
-                        {
-                            ;
-                            throw;
-                            enemy2 = enemy1;
-                        }
-                        list13.Dispose();
-                        enemy2 = this;
-                        if (enemy2.debuffs == null)
-                        {
-                            obj4 = enemy2.debuffs;
-                        }
-                        else
-                        {
-                            enemy2.debuffs.Clear();
-                            if (enemy2.debuffsToAdd == null)
-                            {
-                                obj4 = enemy2.debuffsToAdd;
-                            }
-                            else
-                            {
-                                enemy2.debuffsToAdd.Clear();
-                                return;
-                            }
-                        }
-                    }
-                }
-                throw new NullReferenceException();
-                L_1804ac62a:
-                throw new NullReferenceException();
+                this.RemoveDebuff(d.GetDebuffType(), true);
             }
+            this.debuffs.Clear();
+            this.debuffsToAdd.Clear();
         }
         // RVA: 0x4ABC30 VA: 0x1804ABC30
         public void Charm(DamageContainer dc, float duration)

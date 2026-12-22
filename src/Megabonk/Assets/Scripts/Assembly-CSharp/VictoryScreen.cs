@@ -368,196 +368,38 @@ public partial class VictoryScreen : MonoBehaviour
         // RVA: 0x57AF20 VA: 0x18057AF20 Slot: 6
         bool IEnumerator.MoveNext()
         {
-            unsafe
+            int state = this.__1__state;
+            if (state == 0)
             {
-                object obj9;
-                VictoryScreen victoryScreen3;
-                float real4;
-                float real5;
-                float real6;
-                float real7;
-                int num1 = this.__1__state;
-                if (num1 == 0)
-                {
-                    goto L_18057b3f3;
-                }
-                if (num1 == 1)
-                {
-                    goto L_18057b3f5;
-                }
-                int num2 = num1;
-                VictoryScreen victoryScreen1 = this.__4__this;
-                goto L_18057b3f6;
-                L_18057b3f5:
                 this.__1__state = -1;
-                VictoryScreen victoryScreen2 = this.__4__this;
-                RuntimeHelpers.RunClassConstructor(typeof(RunStats).TypeHandle);
-                int num3 = RunStats.GetStat(EMyStat.silverEarned);
-                if (victoryScreen2 != null)
-                {
-                    goto L_18057b3f7;
-                }
-                L_18057b3f2:
-                throw new NullReferenceException();
-                L_18057b3f7:
-                victoryScreen2.maxSilver = num3;
-                if (victoryScreen2.extraText == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Transform transform1 = victoryScreen2.extraText.transform;
-                if (transform1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Vector3 vector31 = Vector3.zero;
-                float real1 = vector31.z;
-                float real2 = Vector3.zero.x;
-                float real3 = Vector3.zero.y;
-                Vector3 vector32 = Vector3.zero;
-                transform1.localScale = new Vector3 { x = real2, y = real3, z = real1 };
-                if (victoryScreen2.extraText == null)
-                {
-                    throw new NullReferenceException();
-                }
-                GameObject gameObject1 = victoryScreen2.extraText.gameObject;
-                if (gameObject1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                gameObject1.SetActive(true);
-                victoryScreen2.silverStarted = true;
-                if (victoryScreen2.silverSfx == null)
-                {
-                    throw new NullReferenceException();
-                }
-                victoryScreen2.silverSfx.Play();
-                L_18057b3f6:
-                int num4 = 0;
-                return unchecked((byte)(num4)) != 0;
-                L_18057b3f3:
-                this.__1__state = -1;
-                if (this.__4__this == null)
-                {
-                    throw new NullReferenceException();
-                }
-                GameObject gameObject2 = (this.__4__this).content;
-                if (gameObject2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                VictoryScreen victoryScreen4 = this.__4__this;
-                gameObject2.SetActive(true);
-                if (victoryScreen4.sfx == null)
-                {
-                    throw new NullReferenceException();
-                }
-                victoryScreen4.sfx.Play();
-                ParticleSystem particleSystem1 = victoryScreen4.ps;
-                RuntimeHelpers.RunClassConstructor(typeof(MapController).TypeHandle);
-                RunConfig runConfig1 = MapController.runConfig;
-                if (runConfig1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                int num5 = runConfig1.mapTierIndex;
-                RuntimeHelpers.RunClassConstructor(typeof(MyColorUtility).TypeHandle);
-                Color color1 = MyColorUtility.GetTierColor(num5);
-                if (particleSystem1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                float real8 = color1.r;
-                float real9 = color1.g;
-                float real10 = color1.b;
-                float real11 = color1.a;
-                float real12 = color1.r;
-                float real13 = color1.g;
-                float real14 = color1.b;
-                float real15 = color1.a;
-                particleSystem1.startColor = new Color { r = real8, g = real9, b = real10, a = real11 };
-                if (victoryScreen4.ps == null)
-                {
-                    throw new NullReferenceException();
-                }
-                victoryScreen4.ps.Play();
-                LocalizedString localizedString1 = LocalizationUtility.GetLocalizedStringReference("Other", "TIER_SMART");
-                object[] objectArray1 = new object[1];
-                Dictionary<string, string> dictionary21 = new Dictionary<string, string>();
-                RunConfig runConfig2 = MapController.runConfig;
-                if (runConfig2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                int num6 = runConfig2.mapTierIndex;
-                int num7 = num6 + 1;
-                string text1 = num7.ToString();
-                if (dictionary21 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                dictionary21.Add("tier", text1);
-                if (objectArray1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                var obj26 = dictionary21;
-                if (obj26 == null)
-                {
-                    throw new System.ArrayTypeMismatchException();
-                }
-                if (unchecked((uint)(objectArray1.Length)) <= 0)
-                {
-                    throw new IndexOutOfRangeException();
-                }
-                objectArray1[0x0] = dictionary21;
-                if (localizedString1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                string text2 = localizedString1.GetLocalizedString(objectArray1);
-                RunConfig runConfig3 = MapController.runConfig;
-                if (runConfig3 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                int num8 = runConfig3.mapTierIndex;
-                TextMeshProUGUI textMeshProUgui1 = victoryScreen4.t_score;
-                color1 = MyColorUtility.GetTierColor(num8);
-                if (textMeshProUgui1 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                float real16 = color1.r;
-                float real17 = color1.g;
-                float real18 = color1.b;
-                float real19 = color1.a;
-                float real20 = color1.r;
-                float real21 = color1.g;
-                float real22 = color1.b;
-                float real23 = color1.a;
-                textMeshProUgui1.color = new Color { r = real16, g = real17, b = real18, a = real19 };
-                TextMeshProUGUI textMeshProUgui2 = victoryScreen4.t_score;
-                string text3 = LocalizationUtility.GetLocalizedString("Game_RoundOver", "VICTORY_COMPLETED");
-                string text4 = string.Concat(text2, "\n<size=50%>", text3);
-                if (textMeshProUgui2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                textMeshProUgui2.text = text4;
-                if (victoryScreen4.extraText == null)
-                {
-                    throw new NullReferenceException();
-                }
-                victoryScreen4.extraText.text = "";
-                victoryScreen4.animatorTime = 0.0f;
-                victoryScreen4.yRotation = 720.0f;
-                WaitForSeconds waitForSeconds1 = new WaitForSeconds(1.0f);
-                this.__2__current = waitForSeconds1;
+                this.__4__this.content.SetActive(true);
+                this.__4__this.sfx.Play();
+                var runConfig = MapController.runConfig;
+                Color tierColor = MyColorUtility.GetTierColor(runConfig.mapTierIndex);
+                this.__4__this.ps.startColor = tierColor;
+                this.__4__this.ps.Play();
+                var tierSmart = LocalizationUtility.GetLocalizedStringReference("Other", "TIER_SMART");
+                Dictionary<string, string> tierArgs = new Dictionary<string, string>();
+                tierArgs.Add("tier", (runConfig.mapTierIndex + 1).ToString());
+                string tierText = tierSmart.GetLocalizedString(new object[] { tierArgs });
+                this.__4__this.t_score.color = MyColorUtility.GetTierColor(runConfig.mapTierIndex);
+                this.__4__this.t_score.text = tierText + "\n<size=50%>" + LocalizationUtility.GetLocalizedString("Game_RoundOver", "VICTORY_COMPLETED");
+                this.__4__this.extraText.text = "";
+                this.__4__this.animatorTime = 0f;
+                this.__4__this.yRotation = 720f;
+                this.__2__current = new WaitForSeconds(1f);
                 this.__1__state = 1;
-                num4 = 1;
-                return unchecked((byte)(num4)) != 0;
+                return true;
             }
+            if (state != 1) return false;
+
+            this.__1__state = -1;
+            this.__4__this.maxSilver = RunStats.GetStat(EMyStat.silverEarned);
+            this.__4__this.extraText.transform.localScale = Vector3.zero;
+            this.__4__this.extraText.gameObject.SetActive(true);
+            this.__4__this.silverStarted = true;
+            this.__4__this.silverSfx.Play();
+            return false;
         }
         // RVA: 0x57B410 VA: 0x18057B410 Slot: 8
         void IEnumerator.Reset()

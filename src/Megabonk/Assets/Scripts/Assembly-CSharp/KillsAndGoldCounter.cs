@@ -1,4 +1,5 @@
 using System.Collections;
+using Assets.Scripts.UI;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine.UIElements.Experimental;
@@ -426,64 +427,17 @@ public partial class KillsAndGoldCounter : MonoBehaviour
     // RVA: 0x53BCA0 VA: 0x18053BCA0
     public void UpdateGoldCounter()
     {
-        int num1;
-        string text2;
-        TextMeshProUGUI textMeshProUgui2;
         this.queuedGoldUpdate = false;
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        if (myPlayer1 == null)
+        int gold = 0;
+        MyPlayer player = MyPlayer.Instance;
+        if (player != null && player.inventory != null)
         {
-            throw new NullReferenceException();
+            double floored = Math.Floor(player.inventory.__field_gold);
+            gold = floored >= -2147483648d && floored < 2147483648d ? unchecked((int)floored) : int.MinValue;
         }
-        if (MyPlayer.Instance.inventory == null)
-        {
-            num1 = 0;
-            object obj2 = (object)(num1);
-            TextMeshProUGUI textMeshProUgui1 = this.t_gold;
-            string text1 = string.Format("<size=110%><sprite name=gold></size> {0:N0}", obj2);
-            if (textMeshProUgui1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            text2 = text1;
-            textMeshProUgui2 = textMeshProUgui1;
-        }
-        else
-        {
-            TextMeshProUGUI obj7;
-            if (1 != 0)
-            {
-                obj7 = this.t_gold;
-            }
-            else
-            {
-                TextMeshProUGUI textMeshProUgui3 = this.t_gold;
-                obj7 = textMeshProUgui3;
-            }
-            MyPlayer myPlayer2 = MyPlayer.Instance;
-            if (myPlayer2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            if (myPlayer2.inventory == null)
-            {
-                throw new NullReferenceException();
-            }
-            float real1 = myPlayer2.inventory.__field_gold;
-            RuntimeHelpers.RunClassConstructor(typeof(Math).TypeHandle);
-            double real2 = Math.Floor(real1);
-            num1 = (real2 >= -2147483648d && real2 < 2147483648d ? unchecked((int)real2) : int.MinValue);
-            object obj13 = (object)(num1);
-            string text3 = string.Format("<size=110%><sprite name=gold></size> {0:N0}", obj13);
-            if (obj7 == null)
-            {
-                throw new NullReferenceException();
-            }
-            text2 = text3;
-            textMeshProUgui2 = obj7;
-        }
-        textMeshProUgui2.text = text2;
+        string text = string.Format("<size=110%><sprite name=gold></size> {0:N0}", (object)gold);
+        if (this.t_gold == null) throw new NullReferenceException();
+        this.t_gold.text = text;
     }
     // RVA: 0x53B8E0 VA: 0x18053B8E0
     public void OnSilverChange(int delta)

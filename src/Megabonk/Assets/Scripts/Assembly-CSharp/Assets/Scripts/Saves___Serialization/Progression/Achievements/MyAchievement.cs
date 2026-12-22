@@ -189,135 +189,23 @@ namespace Assets.Scripts.Saves___Serialization.Progression.Achievements
         // RVA: 0x403BA0 VA: 0x180403BA0
         public Dictionary<string, string> GetKeys()
         {
-            unsafe
+            Dictionary<string, string> keys = new Dictionary<string, string>();
+            if (this.targetValue != 0 || this.targetValueFloat != 0f || !string.IsNullOrEmpty(this.targetValueString))
             {
-                float real1;
-                Dictionary<string, string> dictionary21 = new Dictionary<string, string>();
-                int num1 = this.targetValue;
-                if (num1 == 0)
-                {
-                    goto L_180403de7;
-                }
-                L_180403c75:
-                if (!(float.IsNaN(this.targetValueFloat)))
-                {
-                    goto L_180403de9;
-                }
-                L_180403cb4:
-                string text1 = this.targetValueFloat.ToString();
-                string text2 = text1;
-                L_180403cbf:
-                if (dictionary21 == null)
-                {
-                    goto L_180403deb;
-                }
-                string text3 = text2;
-                L_180403ccb:
-                dictionary21.Add("value", text3);
-                L_180403ce1:
-                List<LocalizationKey> list11 = this.serializedLocalizationKeys;
-                if (list11 != null)
-                {
-                    List<LocalizationKey>.Enumerator list12 = list11.GetEnumerator();
-                    List<LocalizationKey>.Enumerator list13 = list12;
-                    ;
-                    long num2 = 0;
-                    object obj16 = null;
-                    try
-                    {
-                        while (true)
-                        {
-                            if (!(list13.MoveNext()))
-                            {
-                                break;
-                            }
-                            if (list13.Current == null)
-                            {
-                                throw new NullReferenceException();
-                            }
-                            if (list13.Current.localizedValue == null)
-                            {
-                                throw new NullReferenceException();
-                            }
-                            string text4 = (list13.Current.localizedValue).GetLocalizedString();
-                            if (dictionary21 == null)
-                            {
-                                throw new NullReferenceException();
-                            }
-                            dictionary21.Add(list13.Current.key, text4);
-                            var obj18 = list13.Current.key;
-                        }
-                    }
-                    catch (System.Exception __ex)
-                    {
-                        ;
-                        throw;
-                    }
-                    list13.Dispose();
-                    return dictionary21;
-                }
-                L_180403deb:
-                throw new NullReferenceException();
-                L_180403de9:
-                if (!(this.targetValueFloat == 0f || float.IsNaN(this.targetValueFloat)))
-                {
-                    goto L_180403cb4;
-                }
-                if (string.IsNullOrEmpty(this.targetValueString))
-                {
-                    string text5 = this.targetValue.ToString("N0");
-                    text2 = text5;
-                    goto L_180403cbf;
-                }
-                else if (dictionary21 == null)
-                {
-                }
-                else
-                {
-                    text3 = this.targetValueString;
-                    goto L_180403ccb;
-                }
-                L_180403dea:
-                throw new NullReferenceException();
-                L_180403de7:
-                if (float.IsNaN(this.targetValueFloat))
-                {
-                    real1 = this.targetValueFloat;
-                    goto L_180403c75;
-                }
-                if (!(this.targetValueFloat == 0f || float.IsNaN(this.targetValueFloat)))
-                {
-                    real1 = this.targetValueFloat;
-                    goto L_180403c75;
-                }
-                if (string.IsNullOrEmpty(this.targetValueString))
-                {
-                    goto L_180403ce1;
-                }
-                goto L_180403c75;
-                L_180403ddb:
-                throw new NullReferenceException();
-                L_180403de1:
-                throw new NullReferenceException();
-                L_180403de6:
-                throw new NullReferenceException();
+                string text;
+                if (this.targetValueFloat != 0f) text = this.targetValueFloat.ToString();
+                else if (!string.IsNullOrEmpty(this.targetValueString)) text = this.targetValueString;
+                else text = this.targetValue.ToString("N0");
+                keys.Add("value", text);
             }
+            foreach (global::Assets.Scripts.Saves___Serialization.Progression.LocalizationKey localizationKey in this.serializedLocalizationKeys)
+                keys.Add(localizationKey.key, localizationKey.localizedValue.GetLocalizedString());
+            return keys;
         }
         // RVA: 0x403B10 VA: 0x180403B10
         public Texture GetIcon()
         {
-            UnlockableBase unlockableBase1 = this.__field_unlockable;
-            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-            if (unlockableBase1 != null)
-            {
-                UnlockableBase unlockableBase2 = this.__field_unlockable;
-                if (unlockableBase2 == null)
-                {
-                    throw new NullReferenceException();
-                }
-                Texture texture1 = unlockableBase2.GetIcon();
-                return texture1;
-            }
+            if (this.__field_unlockable != null) return this.__field_unlockable.GetIcon();
             return this.icon;
         }
         // RVA: 0x404430 VA: 0x180404430
@@ -467,29 +355,9 @@ namespace Assets.Scripts.Saves___Serialization.Progression.Achievements
         // RVA: 0x404250 VA: 0x180404250
         public bool IsClaimed()
         {
-            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-            SaveManager saveManager1 = SaveManager.__field_Instance;
-            if (saveManager1 != null)
-            {
-                object obj2;
-                if (saveManager1.progression == null)
-                {
-                    obj2 = saveManager1.progression;
-                }
-                else
-                {
-                    HashSet<string> hashSet11 = saveManager1.progression.claimedAchievements;
-                    if (hashSet11 == null)
-                    {
-                        obj2 = saveManager1.progression;
-                    }
-                    else
-                    {
-                        return hashSet11.Contains(this.internalName);
-                    }
-                }
-            }
-            throw new NullReferenceException();
+            SaveManager saveManager = SaveManager.__field_Instance;
+            if (saveManager == null || saveManager.progression == null || saveManager.progression.claimedAchievements == null) throw new NullReferenceException();
+            return saveManager.progression.claimedAchievements.Contains(this.internalName);
         }
         // RVA: 0x403E00 VA: 0x180403E00
         public float GetProgress()

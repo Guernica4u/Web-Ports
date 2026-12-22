@@ -319,4 +319,33 @@ internal static class Pfx_PostFx
         ColorGrading grading = profile.AddSettings<ColorGrading>();
         grading.enabled.Override(false);
         grading.colorFilter.Override(Color.white);
-        grading.saturation.Overr
+        grading.saturation.Override(0f);
+        grading.postExposure.Override(0f);
+        grading.contrast.Override(0f);
+
+        LensDistortion lens = profile.AddSettings<LensDistortion>();
+        lens.enabled.Override(false);
+        lens.intensity.Override(0f);
+
+        MotionBlur motionBlur = profile.AddSettings<MotionBlur>();
+        motionBlur.enabled.Override(false);
+        motionBlur.shutterAngle.Override(360f);
+        motionBlur.sampleCount.Override(14);
+
+        AmbientOcclusion ao = profile.AddSettings<AmbientOcclusion>();
+        ao.active = false;
+        ao.enabled.Override(false);
+        ao.mode.Override(AmbientOcclusionMode.ScalableAmbientObscurance);
+        ao.intensity.Override(0.7f);
+        ao.ambientOnly.Override(true);
+        ao.thicknessModifier.Override(3.46f);
+
+        DepthOfField dof = profile.AddSettings<DepthOfField>();
+        dof.enabled.Override(false);
+        dof.focusDistance.Override(10.71f);
+        dof.aperture.Override(0.1f);
+        dof.focalLength.Override(15f);
+
+        return profile;
+    }
+}

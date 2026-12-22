@@ -1,15 +1,19 @@
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Inventory__Items__Pickups.Chests;
+using Assets.Scripts.Inventory__Items__Pickups.GoldAndMoney;
+using Assets.Scripts.Managers;
+using Assets.Scripts.Saves___Serialization.Progression.Challenges;
+using Assets.Scripts.UI.InGame.Rewards;
+using Assets.Scripts.UI.Localization;
 using System.Diagnostics;
 using Assets.Scripts.Actors.Enemies;
 using Assets.Scripts.Steam.LeaderboardsNew;
-using Assets.Scripts.UI.Localization;
 using TMPro;
 using UnityEngine.UIElements.Experimental;
-using Assets.Scripts.Actors.Player;
 using Assets.Scripts.Inventory__Items__Pickups.AbilitiesPassive;
 using Assets.Scripts.Inventory__Items__Pickups.AbilitiesPassive.Implementations;
 using Assets.Scripts.Inventory__Items__Pickups.Stats;
 using Assets.Scripts.Saves___Serialization.SaveFiles;
-using Assets.Scripts.UI.InGame.Rewards;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4676
 
@@ -85,256 +89,65 @@ public partial class ChestOpening : MonoBehaviour
     // RVA: 0x351660 VA: 0x180351660
     public void SetChest(EChest chestType)
     {
-        object obj4;
-        SkinnedMeshRenderer skinnedMeshRenderer1;
-        Material material1;
-        GameObject gameObject1 = this.gameObject;
-        if (gameObject1 != null)
+        this.gameObject.SetActive(true);
+        switch (chestType)
         {
-            goto L_180351938;
-        }
-        L_180351937:
-        throw new NullReferenceException();
-        L_180351938:
-        gameObject1.SetActive(true);
-        if (unchecked((int)(chestType)) == 0)
-        {
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.chestRenderer.sharedMesh = this.meshNormal;
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            skinnedMeshRenderer1 = this.chestRenderer;
-            material1 = this.matNormal;
-            ((Renderer)(object)(skinnedMeshRenderer1)).material = (Material)(object)(material1);
-        }
-        else if (chestType == EChest.Free)
-        {
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.chestRenderer.sharedMesh = this.meshFree;
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            skinnedMeshRenderer1 = this.chestRenderer;
-            material1 = this.matFree;
-            ((Renderer)(object)(skinnedMeshRenderer1)).material = (Material)(object)(material1);
-        }
-        else if (chestType == EChest.FreeCrypt)
-        {
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.chestRenderer.sharedMesh = this.meshFree;
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            skinnedMeshRenderer1 = this.chestRenderer;
-            material1 = this.matFreeCrypt;
-            ((Renderer)(object)(skinnedMeshRenderer1)).material = (Material)(object)(material1);
-        }
-        else if (chestType == EChest.Corrupt)
-        {
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.chestRenderer.sharedMesh = this.meshEvil;
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            skinnedMeshRenderer1 = this.chestRenderer;
-            material1 = this.matEvil;
-            ((Renderer)(object)(skinnedMeshRenderer1)).material = (Material)(object)(material1);
-        }
-        else if (chestType != EChest.Ghost)
-        {
-        }
-        else
-        {
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.chestRenderer.sharedMesh = this.meshNormal;
-            if (this.chestRenderer == null)
-            {
-                throw new NullReferenceException();
-            }
-            skinnedMeshRenderer1 = this.chestRenderer;
-            material1 = this.matGhost;
-            ((Renderer)(object)(skinnedMeshRenderer1)).material = (Material)(object)(material1);
+            case EChest.Normal:
+                this.chestRenderer.sharedMesh = this.meshNormal;
+                this.chestRenderer.material = this.matNormal;
+                break;
+            case EChest.Corrupt:
+                this.chestRenderer.sharedMesh = this.meshEvil;
+                this.chestRenderer.material = this.matEvil;
+                break;
+            case EChest.Free:
+                this.chestRenderer.sharedMesh = this.meshFree;
+                this.chestRenderer.material = this.matFree;
+                break;
+            case EChest.FreeCrypt:
+                this.chestRenderer.sharedMesh = this.meshFree;
+                this.chestRenderer.material = this.matFreeCrypt;
+                break;
+            case EChest.Ghost:
+                this.chestRenderer.sharedMesh = this.meshNormal;
+                this.chestRenderer.material = this.matGhost;
+                break;
         }
         this.spinning = false;
         this.opened = false;
-        if (this.itemIcon == null)
-        {
-            throw new NullReferenceException();
-        }
-        Transform transform1 = this.itemIcon.transform;
-        if (transform1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        Vector3 vector31 = Vector3.zero;
-        float real1 = vector31.z;
-        float real2 = Vector3.zero.x;
-        float real3 = Vector3.zero.y;
-        Vector3 vector32 = Vector3.zero;
-        transform1.localPosition = new Vector3 { x = real2, y = real3, z = real1 };
-        if (this.itemIcon == null)
-        {
-            throw new NullReferenceException();
-        }
-        Transform transform2 = this.itemIcon.transform;
-        if (transform2 == null)
-        {
-            throw new NullReferenceException();
-        }
-        Vector3 vector33 = Vector3.zero;
-        real1 = vector33.z;
-        float real4 = Vector3.zero.x;
-        float real5 = Vector3.zero.y;
-        Vector3 vector34 = Vector3.zero;
-        transform2.localScale = new Vector3 { x = real4, y = real5, z = real1 };
-        if (this.fxFinal == null)
-        {
-            throw new NullReferenceException();
-        }
+        this.itemIcon.transform.localPosition = Vector3.zero;
+        this.itemIcon.transform.localScale = Vector3.zero;
         this.fxFinal.SetActive(false);
-        GameObject gameObject2 = this.backgroundParticles;
-        if (gameObject2 == null)
-        {
-            throw new NullReferenceException();
-        }
-        gameObject2.SetActive(false);
-        if (this.itemShine == null)
-        {
-            throw new NullReferenceException();
-        }
-        GameObject gameObject3 = this.itemShine.gameObject;
-        if (gameObject3 == null)
-        {
-            throw new NullReferenceException();
-        }
-        gameObject3.SetActive(false);
-        if (this.chestAnimator == null)
-        {
-            throw new NullReferenceException();
-        }
+        this.backgroundParticles.SetActive(false);
+        this.itemShine.gameObject.SetActive(false);
         this.chestAnimator.Play("Intro", 0, 0f);
     }
     // RVA: 0x351940 VA: 0x180351940
     public void SetRender(EChest chest)
     {
-        SkinnedMeshRenderer skinnedMeshRenderer1;
-        if (unchecked((int)(chest)) != 0)
+        switch (chest)
         {
-            if (chest != EChest.Free)
-            {
-                if (chest != EChest.FreeCrypt)
-                {
-                    if (chest != EChest.Corrupt)
-                    {
-                        if (chest != EChest.Ghost)
-                        {
-                            return;
-                        }
-                        if (this.chestRenderer == null)
-                        {
-                            skinnedMeshRenderer1 = this.chestRenderer;
-                        }
-                        else
-                        {
-                            this.chestRenderer.sharedMesh = this.meshNormal;
-                            if (this.chestRenderer == null)
-                            {
-                                skinnedMeshRenderer1 = this.chestRenderer;
-                            }
-                            else
-                            {
-                                ((Renderer)(object)(this.chestRenderer)).material = (Material)(object)(this.matGhost); return;
-                            }
-                        }
-                    }
-                    else if (this.chestRenderer == null)
-                    {
-                        skinnedMeshRenderer1 = this.chestRenderer;
-                    }
-                    else
-                    {
-                        this.chestRenderer.sharedMesh = this.meshEvil;
-                        if (this.chestRenderer == null)
-                        {
-                            skinnedMeshRenderer1 = this.chestRenderer;
-                        }
-                        else
-                        {
-                            ((Renderer)(object)(this.chestRenderer)).material = (Material)(object)(this.matEvil); return;
-                        }
-                    }
-                }
-                else if (this.chestRenderer == null)
-                {
-                    skinnedMeshRenderer1 = this.chestRenderer;
-                }
-                else
-                {
-                    this.chestRenderer.sharedMesh = this.meshFree;
-                    if (this.chestRenderer == null)
-                    {
-                        skinnedMeshRenderer1 = this.chestRenderer;
-                    }
-                    else
-                    {
-                        ((Renderer)(object)(this.chestRenderer)).material = (Material)(object)(this.matFreeCrypt); return;
-                    }
-                }
-            }
-            else if (this.chestRenderer == null)
-            {
-                skinnedMeshRenderer1 = this.chestRenderer;
-            }
-            else
-            {
+            case EChest.Normal:
+                this.chestRenderer.sharedMesh = this.meshNormal;
+                this.chestRenderer.material = this.matNormal;
+                return;
+            case EChest.Corrupt:
+                this.chestRenderer.sharedMesh = this.meshEvil;
+                this.chestRenderer.material = this.matEvil;
+                return;
+            case EChest.Free:
                 this.chestRenderer.sharedMesh = this.meshFree;
-                if (this.chestRenderer == null)
-                {
-                    skinnedMeshRenderer1 = this.chestRenderer;
-                }
-                else
-                {
-                    ((Renderer)(object)(this.chestRenderer)).material = (Material)(object)(this.matFree); return;
-                }
-            }
+                this.chestRenderer.material = this.matFree;
+                return;
+            case EChest.FreeCrypt:
+                this.chestRenderer.sharedMesh = this.meshFree;
+                this.chestRenderer.material = this.matFreeCrypt;
+                return;
+            case EChest.Ghost:
+                this.chestRenderer.sharedMesh = this.meshNormal;
+                this.chestRenderer.material = this.matGhost;
+                return;
         }
-        else if (this.chestRenderer == null)
-        {
-            skinnedMeshRenderer1 = this.chestRenderer;
-        }
-        else
-        {
-            this.chestRenderer.sharedMesh = this.meshNormal;
-            if (this.chestRenderer == null)
-            {
-                skinnedMeshRenderer1 = this.chestRenderer;
-            }
-            else
-            {
-                ((Renderer)(object)(this.chestRenderer)).material = (Material)(object)(this.matNormal); return;
-            }
-        }
-        throw new NullReferenceException();
     }
     // RVA: 0x351380 VA: 0x180351380
     public void OpenChest(ItemData itemData)
@@ -342,241 +155,51 @@ public partial class ChestOpening : MonoBehaviour
         this.canSkip = false;
         this.skipped = false;
         this.itemData = itemData;
-        if (this.chestAnimator == null)
+        this.chestAnimator.Play("Open");
+        this.StartCoroutine(this.AnimateOpening(itemData));
+        this.rollingItems = RunUnlockables.availableItems[itemData.rarity].ToList();
+        if (this.rollingItems.Count > 2)
         {
-            var obj5 = this.chestAnimator;
+            this.rollingItems.Remove(itemData);
         }
-        else
-        {
-            this.chestAnimator.Play("Open");
-            ChestOpening._AnimateOpening_d__48 obj6 = (global::ChestOpening._AnimateOpening_d__48)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(global::ChestOpening._AnimateOpening_d__48));
-            obj6.__1__state = 0;
-            obj6.__4__this = this;
-            obj6.itemData = itemData;
-            Coroutine coroutine1 = (Coroutine)(((MonoBehaviour)(object)(this)).StartCoroutine((System.Collections.IEnumerator)(object)(obj6)));
-            RuntimeHelpers.RunClassConstructor(typeof(RunUnlockables).TypeHandle);
-            if (itemData != null)
-            {
-                Dictionary<EItemRarity, List<ItemData>> dictionary21 = RunUnlockables.availableItems;
-                if (dictionary21 != null)
-                {
-                    var obj9 = dictionary21[itemData.rarity];
-                    List<ItemData> list11 = Enumerable.ToList<ItemData>(obj9);
-                    this.rollingItems = list11;
-                    if (this.rollingItems == null)
-                    {
-                        var obj11 = this.rollingItems;
-                    }
-                    else
-                    {
-                        Func<ItemData, int> func22;
-                        int num1 = global::WebPort.Raw.L(this.rollingItems)._size;
-                        if (num1 <= 2)
-                        {
-                            var obj14 = this.rollingItems;
-                        }
-                        else
-                        {
-                            bool flag1 = this.rollingItems.Remove(itemData);
-                        }
-                        List<ItemData> list12 = this.rollingItems;
-                        RuntimeHelpers.RunClassConstructor(typeof(ChestOpening.__c).TypeHandle);
-                        Func<ItemData, int> func21 = ChestOpening.__c.__9__33_0;
-                        if (func21 != null)
-                        {
-                            func22 = func21;
-                        }
-                        else
-                        {
-                            ChestOpening.__c obj18 = ChestOpening.__c.__9;
-                            Func<ItemData, int> func23 = new Func<ItemData, int>(obj18._OpenChest_b__33_0);
-                            ChestOpening.__c.__9__33_0 = func23;
-                            func22 = func23;
-                        }
-                        IOrderedEnumerable<ItemData> orderedEnumerable11 = Enumerable.OrderBy<ItemData, int>(list12, func22);
-                        List<ItemData> list13 = Enumerable.ToList<ItemData>(orderedEnumerable11);
-                        this.rollingItems = list13;
-                        return;
-                    }
-                }
-            }
-        }
-        throw new NullReferenceException();
+        this.rollingItems = this.rollingItems.OrderBy(x => MyRandom.random.Next()).ToList();
     }
     // RVA: 0x351AA0 VA: 0x180351AA0
     public void Update()
     {
-        object obj24;
-        List<ItemData> list11;
-        int num1;
-        if (this.canSkip)
+        if (this.canSkip && SaveManager.__field_Instance != null && SaveManager.__field_Instance.config != null)
         {
-            RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
-            SaveManager saveManager1 = SaveManager.__field_Instance;
-            if (saveManager1 != null)
+            if (MyInputManager.GetButtonDown(MyInputManager.Interact) || Input.GetMouseButtonDown(0))
             {
-                if ((SaveManager.__field_Instance).config != null)
-                {
-                    RuntimeHelpers.RunClassConstructor(typeof(MyInputManager).TypeHandle);
-                    if (MyInputManager.GetButtonDown(MyInputManager.Interact))
-                    {
-                        this.skipped = true;
-                    }
-                    else if (!(Input.GetMouseButtonDown(0)))
-                    {
-                    }
-                    else
-                    {
-                        this.skipped = true;
-                    }
-                }
+                this.skipped = true;
             }
         }
         if (this.opened)
         {
-            goto L_180351fee;
+            float speed = this.itemData.rarity == EItemRarity.Common ? 2f
+                : this.itemData.rarity == EItemRarity.Rare ? 1.4f : 1f;
+            float t = Mathf.Clamp01(Time.deltaTime * speed);
+            this.itemIcon.transform.localPosition = Vector3.Lerp(this.itemIcon.transform.localPosition, this.desiredPosition, t);
+            this.itemIcon.transform.localScale = Vector3.Lerp(this.itemIcon.transform.localScale, Vector3.one, t);
         }
-        L_180351e2b:
-        if (this.spinning)
+        if (this.spinning && Time.time > this.nextIconUpdate)
         {
-            goto L_180351ff0;
-        }
-        L_180351ef0:
-        float real1 = this.defaultFov;
-        float real2 = this.desiredFov;
-        float real3 = Time.deltaTime;
-        float real4 = (0f > real3 * 14.0f) == true ? 0f : ((real3 * 14.0f) > (1.0f)) == false ? real3 * 14.0f : 1.0f;
-        this.desiredFov = (real1 - real2) * real4 + real2;
-        if (this.cam != null)
-        {
-            goto L_180351ff2;
-        }
-        var obj22 = this.cam;
-        L_180351fed:
-        throw new NullReferenceException();
-        L_180351ff2:
-        Camera camera1 = this.cam;
-        float real5 = this.cam.fieldOfView;
-        float real6 = this.desiredFov;
-        float real7 = Time.deltaTime;
-        float real8 = (0f > real7 * 15.0f) == true ? 0f : ((real7 * 15.0f) > (1.0f)) == false ? real7 * 15.0f : 1.0f;
-        camera1.fieldOfView = (real6 - real5) * real8 + real5; return;
-        goto L_180351ff1;
-        L_180351ff0:
-        float real9 = Time.time;
-        if (((real9) > (this.nextIconUpdate)) == false)
-        {
-            goto L_180351ef0;
-        }
-        if (this.rollingItems == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (global::WebPort.Raw.L(this.rollingItems)._size == 1)
-        {
-            if (this.rollingItems == null)
+            int idx;
+            if (this.rollingItems.Count == 1)
             {
-                throw new NullReferenceException();
+                idx = 0;
             }
-            var obj25 = this.rollingItems;
-            list11 = this.rollingItems;
-            num1 = 0;
-        }
-        else
-        {
-            float real10 = Time.time;
-            int num2 = this.index;
-            this.index = num2 + 0x1;
-            this.nextIconUpdate = real10 + 0.06f;
-            if (this.rollingItems == null)
+            else
             {
-                throw new NullReferenceException();
+                int old = this.index;
+                this.index = old + 1;
+                this.nextIconUpdate = Time.time + 0.06f;
+                idx = old % this.rollingItems.Count;
             }
-            int num3 = global::WebPort.Raw.L(this.rollingItems)._size;
-            int num4 = checked((int)(unchecked((int)(num2)) / unchecked((int)(num3))));
-            list11 = this.rollingItems;
-            num1 = unchecked((int)(num2) - num4 * (int)(num3));
+            this.itemIcon.texture = this.rollingItems[idx].GetIcon();
         }
-        RawImage rawImage1 = this.itemIcon;
-        ItemData itemData1 = list11[num1];
-        if (itemData1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        Texture texture1 = itemData1.GetIcon();
-        if (rawImage1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        rawImage1.texture = texture1;
-        goto L_180351ef0;
-        L_180351ff1:
-        goto L_180351fef;
-        L_180351fee:
-        if (this.itemData == null)
-        {
-            throw new NullReferenceException();
-        }
-        float real11 = this.itemData.rarity != EItemRarity.Common ? this.itemData.rarity != EItemRarity.Rare ? 1.0f : 1.4f : 2.0f;
-        if (this.itemIcon == null)
-        {
-            throw new NullReferenceException();
-        }
-        Transform transform1 = this.itemIcon.transform;
-        if (this.itemIcon == null)
-        {
-            throw new NullReferenceException();
-        }
-        Transform transform2 = this.itemIcon.transform;
-        if (transform2 == null)
-        {
-            throw new NullReferenceException();
-        }
-        Vector3 vector31 = transform2.localPosition;
-        float real12 = this.desiredPosition.y;
-        float real13 = this.desiredPosition.z;
-        float real14 = vector31.x;
-        float real15 = vector31.y;
-        float real16 = vector31.z;
-        float real17 = this.desiredPosition.x;
-        float real18 = Time.deltaTime;
-        float real19 = (0f > real18 * real11) == true ? 0f : ((real18 * real11) > (1.0f)) == false ? real18 * real11 : 1.0f;
-        if (transform1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        transform1.localPosition = new Vector3 { x = (real17 - real14) * real19 + real14, y = (real12 - real15) * real19 + real15, z = (real13 - real16) * real19 + real16 };
-        if (this.itemIcon == null)
-        {
-            throw new NullReferenceException();
-        }
-        Transform transform3 = this.itemIcon.transform;
-        if (this.itemIcon == null)
-        {
-            throw new NullReferenceException();
-        }
-        Transform transform4 = this.itemIcon.transform;
-        if (transform4 == null)
-        {
-            throw new NullReferenceException();
-        }
-        vector31 = transform4.localScale;
-        float real23 = vector31.z;
-        float real24 = vector31.y;
-        float real25 = vector31.x;
-        float real26 = Vector3.one.y;
-        float real27 = Vector3.one.z;
-        Vector3 vector32 = Vector3.one;
-        float real28 = Time.deltaTime;
-        float real29 = (0f > real28 * real11) == true ? 0f : ((real28 * real11) > (1.0f)) == false ? real28 * real11 : 1.0f;
-        if (transform3 == null)
-        {
-            throw new NullReferenceException();
-        }
-        float real30 = (vector32.x - real25) * real29 + real25;
-        transform3.localScale = new Vector3 { x = real30, y = (real26 - real24) * real29 + real24, z = (real27 - real23) * real29 + real23 };
-        goto L_180351e2b;
-        L_180351fef: ;
+        this.desiredFov = Mathf.Lerp(this.desiredFov, this.defaultFov, Mathf.Clamp01(Time.deltaTime * 14f));
+        this.cam.fieldOfView = Mathf.Lerp(this.cam.fieldOfView, this.desiredFov, Mathf.Clamp01(Time.deltaTime * 15f));
     }
     // RVA: 0x3512F0 VA: 0x1803512F0
     public IEnumerator AnimateOpening(ItemData itemData)

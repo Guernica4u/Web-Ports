@@ -21,15 +21,23 @@ using Assets.Scripts.Menu.Shop;
 using Assets.Scripts.Saves___Serialization.Progression;
 using Assets.Scripts.UI;
 using Assets.Scripts.UI.Mouse;
-using Assets.Scripts.Actors.Enemies;
 using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Inventory__Items__Pickups;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+using Assets.Scripts.Inventory__Items__Pickups.Weapons;
+using Assets.Scripts.Inventory__Items__Pickups.Upgrades;
+using Assets.Scripts.Saves___Serialization.Progression.Challenges;
+using Assets.Scripts.UI.HUD;
+using Assets.Scripts.UI.InGame.Levelup;
+using Assets.Scripts.UI.InGame.Rewards;
+using Assets.Scripts.UI.Menu.Windows;
+using Assets.Scripts._Data.Tomes;
+using Utility;
+using Assets.Scripts.Actors.Enemies;
 using Assets.Scripts.Camera;
 using Assets.Scripts.Game.Combat;
 using Assets.Scripts.Game.Spawning.New;
-using Assets.Scripts.Inventory__Items__Pickups;
 using Assets.Scripts.Inventory__Items__Pickups.AbilitiesPassive.Implementations;
-using Assets.Scripts.Inventory__Items__Pickups.Items;
-using Assets.Scripts.Inventory__Items__Pickups.Weapons;
 using Assets.Scripts.Movement;
 using Assets.Scripts.Settings___Saves.SaveFiles;
 using Assets.Scripts.Utility.Controllers;
@@ -263,25 +271,9 @@ public partial class ItemPurchasedUI : MonoBehaviour
     // RVA: 0x5691D0 VA: 0x1805691D0
     public void Close()
     {
-        object obj1;
         this.StopAllCoroutines();
-        if (this.content == null)
-        {
-            obj1 = this.content;
-        }
-        else
-        {
-            this.content.SetActive(false);
-            if (this.ps == null)
-            {
-                obj1 = this.ps;
-            }
-            else
-            {
-                this.ps.Stop(); return;
-            }
-        }
-        throw new NullReferenceException();
+        this.content.SetActive(false);
+        this.ps.Stop();
     }
     // RVA: 0x5696A0 VA: 0x1805696A0
     public ItemPurchasedUI() : base()

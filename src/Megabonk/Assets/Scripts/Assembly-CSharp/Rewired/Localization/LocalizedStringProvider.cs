@@ -1,3 +1,10 @@
+using System.Collections;
+using System.Reflection;
+using System.Text;
+using Rewired;
+using TMPro;
+using UnityEngine.TextCore;
+using UnityEngine.UI;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5288
 
@@ -61,7 +68,21 @@ namespace Rewired.Localization
         }
         // RVA: 0x3A4E90 VA: 0x1803A4E90 Slot: 19
         public virtual bool TryLoadLocalizedStringData()
-{ global::WebPort.NotPorted.Hit("Rewired.Localization.LocalizedStringProvider.TryLoadLocalizedStringData()"); return default; }
+        {
+            this._dictionary.Clear();
+            if (this._localizedStringsFile != null)
+            {
+                try
+                {
+                    this._dictionary = JsonParser.FromJson<Dictionary<string, string>>(this._localizedStringsFile.text);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError(ex);
+                }
+            }
+            return this._dictionary.Count > 0;
+        }
         // RVA: 0x3A4E00 VA: 0x1803A4E00 Slot: 14
         public override bool TryGetLocalizedString(string key, out string result)
         {

@@ -963,67 +963,6 @@ public partial class RotatingProjectiles
     }
 }
 
-public partial class XpDamager
-{
-    public void HitEnemy(Collider collider)
-    {
-        if (this.enemyHitCooldowns.TryGetValue(collider, out float lastHit))
-        {
-            if (this.hitCooldown > MyTime.time - lastHit) return;
-        }
-        if (!EnemyManager.Instance.GetEnemy(collider, out Enemy enemy)) return;
-        if (enemy == null) return;
-        if (enemy.IsDead()) return;
-
-        this.enemyHitCooldowns[collider] = MyTime.time;
-        DamageContainer damageContainer = WeaponUtility.GetDamageContainer(XpDamager.reuseDc, this.damage, ItemShatteredWisdom.procCoefficient, XpDamager.damageSource, this.dir, enemy);
-        XpDamager.reuseDc = damageContainer;
-        enemy.DamageFromPlayerOther(XpDamager.reuseDc);
-        EffectManager.Instance.EnemyHitEffect(this.transform.position, this.dir, enemy != null, EWeapon.None, null, true);
-    }
-}
-
-namespace Assets.Scripts.Inventory__Items__Pickups.Weapons.Projectiles
-{
-    public partial class ProjectileBase
-    {
-        public virtual bool HitEnemy(Collider collider, Vector3 normal)
-        {
-            if (this.lastHitEnemy == collider) return false;
-            if (this.hitEnemies.Contains(collider)) return false;
-
-            bool found = EnemyManager.Instance.collidersToEnemies.TryGetValue(collider, out Enemy enemy);
-            if (!found) MyLogger.LogErrorInBuild("AAH COLLIDER TO ENEMY FAILED? WTF?", null);
-            if (enemy != null && enemy.IsDeadOrDyingNextFrame()) return false;
-            if (!found) return false;
-            if (enemy.IsDead()) return false;
-
-            this.lastHitEnemy = collider;
-            Vector3 direction = this.GetMovementDirection().normalized;
-            DamageContainer damageContainer = WeaponUtility.GetDamageContainer(this.weaponBase, this, enemy, direction, -1f);
-            enemy.DamageFromPlayerWeapon(damageContainer);
-            if (enemy.IsDead()) this.lastHitEnemy = null;
-
-            this.weaponAttack.ProjectileHit(collider.ClosestPoint(this.transform.position), this.GetMovementDirection(), true, true);
-            if (this.bounces++ >= this.maxBounces) this.ProjectileDone();
-
-            if (this.weaponBase.weaponData.amplificationMode == EAmplificationMode.None)
-            {
-                if (this.weaponBase.weaponData.canBounce)
-                {
-                    this.FindMovementDirection();
-                    if ((this.direction - Vector3.zero).sqrMagnitude < 1e-10f) this.ProjectileDone();
-                }
-            }
-            else if (this.weaponBase.weaponData.amplificationMode == EAmplificationMode.Pierce)
-            {
-                this.hitEnemies.Add(collider);
-            }
-            return true;
-        }
-    }
-}
-
 namespace Assets.Scripts.Game.Combat.EnemySpecialAttacks
 {
     public partial class EnemyProjectileMud

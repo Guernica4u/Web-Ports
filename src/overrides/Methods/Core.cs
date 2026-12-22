@@ -600,20 +600,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
     }
 }
 
-namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
-{
-    public partial class WeaponBase
-    {
-        public void Upgrade(List<StatModifier> upgradeOffer)
-        {
-            this.level += 1;
-            if (upgradeOffer == null || upgradeOffer.Count == 0) return;
-            this.upgrades.Add(upgradeOffer);
-            foreach (StatModifier m in upgradeOffer) this.UpdateStat(m.stat);
-        }
-    }
-}
-
 namespace Assets.Scripts.UI.InGame.Levelup
 {
     public partial class EncounterWindows

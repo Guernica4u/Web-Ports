@@ -3726,31 +3726,11 @@ namespace Assets.Scripts.Saves___Serialization.Progression.Achievements
         // RVA: 0x3FA280 VA: 0x1803FA280
         public static void OnPotBroken()
         {
-            RuntimeHelpers.RunClassConstructor(typeof(MyAchievements).TypeHandle);
-            if (MyAchievements.IsAchievementDone("a_xpTome"))
-            {
-                return;
-            }
-            RuntimeHelpers.RunClassConstructor(typeof(RunStats).TypeHandle);
-            int num1 = RunStats.GetStat(nameof(EMyStat.potsBroken));
-            if (DataManager.Instance == null)
-            {
-                DataManager dataManager1 = DataManager.Instance;
-            }
-            else
-            {
-                MyAchievement myAchievement1 = DataManager.Instance.GetAchievement("a_xpTome");
-                if (myAchievement1 != null)
-                {
-                    if (num1 < myAchievement1.targetValue)
-                    {
-                        return;
-                    }
-                    bool flag2 = MyAchievements.TryUnlock("a_xpTome");
-                    return;
-                }
-            }
-            throw new NullReferenceException();
+            if (global::Assets.Scripts.Saves___Serialization.Progression.Unlocks.MyAchievements.IsAchievementDone("a_xpTome")) return;
+            int potsBroken = global::Assets.Scripts.Saves___Serialization.Progression.Stats.RunStats.GetStat(global::Assets.Scripts.Saves___Serialization.Progression.Stats.EMyStat.potsBroken);
+            global::Assets.Scripts.Saves___Serialization.Progression.Achievements.MyAchievement achievement = DataManager.Instance.GetAchievement("a_xpTome");
+            if (potsBroken < achievement.targetValue) return;
+            global::Assets.Scripts.Saves___Serialization.Progression.Unlocks.MyAchievements.TryUnlock("a_xpTome");
         }
         // RVA: 0x3F8EB0 VA: 0x1803F8EB0
         public static void OnInteracted(BaseInteractable interactable, bool success)

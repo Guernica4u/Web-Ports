@@ -22,6 +22,9 @@ using Assets.Scripts.Objects.Pooling;
 using Assets.Scripts.UI.InGame.Rewards;
 using Assets.Scripts._Data;
 using Assets.Scripts._Data.MapsAndStages;
+using TMPro;
+using UnityEngine.UI;
+using Assets.Scripts.Inventory__Items__Pickups.Interactables;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5585
 
@@ -289,24 +292,23 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
         // RVA: 0x44DAC0 VA: 0x18044DAC0
         public static string GetModificationString(EStatModifyType modifyType, EStat stat, float value, bool addOneToMultiplication = true, bool usePrefix = true)
         {
-            string prefix = "", suffix = "";
+            string suffix = "", prefix = "";
+            float v = value;
             if (modifyType == EStatModifyType.Flat)
             {
-                if (IsPercentStat(stat)) { value *= 100f; suffix = "%"; }
-                else if (value >= 0f) prefix = "+";
+                switch ((int)stat)
+                {
+                    case 4: case 5: case 17: case 18: case 19: case 27: case 30: case 38: suffix = "%"; v = value * 100f; break;
+                    default: if (value >= 0f) prefix = "+"; break;
+                }
             }
-            else if (modifyType == EStatModifyType.Multiplication)
-            {
-                suffix = "x";
-                if (addOneToMultiplication) value += 1f;
-            }
-            else if ((int)modifyType == 0) { value *= 100f; suffix = "%"; }
-
+            else if (modifyType == EStatModifyType.Addition) { suffix = "%"; v = value * 100f; }
+            else if (modifyType == EStatModifyType.Multiplication) { suffix = "x"; v = addOneToMultiplication ? value + 1f : value; }
+            double r = Math.Round((double)v, 2, MidpointRounding.ToEven);
             if (!usePrefix) prefix = "";
-            double rounded = Math.Round(value, 2);
-            if (suffix == "x") return prefix + MyStringUtil.ShowOnlyDecimals((float)rounded) + suffix;
-            double oneDecimal = Math.Round(rounded, 1);
-            return string.Format(oneDecimal == Math.Floor(oneDecimal) ? "{0}{1:N0}{2}" : "{0}{1:N1}{2}", prefix, rounded, suffix);
+            if (suffix == "x") return prefix + MyStringUtil.ShowOnlyDecimals((float)r) + suffix;
+            bool whole = Math.Round(r, 1, MidpointRounding.ToEven) % 1.0 == 0.0;
+            return string.Format(whole ? "{0}{1:N0}{2}" : "{0}{1:N1}{2}", prefix, (float)r, suffix);
         }
         // RVA: 0x44E920 VA: 0x18044E920
         public static string GetWeaponModificationString(EStatModifyType modifyType, EStat stat, float value, bool addOneToMultiplication = true)
@@ -348,11 +350,12 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
         public static EStatCategory GetStatCategory(EStat eStat)
         {
             int s = (int)eStat;
-            if (s <= 8) return (EStatCategory)1;
-            if (s == 13 || s == 14 || s == 44 || s > 46) return (EStatCategory)6;
-            if (s <= 24 || s == 42 || s == 43 || s == 45) return (EStatCategory)0;
-            if (s <= 28 || s == 46) return (EStatCategory)2;
-            return (EStatCategory)3;
+            if (s <= 8) return EStatCategory.Defensive;
+            if (s <= 12 || (s >= 15 && s <= 24) || s == 42 || s == 43 || s == 45) return EStatCategory.Offensive;
+            if ((s >= 25 && s <= 28) || s == 46) return EStatCategory.Movement;
+            if (s >= 29 && s <= 41) return EStatCategory.Utility;
+            UnityEngine.Debug.LogError("Stat has not been categorized by idot developer: " + eStat);
+            return EStatCategory.Null;
         }
     }
 }

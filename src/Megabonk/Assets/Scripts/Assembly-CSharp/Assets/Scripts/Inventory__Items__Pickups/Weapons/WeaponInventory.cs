@@ -1,31 +1,42 @@
 using System.Linq;
+using UnityEngine.UI;
+using TMPro;
+using Assets.Scripts.Actors.Player;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+using Assets.Scripts.Inventory__Items__Pickups.Weapons;
+using Assets.Scripts.Inventory__Items__Pickups.Upgrades;
+using Assets.Scripts.Managers;
+using Assets.Scripts.Menu.Shop;
+using Assets.Scripts.Saves___Serialization.Progression;
+using Assets.Scripts.Saves___Serialization.Progression.Achievements;
+using Assets.Scripts.Saves___Serialization.Progression.Unlocks;
+using Assets.Scripts.Saves___Serialization.SaveFiles;
+using Assets.Scripts.UI;
+using Assets.Scripts.UI.HUD;
+using Assets.Scripts.UI.InGame.Levelup;
+using Assets.Scripts.UI.InGame.Rewards;
+using Assets.Scripts.UI.Localization;
+using Assets.Scripts.UI.Menu.Windows;
+using Assets.Scripts._Data;
+using Assets.Scripts._Data.ShopItems;
+using Assets.Scripts._Data.Tomes;
+using Utility;
 using Actors.Enemies;
 using Assets.Scripts.Actors;
 using Assets.Scripts.Actors.Enemies;
-using Assets.Scripts.Actors.Player;
 using Assets.Scripts.Game.Combat;
 using Assets.Scripts.Game.Combat.EnemyDebuffs;
 using Assets.Scripts.Game.Spawning;
 using Assets.Scripts.Game.Spawning.New.Summoners;
 using Assets.Scripts.Game.Spawning.New.Timelines;
-using Assets.Scripts.Inventory__Items__Pickups.Weapons;
-using Assets.Scripts.Managers;
-using Assets.Scripts.Menu.Shop;
-using Assets.Scripts.Saves___Serialization.Progression.Achievements;
-using Assets.Scripts.UI.Localization;
-using Assets.Scripts._Data;
-using Utility;
 using Assets.Scripts.Game.Combat.EnemySpecialAttacks;
 using Assets.Scripts.Game.Combat.EnemySpecialAttacks.Implementations;
 using Assets.Scripts.Inventory.Stats;
-using Assets.Scripts.Inventory__Items__Pickups.Items;
 using Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations;
 using Assets.Scripts.Inventory__Items__Pickups.Pickups;
 using Assets.Scripts.Inventory__Items__Pickups.Weapons.Attacks;
 using Assets.Scripts.Inventory__Items__Pickups.Weapons.Projectiles;
-using Assets.Scripts.Saves___Serialization.Progression.Unlocks;
 using Assets.Scripts.UI.Mouse;
-using Assets.Scripts._Data.Tomes;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 5555
 
@@ -56,79 +67,15 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
         // RVA: 0x4325E0 VA: 0x1804325E0
         public void AddWeapon(WeaponData weaponData, List<StatModifier> upgradeOffer)
         {
-            unsafe
-            {
-                object obj7;
-                Dictionary<EWeapon, WeaponBase> dictionary21;
-                RuntimeHelpers.RunClassConstructor(typeof(ChallengesTracker).TypeHandle);
-                if (ChallengesTracker.HasChallengeModifier("no_weapons"))
-                {
-                    return;
-                }
-                RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-                if (weaponData == null)
-                {
-                    return;
-                }
-                if (weaponData != null)
-                {
-                    goto L_180432801;
-                }
-                L_180432800:
-                throw new NullReferenceException();
-                L_180432801:
-                if (this.weapons == null)
-                {
-                    throw new NullReferenceException();
-                }
-                EWeapon eWeapon1 = weaponData.eWeapon;
-                if (!(this.weapons.ContainsKey(weaponData.eWeapon)))
-                {
-                    if (DataManager.Instance == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    Dictionary<EWeapon, WeaponBase> dictionary22 = this.weapons;
-                    WeaponData weaponData1 = DataManager.Instance.GetWeapon(eWeapon1);
-                    WeaponBase weaponBase1 = new WeaponBase(weaponData1);
-                    if (dictionary22 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    dictionary22.Add(eWeapon1, weaponBase1);
-                }
-                else
-                {
-                    if (this.weapons == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    Dictionary<EWeapon, WeaponBase> dictionary23 = this.weapons;
-                    var obj14 = this.weapons[eWeapon1];
-                    if (obj14 == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    obj14.Upgrade(upgradeOffer);
-                }
-                this.CheckMaxed();
-                if (weaponData.hasCrosshair)
-                {
-                    this.hasAimableWeapon = true;
-                }
-                Action<WeaponBase> action11 = WeaponInventory.A_WeaponAdded;
-                if (action11 != null)
-                {
-                    if (this.weapons == null)
-                    {
-                        throw new NullReferenceException();
-                    }
-                    Action<WeaponBase> action12 = WeaponInventory.A_WeaponAdded;
-                    var obj17 = this.weapons[eWeapon1];
-                    action12.Invoke(obj17);
-                }
-                return;
-            }
+            if (ChallengesTracker.HasChallengeModifier("no_weapons")) return;
+            if (weaponData == null) return;
+            if (!this.weapons.ContainsKey(weaponData.eWeapon))
+                this.weapons.Add(weaponData.eWeapon, new WeaponBase(DataManager.Instance.GetWeapon(weaponData.eWeapon)));
+            else
+                this.weapons[weaponData.eWeapon].Upgrade(upgradeOffer);
+            this.CheckMaxed();
+            if (weaponData.hasCrosshair) this.hasAimableWeapon = true;
+            WeaponInventory.A_WeaponAdded?.Invoke(this.weapons[weaponData.eWeapon]);
         }
         // RVA: 0x4330B0 VA: 0x1804330B0
         public void ToggleWeapon(EWeapon eWeapon, bool enable)

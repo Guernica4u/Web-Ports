@@ -8,6 +8,7 @@ using Assets.Scripts.Saves___Serialization.Progression.Stats;
 using Assets.Scripts.Saves___Serialization.SaveFiles;
 using Assets.Scripts.UI.InGame.Rewards;
 using Assets.Scripts.Utility;
+using Assets.Scripts.Inventory__Items__Pickups;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4959
 
@@ -87,93 +88,17 @@ public partial class ItemsHud : MonoBehaviour
     // RVA: 0x53A060 VA: 0x18053A060
     public void OnItemAdded(EItem item)
     {
-        object obj19;
-        if (this.itemToPrefab != null)
+        if (!this.itemToPrefab.ContainsKey(item))
         {
-            goto L_18053a2af;
+            GameObject element = UnityEngine.Object.Instantiate<GameObject>(this.prefab, this.prefab.transform.parent);
+            ItemsHudElementPrefab elementPrefab = element.GetComponent<ItemsHudElementPrefab>();
+            elementPrefab.gameObject.SetActive(true);
+            this.itemToPrefab.Add(item, elementPrefab);
+            ItemData itemData = DataManager.Instance.GetItem(item);
+            elementPrefab.icon.texture = itemData.GetIcon();
         }
-        var obj7 = this.itemToPrefab;
-        L_18053a2ae:
-        throw new NullReferenceException();
-        L_18053a2af:
-        if (!(this.itemToPrefab.ContainsKey(item)))
-        {
-            if (this.prefab == null)
-            {
-                throw new NullReferenceException();
-            }
-            GameObject gameObject1 = this.prefab;
-            Transform transform1 = this.prefab.transform;
-            if (transform1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            Transform transform2 = (Transform)(((Transform)(object)(transform1)).parent);
-            RuntimeHelpers.RunClassConstructor(typeof(UnityEngine.Object).TypeHandle);
-            GameObject gameObject2 = UnityEngine.Object.Instantiate<GameObject>(gameObject1, transform2);
-            if (gameObject2 == null)
-            {
-                throw new NullReferenceException();
-            }
-            ItemsHudElementPrefab itemsHudElementPrefab1 = gameObject2.GetComponent<ItemsHudElementPrefab>();
-            if (itemsHudElementPrefab1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            GameObject gameObject3 = itemsHudElementPrefab1.gameObject;
-            if (gameObject3 == null)
-            {
-                throw new NullReferenceException();
-            }
-            gameObject3.SetActive(true);
-            if (this.itemToPrefab == null)
-            {
-                throw new NullReferenceException();
-            }
-            this.itemToPrefab.Add(item, itemsHudElementPrefab1);
-            if (DataManager.Instance == null)
-            {
-                throw new NullReferenceException();
-            }
-            ItemData itemData1 = DataManager.Instance.GetItem(item);
-            if (itemData1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            RawImage rawImage1 = itemsHudElementPrefab1.icon;
-            Texture texture1 = itemData1.GetIcon();
-            if (rawImage1 == null)
-            {
-                throw new NullReferenceException();
-            }
-            rawImage1.texture = texture1;
-        }
-        if (this.itemToPrefab == null)
-        {
-            throw new NullReferenceException();
-        }
-        var obj17 = this.itemToPrefab[item];
-        RuntimeHelpers.RunClassConstructor(typeof(MyPlayer).TypeHandle);
-        MyPlayer myPlayer1 = MyPlayer.Instance;
-        if (myPlayer1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        if (myPlayer1.inventory == null)
-        {
-            throw new NullReferenceException();
-        }
-        ItemInventory itemInventory1 = myPlayer1.inventory.itemInventory;
-        if (itemInventory1 == null)
-        {
-            throw new NullReferenceException();
-        }
-        int num1 = itemInventory1.GetAmount(item);
-        if (obj17 == null)
-        {
-            throw new NullReferenceException();
-        }
-        obj17.SetAmount(num1); return;
+        ItemsHudElementPrefab existing = this.itemToPrefab[item];
+        existing.SetAmount(MyPlayer.Instance.inventory.itemInventory.GetAmount(item));
     }
     // RVA: 0x53A2C0 VA: 0x18053A2C0
     public void OnItemRemoved(EItem item, bool showEffect)

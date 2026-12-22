@@ -1,3 +1,5 @@
+using System.IO;
+using System.Runtime.InteropServices;
 // COMPILE-GATE OUTPUT -- NOT FAITHFUL SOURCE: every member is public and readonly is dropped (--publicize); `(byte*)E` raw bases route through __addr(E) (--raw-addr). Built to measure compiler errors, not to read.
 // Decompiled by il2csharp | Assembly-CSharp.dll | TypeDefIndex: 4929
 
@@ -128,38 +130,18 @@ public partial class PhotosensWarning : MonoBehaviour
     // RVA: 0x51D5C0 VA: 0x18051D5C0
     public void Confirm()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(SaveManager).TypeHandle);
         SaveManager saveManager1 = SaveManager.__field_Instance;
-        if (saveManager1 != null)
+        if (saveManager1 == null || saveManager1.config == null || saveManager1.config.otherSettings == null)
         {
-            object obj2;
-            if (saveManager1.config == null)
-            {
-                obj2 = saveManager1.config;
-            }
-            else
-            {
-                ConfigSettingsExtra configSettingsExtra1 = saveManager1.config.otherSettings;
-                if (configSettingsExtra1 == null)
-                {
-                    obj2 = saveManager1.config;
-                }
-                else
-                {
-                    configSettingsExtra1.hasAcceptedPhotoSensitivity = true;
-                    if (this.window == null)
-                    {
-                        obj2 = saveManager1.config;
-                        var obj4 = this.window;
-                    }
-                    else
-                    {
-                        this.window.SetActive(false); return;
-                    }
-                }
-            }
+            throw new NullReferenceException();
         }
-        throw new NullReferenceException();
+        saveManager1.config.otherSettings.hasAcceptedPhotoSensitivity = true;
+        if (this.window == null)
+        {
+            throw new NullReferenceException();
+        }
+        this.window.SetActive(false);
+        saveManager1.SaveConfig();
     }
     // RVA: 0x3321F0 VA: 0x1803321F0
     public PhotosensWarning() : base()

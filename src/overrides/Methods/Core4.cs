@@ -27,141 +27,6 @@ using Assets.Scripts._Data.Tomes;
 using Utility;
 
 // Hand-ported: enemy scaling, spawning cards, gold, items, targeting and status effects.
-namespace Assets.Scripts.Game.Combat
-{
-    public static partial class CombatScaling
-    {
-        private static float Base(float perMinute) => PlayerStats.GetStat(EStat.EnemyScalingMultiplier) * (perMinute * (MyTime.difficultyTimer / 60f));
-
-        public static float GetStageDamageMultiplier()
-        {
-            int i = MapController.index;
-            return i == 0 ? 0f : i == 1 ? 2f : i == 2 ? 4f : Mathf.Pow(20f, i) - 1f;
-        }
-
-        public static float GetStageHpMultiplier()
-        {
-            int i = MapController.index;
-            float d = PlayerStats.GetStat(EStat.Difficulty) * 0.45f + 1f;
-            return i == 0 ? 0f : i == 1 ? d * 27f : i == 2 ? d * 145f : Mathf.Pow(20f, i) - 1f;
-        }
-
-        public static float GetStageSpeedMultiplier()
-        {
-            int i = MapController.index;
-            return i == 0 ? 0f : i == 1 ? 0.18f : i == 2 ? 0.46f : Mathf.Pow(5f, i) - 1f;
-        }
-
-        public static float GetDamageMultiplierAddition(out float baseAddition, out float swarmAddition, out float stageAddition)
-        {
-            baseAddition = Base(CombatScaling.damageMultiplicationPerMinute);
-            swarmAddition = Mathf.Pow(2f, MyTime.finalSwarmTimer / 60f) - 1f;
-            stageAddition = GetStageDamageMultiplier();
-            return baseAddition + swarmAddition + stageAddition;
-        }
-
-        public static float GetHpMultiplierAddition(out float baseAddition, out float swarmAddition, out float stageAddition)
-        {
-            baseAddition = Base(CombatScaling.hpMultiplicationPerMinute);
-            swarmAddition = Mathf.Pow(4f, MyTime.finalSwarmTimer / 60f) - 1f;
-            stageAddition = GetStageHpMultiplier();
-            return baseAddition + swarmAddition + stageAddition;
-        }
-
-        public static float GetSpeedMultiplierAddition(out float baseAddition, out float swarmAddition, out float stageAddition)
-        {
-            baseAddition = Base(CombatScaling.speedMultiplicationPerMinute);
-            swarmAddition = Mathf.Clamp(CombatScaling.GetFinalSwarmMultiplier() * 0.5f, 0f, 20f);
-            stageAddition = GetStageSpeedMultiplier();
-            return baseAddition + swarmAddition + stageAddition;
-        }
-    }
-}
-
-namespace Assets.Scripts.Game.Spawning.New
-{
-    public partial class BaseSummoner
-    {
-        public virtual List<EnemyCard> GenerateCards(List<EEnemy> enemies)
-        {
-            var cards = new List<EnemyCard>();
-            foreach (EEnemy e in enemies)
-            {
-                EnemyData d = DataManager.Instance.GetEnemyData(e);
-                cards.Add(new EnemyCard(d, false));
-                cards.Add(new EnemyCard(d, true));
-            }
-            cards.Sort((a, b) => a.cost.CompareTo(b.cost));
-            return cards;
-        }
-
-        public EnemyCard GetRandomCard(bool useWeights)
-        {
-            var can = new List<EnemyCard>();
-            foreach (EnemyCard c in this.isWaveMode ? this.waveModeCards : this.cards) if (this.credits >= c.cost) can.Add(c);
-            if (can.Count == 0) return null;
-            if (!useWeights) return can.OrderByDescending(c => c.cost).FirstOrDefault();
-            float roll = (float)MyRandom.random.NextDouble() * can.Sum(c => c.weight), acc = 0f;
-            foreach (EnemyCard c in can) { acc += c.weight; if (acc > roll) return c; }
-            return null;
-        }
-    }
-
-    public partial class SummonerController
-    {
-        public void Cleanup()
-        {
-            InteractableBossSpawner.A_BossDefeated -= this.OnBossDied;
-            foreach (BaseSummoner s in this.summoners.ToArray()) { this.summoners.Remove(s); s.Cleanup(); }
-        }
-
-        public void TryAddNewEnemyCard()
-        {
-            this.lastAddedNewEnemyTime = Mathf.RoundToInt(MyTime.stageTimer);
-            if (this.hadEventThisTick || this.isFinalSwarmStarted || this.swarmSummoner != null) return;
-            if (!this.stageSummoner.AddEnemyToPoolAndPickNewCard(null, out EEnemy e)) return;
-            this.stageSummoner.isWaveMode = true;
-            this.stageSummoner.waveModeOverAtTime = this.timeline.checkNewEnemyInterval * 0.5f + MyTime.time;
-            this.stageSummoner.waveModeCards = this.stageSummoner.GenerateCards(new List<EEnemy> { e });
-        }
-    }
-}
-
-namespace Assets.Scripts.Game.Spawning.New.Summoners
-{
-    public partial class StageSummoner
-    {
-        public StageSummoner(int id, List<EEnemy> defaultEnemies) : base(id, defaultEnemies)
-        {
-            this.enemyPool = new List<EEnemy>();
-            this.capReduction = 0.25f;
-            int map = (int)MapController.__field_currentMap.eMap;
-            foreach (EnemyData d in DataManager.Instance.unsortedEnemies)
-                if (((int)d.maps & map) == map && d.minStage <= MapController.index) this.enemyPool.Add(d.enemyName);
-            if (defaultEnemies != null) foreach (EEnemy e in defaultEnemies) this.enemyPool.Remove(e);
-        }
-
-        public bool AddEnemyToPoolAndPickNewCard(List<EEnemy> eEnemy, out EEnemy selectedEnemy)
-        {
-            selectedEnemy = EEnemy.Skeleton;
-            if (this.enemyPool.Count <= 0) return false;
-            float budget = this.GetMultiplier() * this.GetBaseCreditsPerSecond() * this.GetSummonInterval();
-            var can = new List<EEnemy>();
-            foreach (EEnemy e in this.enemyPool)
-            {
-                EnemyData d = DataManager.Instance.GetEnemyData(e);
-                if (budget >= d.creditCost && MyTime.stageTimer > d.canSpawnAfterTime) can.Add(e);
-            }
-            if (can.Count <= 0) return false;
-            selectedEnemy = can[UnityEngine.Random.Range(0, can.Count)];
-            this.enemyPool.Remove(selectedEnemy);
-            this.currentEnemies.Add(selectedEnemy);
-            this.cards = this.GenerateCards(this.GetEnemies());
-            return true;
-        }
-    }
-}
-
 namespace Assets.Scripts.Inventory__Items__Pickups.GoldAndMoney
 {
     public partial class MoneyUtility
@@ -484,10 +349,9 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
 
         public void Tick()
         {
-            if (this.statusEffects.Count <= 0) return;
-            var over = new List<EStatusEffect>();
-            foreach (var kv in this.statusEffects) if (MyTime.time >= kv.Value.expirationTime) over.Add(kv.Key);
-            foreach (EStatusEffect e in over) this.RemoveStatusEffect(e);
+            if (this.statusEffects.Count > 0)
+                foreach (StatusEffect effect in this.statusEffects.Values.ToArray())
+                    if (MyTime.time >= effect.expirationTime) this.RemoveStatusEffect(effect.eStatusEffect);
             this.TickEffects();
         }
     }
@@ -518,37 +382,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Stats
             return string.Format(whole ? "{0}{1:N0}{2}" : "{0}{1:N1}{2}", prefix, (float)r, suffix);
         }
 
-        public static EStatCategory GetStatCategory(EStat eStat)
-        {
-            int s = (int)eStat;
-            if (s > 46)
-            {
-                Debug.LogWarning("Stat has not been categorized: " + eStat);
-                return (EStatCategory)6;
-            }
-            if (s <= 8) return (EStatCategory)1;
-            if (s <= 12 || s >= 15 && s <= 24 || s == 42 || s == 43 || s == 45) return 0;
-            if (s >= 25 && s <= 28 || s == 46 || s == 13 || s == 14 || s == 44) return (EStatCategory)2;
-            return (EStatCategory)3;
-        }
-
-        public static string GetUpgradeDescriptionTomeModifier(StatModifier modifier, TomeData tomeData, string color = "#ffffff")
-        {
-            float from = 0f, to = modifier.modification;
-            bool addOne = true;
-            if (tomeData != null && MyPlayer.Instance != null)
-            {
-                TomeInventory inv = MyPlayer.Instance.inventory.tomeInventory;
-                if (inv.HasTome(tomeData.eTome))
-                {
-                    from = inv.tomeUpgrade[tomeData.eTome].modification;
-                    to = from + modifier.modification;
-                    addOne = false;
-                }
-            }
-            return Tooltip.GetTooltipString(modifier.stat, "#ffe88a") + ": " + GetModificationString(modifier.modifyType, modifier.stat, from, addOne, false)
-                + " <sprite name=arrow> <color=green>" + GetModificationString(modifier.modifyType, modifier.stat, to, addOne, false) + "</color>";
-        }
     }
 }
 
@@ -643,14 +476,6 @@ namespace Assets.Scripts.Inventory__Items__Pickups.Weapons
             }
             return best;
         }
-    }
-
-    public partial class WeaponInventory
-    {
-        public void CheckMaxed() { this.isMaxed = this.weapons.Keys.All(w => this.IsMaxLevel(w)); }
-        public bool IsMaxed() => this.weapons.Count >= InventoryUtility.GetNumAvailableWeaponSlots() && this.weapons.Keys.All(w => this.IsMaxLevel(w));
-        public bool IsMaxLevel(EWeapon eWeapon) => this.weapons.TryGetValue(eWeapon, out WeaponBase w) && w.level >= w.weaponData.GetMaxLevel();
-        public void Cleanup() { foreach (WeaponBase w in this.weapons.Values) w.passive?.Cleanup(); }
     }
 
     public static partial class WeaponUtility
