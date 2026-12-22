@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+// ?bg (testing): keep running while the page is hidden, where browsers stop requestAnimationFrame. __shot() returns the next frame.
+if (/[?&]bg\b/.test(location.search)) {
+  let want = null;
+  window.requestAnimationFrame = cb => setTimeout(() => {
+    cb(performance.now());
+    if (want) { const c = document.querySelector('canvas'), w = want; want = null; w(c.toDataURL('image/jpeg', 0.8)); }
+  }, 33);
+  window.cancelAnimationFrame = clearTimeout;
+  window.__shot = () => new Promise(r => want = r);
+}
+</script>
+<script>
+/* ?log : collect console output, de-duplicated, in window.__log (used when testing the port) */
+if (/[?&]log/.test(location.search)) { window.__log = {}; for (const k of ['error', 'warn', 'log']) { const o = console[k]; console[k] = function (...a) {
+  const s = k + ': ' + a.map(String).join(' ').split('\n').map(l => l.trim()).filter(l => l && !/^UnityEngine\.(DebugLog|Logger|Debug:)/.test(l)).slice(0, 7).join(' | ').slice(0, 600); __log[s] = (__log[s] || 0) + 1; if (__log[s] < 3) o.apply(this, a); }; } }
+</script>
+
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+  <title>Megabonk</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #111014; }
+    #unity-canvas { width: 100vw; height: 100vh; display: block; background: #111014; outline: none; }
+    #unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 320px; max-width: 70vw; text-align: center; color: #e8e2d6; font: 600 14px/1.4 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    #unity-loading-bar .title { font-size: 22px; letter-spacing: .22em; margin-bottom: 14px; }
+    #unity-progress-bar-empty { width: 100%; height: 8px; background: #2a2730; border-radius: 4px; overflow: hidden; }
+    #unity-progress-bar-full { width: 0%; height: 100%; background: #d8b24a; transition: width .15s linear; }
+    #unity-warning { position: absolute; left: 0; right: 0; top: 0; display: none; z-index: 10; font: 13px/1.4 system-ui, sans-serif; color: #111; }
+    #unity-warning div { padding: 8px 12px; }
+    #unity-footer { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 8px; align-items: center; }
+    #unity-fullscreen-button { width: 28px; height: 28px; cursor: pointer; opacity: .45; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E"); }
+    #unity-fullscreen-button:hover { opacity: .9; }
+  </style>
+</head>
+<body>
+  <div id="unity-container">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="unity-loading-bar">
+      <div class="title">Megabonk</div>
+      <div id="unity-progress-bar-empty"><div id="unity-progress-bar-full"></div></div>
+    </div>
+    <div id="unity-warning"></div>
+    <div id="unity-footer"><div id="unity-fullscreen-button" title="Fullscreen"></div></div>
+  </div>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+    function unityShowBanner(msg, type) {
+      var warningBanner = document.querySelector("#unity-warning");
+      function updateBannerVisibility() {
+        warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+      }
+      var div = document.createElement('div');
+      div.innerHTML = msg;
+      warningBanner.appendChild(div);
+      if (type == 'error') div.style = 'background: #d64a4a; color: #fff; padding: 10px; white-space: pre-wrap;';
+      else {
+        if (type == 'warning') div.style = 'background: #e2c14a; padding: 10px;';
+        setTimeout(function() {
+          warningBanner.removeChild(div);
+          updateBannerVisibility();
+        }, 5000);
+      }
+      updateBannerVisibility();
+    }
+    window.addEventListener('error', function (e) {
+      console.error('[page]', e.message, e.filename + ':' + e.lineno);
+    });
+
+    var buildUrl = "Build";
+    var loaderUrl = buildUrl + "/WebGL.loader.js";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/WebGL.data.unityweb",
+      frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb",
+      codeUrl: buildUrl + "/WebGL.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Ved",
+      productName: "Megabonk",
+      productVersion: "1.0.69",
+      showBanner: unityShowBanner,
+      autoSyncPersistentDataPath: true,
+    };
+
+    document.querySelector("#unity-loading-bar").style.display = "block";
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    // The data file is over GitHub's 100 MB limit, so it is stored in parts and joined here.
+    var joined = Promise.all(Array.from({ length: 4 }, (_, i) => fetch(config.dataUrl + ".part" + (i + 1)).then(r => {
+      if (!r.ok) throw new Error(r.status + " " + r.url);
+      return r.blob();
+    }))).then(blobs => { config.dataUrl = URL.createObjectURL(new Blob(blobs)); });
+    config.cacheControl = url => url.startsWith("blob:") ? "no-store" : "must-revalidate";
+    script.onload = () => {
+      joined.then(() => createUnityInstance(canvas, config, (progress) => {
+        document.querySelector("#unity-progress-bar-full").style.width = (100 * progress) + "%";
+      })).then((unityInstance) => {
+        window.unityInstance = unityInstance;
+        document.querySelector("#unity-loading-bar").style.display = "none";
+        document.querySelector("#unity-fullscreen-button").onclick = () => { unityInstance.SetFullscreen(1); };
+      }).catch((message) => {
+        unityShowBanner('Failed to load: ' + message, 'error');
+      });
+    };
+    script.onerror = () => unityShowBanner('Failed to load ' + loaderUrl, 'error');
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
