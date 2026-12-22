@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227c7c2b03271b51da74f0290a78442e, type: 3}
+  m_Name: Echo Shard
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 5
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d3c3ebe9352cd44ba2737b37ee1e528
+    m_TableEntryReference:
+      m_KeyId: 43849685794816
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d3c3ebe9352cd44ba2737b37ee1e528
+    m_TableEntryReference:
+      m_KeyId: 43850231054336
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  inItemPool: 1
+  eItem: 32
+  icon: {fileID: 2800000, guid: e0d5ad06fa2e9a149bb94cf7cdd1bc2d, type: 3}
+  rarity: 1
+  unlockRequirement: {fileID: 11400000, guid: 5547e119947c53d41af8373ec3bb3bb4, type: 2}
+  maxAmount: 0
+  maxAmountPerRun: 0
+  itemTickPriority: 0
+  references:
+    version: 2
+    RefIds: []

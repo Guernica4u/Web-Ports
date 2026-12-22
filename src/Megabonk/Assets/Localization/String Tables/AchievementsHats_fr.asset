@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsHats_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: faa8ae7c30fb7a141b06cd06199e1aef, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1454253097152151557
+  m_TableData:
+  - m_Id: 11059462144
+    m_Localized: Ouvre le cadeau caché sur {map}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544944737681408
+    m_Localized: Fais exploser {value} micro-ondes
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544947694665728
+    m_Localized: Achète {value} objets auprès d’un {shady_guy} {rarity}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544957190569984
+    m_Localized: Avec {character}, termine le combat final sur {map} en moins de {value} secondes.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544959392579584
+    m_Localized: Avec {character}, obtenez {value}x {item_name} en une seule partie.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544961410039808
+    m_Localized: Fais-toi frapper par {item1} {value} fois.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544965788893184
+    m_Localized: En tant que {character}, bats le boss final de niveau {tier} 3 avec {value} {item1} et 1 {item2} dans ton inventaire
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544989893558272
+    m_Localized: Obtiens une étoile dorée sur tous les personnages ({rank_level} 100).
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544992535969792
+    m_Localized: Avec {character}, amène {weapon1}, {weapon2} et {weapon3} au niveau {value}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7544996621221888
+    m_Localized: Trouve les grenouilles dans {map} {stage} {value}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7545001058795520
+    m_Localized: En tant que {character}, bats le boss final de {map} 3 en utilisant {weapon1}, {weapon2}, {weapon3} et {weapon4}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7545002438721536
+    m_Localized: Obtiens {value} éliminations sur {map} en une seule partie.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7545005437648896
+    m_Localized: Avec {character}, élimine {value} ennemis avec {weapon1} en plein vol.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7545007031484416
+    m_Localized: Jako {character} zabij libovolného bosse nebo minibosse za méně než {value} sekundu.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7545009581621248
+    m_Localized: Avec {character}, élimine {value} ennemis avec {item1}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  - m_Id: 7545953262272512
+    m_Localized: Avec {character}, termine {map} {stage} 1 avec au moins {value} sanctuaires {shrine_name} activés.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151557
+  references:
+    version: 2
+    RefIds:
+    - rid: 1454253097152151557
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00003293020000000080f05616ce1a000080300717ce1a000080303d19ce1a00008070c019ce1a000080b0381ace1a000080b03d1bce1a00008070da20ce1a000080f07721ce1a000080706b22ce1a000080f07323ce1a00008030c623ce1a000080f07824ce1a000080f0d724ce1a000080f06f25ce1a000080b02701cf1a00

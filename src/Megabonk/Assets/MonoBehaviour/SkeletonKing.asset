@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: SkeletonKing
+  m_EditorClassIdentifier:
+  AnimationFPS: 7
+  Animations:
+  - Name: Moving
+    Meshes:
+    - {fileID: 4300000, guid: c29362c35f32e8148a3a3407cd9d9e71, type: 2}
+    - {fileID: 4300000, guid: f1a1082bd7ea1914b85661a3068dab36, type: 2}
+    - {fileID: 4300000, guid: c78a04b449b2e1a44884d94634bf3251, type: 2}
+    - {fileID: 4300000, guid: 3d21e565d01a3674e8385ef81db3a529, type: 2}
+    - {fileID: 4300000, guid: ad1c3f8a2c48427458624c70189f8d99, type: 2}
+    - {fileID: 4300000, guid: 1ffc1c57e276245479332c95bc6a4de1, type: 2}
+    - {fileID: 4300000, guid: d68d36c80e11f2244976beb176a09348, type: 2}
+    - {fileID: 4300000, guid: f66d8f41737f1b74291c72c28955469d, type: 2}

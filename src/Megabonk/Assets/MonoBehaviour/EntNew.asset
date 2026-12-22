@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: EntNew
+  m_EditorClassIdentifier:
+  AnimationFPS: 6
+  Animations:
+  - Name: Walking (1)
+    Meshes:
+    - {fileID: 4300000, guid: 12e3b14cb90cc8b46929adc070e97b20, type: 2}
+    - {fileID: 4300000, guid: 06e5ebb572e21914c9b88a99ba0635ad, type: 2}
+    - {fileID: 4300000, guid: 54ec46c1cd1f62b408c89da2d846c7ca, type: 2}
+    - {fileID: 4300000, guid: a565f9463adc4f047bf316cc6deddb36, type: 2}
+    - {fileID: 4300000, guid: beff80b379311ee439de3ae676da239d, type: 2}
+    - {fileID: 4300000, guid: aa58391c5713a864a86b715b465c0fd8, type: 2}
+    - {fileID: 4300000, guid: 5c79874fa5adb4646b905f5941d15c02, type: 2}
+    - {fileID: 4300000, guid: de783e1ee7edd8f44a4fcb1618f5865e, type: 2}
+    - {fileID: 4300000, guid: 3e956d886f799674aa2371e853145681, type: 2}
+    - {fileID: 4300000, guid: 3f8fd1d339855084788f13ada077dd36, type: 2}

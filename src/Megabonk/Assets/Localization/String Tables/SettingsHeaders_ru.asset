@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: SettingsHeaders_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: 79fc967a4e61af44d9acae6917521edb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 21639901978624
+    m_Localized: Игра
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21643660075008
+    m_Localized: Интерфейс
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21645992108032
+    m_Localized: Отладка
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21649301413888
+    m_Localized: Экран
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21652610719744
+    m_Localized: Графика
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21655576092672
+    m_Localized: Общее
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21657660661760
+    m_Localized: Клавиатура
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21660034637824
+    m_Localized: Контроллер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21663033565184
+    m_Localized: Аудио
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22040294432768
+    m_Localized: Графика
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17945366392602624
+    m_Localized: Бонус
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27817376845266944
+    m_Localized: Другое
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42373939580764160
+    m_Localized: Продвинуто
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65441841275863040
+    m_Localized: Сохранения и прогресс
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Hats_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 0fbafea8f186dc847bacd080c0f521f1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12124815360
+    m_Localized: Gorro de Natal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 147567280128
+    m_Localized: Ho ho ho! Não faz nada, mas parece bem legal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243630422032384
+    m_Localized: Micro-ondas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243674789380096
+    m_Localized: Chapéu suspeito (preto)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245045777334272
+    m_Localized: Chapéu suspeito (azul)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245051791966208
+    m_Localized: Chapéu suspeito (rosa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245124626055168
+    m_Localized: Chapéu suspeito (dourado)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245156846698496
+    m_Localized: Óculos de sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245507834445824
+    m_Localized: Panela na cabeça (aço inox)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245508790747136
+    m_Localized: Vai manter sua cabeça segura (aço inox)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245598926340096
+    m_Localized: Chapéu Kevin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245843550732288
+    m_Localized: Meu amado queijo mofado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246008894390272
+    m_Localized: Coroa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246101651423232
+    m_Localized: Chapéu mágico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246165195128832
+    m_Localized: Sapo verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246285135446016
+    m_Localized: Sapo azul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246286838333440
+    m_Localized: Sapo vermelho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246376000847872
+    m_Localized: Elmo de ferro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246445966032896
+    m_Localized: Cartola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246489293193216
+    m_Localized: Cartola beeem longa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246577071587328
+    m_Localized: Capacete de piloto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246678951231488
+    m_Localized: Chapéu de xerife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246731765907456
+    m_Localized: Palhaço
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246768835166208
+    m_Localized: Headset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243633479680000
+    m_Localized: Não coloque a cabeça dentro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243681097613312
+    m_Localized: Prova de que você é cliente frequente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245157597478912
+    m_Localized: Muito estiloso. Ótimo para evitar contato visual.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245600415318016
+    m_Localized: Kevin ainda te odeia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246009607421952
+    m_Localized: 'O interior é gravado: “vai tocar na grama”'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246102184099840
+    m_Localized: Faz você se sentir mais inteligente (não é)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246273915682816
+    m_Localized: Você conquistou a confiança e amizade dele (ele tá morto pra caralho)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246379838636032
+    m_Localized: Muito desconfortável e enferrujado (não é inox)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246446620344320
+    m_Localized: Um chapéu preto alto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246491583283200
+    m_Localized: Esse chapéu não é longo demais..?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246624043597824
+    m_Localized: Este capacete te deixa extremamente aerodinâmico, provavelmente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246680096276480
+    m_Localized: Melhor usar ao meio-dia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246732856426496
+    m_Localized: Combina perfeitamente com você
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246770030542848
+    m_Localized: miau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245842602819584
+    m_Localized: Chapéu de queijo
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

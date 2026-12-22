@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_th
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: th
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: Aura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: ทำความเสียหายให้ศัตรูในพื้นที่รอบๆ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: ป้องกันการโจมตีและปล่อยคลื่นกระแทก
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: โล่บาเรีย
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: ขว้างขวานหมุนๆ ทำดาเมจเป็นพื้นที่
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: ขวาน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: ขว้างกล้วยที่วนกลับมา
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: กล้วยแรงค์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: กระดูก
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: ขว้างกระดูกที่เด้งใส่ศัตรู
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: ยิงธนูทะลวงศัตรู
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: ธนู
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: ใบมีดที่แทงทะลุศัตรู มีโอกาสเล็กน้อยในการกำจัดศัตรูทันที
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: เด็คเซคิชันเนอร์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: ไม้เท้าไฟ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: ยิงลูกไฟที่ระเบิดตอนโดน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: ปล่อยไฟตามหลัง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: นักเดินไฟ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: แช่แข็งและทำดาเมจให้ศัตรูในพื้นที่ใกล้เคียง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: นักเดินน้ำแข็ง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: เรียกสายฟ้าฟาดศัตรูใกล้ๆ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: ไม้คทาสายฟ้า
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: รีโวลเวอร์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: ยิงกระสุนหลายนัดใส่ศัตรู
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: ยิงขีปนาวุธนำวิถี
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: จรวดสุดหลุด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: ยิงกระสุนทะลวงได้ สามารถเล็งเองได้
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: ไรเฟิลซุ่มยิง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: ติดตรงศัตรูใกล้ๆ ทำดาเมจใส่ศัตรูที่คั่นกลาง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: สเปซนู้ดเดิ้ล
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: ฟาดฟันศัตรูหลายๆตัว
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: ดาบ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: พายุหมุน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: ส่งพายุหมุนปัดศัตรูกระเด็น
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: ลมหายใจมังกร
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: พ่นลมหายใจมังกรอันดุร้ายเป็นรูปกรวยใส่ศัตรูใกล้เคียง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: ชังกี้
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: เรียกหินใหญ่ที่โคจรรอบตัวคุณ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: ขวดพิษ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: ขว้างขวดพิษใส่ศัตรู ทำดาเมจกระจายพร้อมกับให้พิษพวกมัน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: หลุมดำ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: ยิงหลุมดำที่ดูดศัตรูเข้าไป
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: คาตานะ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: ดาบคมๆ ที่ลุยโจมตีศัตรูที่อยู่ใกล้สุด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: ระเบิดฝังดิน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: วางกับระเบิดรอบตัวที่ระเบิดเมื่อศัตรูเข้าใกล้
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: เวทย์เลือด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: เรียกเวทย์เลือด มีโอกาส 5% ที่จะเพิ่มพลังชีวิตสูงสุดเมื่อกำจัดศัตรู
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: มีดไร้สาย
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: ขว้างมีดเเม่นๆใส่ศัตรูด้วยเทคโนโลยีไร้สาย สมัยนี้ล้ำไปแล้ว
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: ลูกเต๋า
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: ทอยลูกเต๋า สร้างดาเมจ 1–6 ออก 6 จะเพิ่มโอกาสคริติคอลของอาวุธถาวร
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: ฟันสองทิศทาง แรงขึ้นถ้าเลือดใกล้หมด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: ดาบเขรอะ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: ดาบผู้กล้า
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: ฟันทะลุศัตรูและยิงกระบี่ฟันไปในอากาศ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: ลูกซอง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: ยิงกระสุนกระจาย ใกล้ตัวยิ่งแรง สามารถเล็งเองได้
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: เคียว
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: ฟันเป็นวงรอบตัว ฆ่าศัตรูระดับสูงเพื่อชาร์จการโจมตีที่รุนแรงขึ้น
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

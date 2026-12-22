@@ -1,0 +1,225 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemsYellow_it
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 791e74c6a5708c44a8b8e12daf5bbc91, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208315039351007
+  m_TableData:
+  - m_Id: 8138576232448
+    m_Localized: Gli upgrade alle armi possono ora avere +1 ai parametri
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 8188253569024
+    m_Localized: '{stat1} ora attiva le stack di {bloodmark}. Inoltre guadagna {value1} di possibilità di applicare {bloodmark}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 9759620202496
+    m_Localized: '{value1} possibilità di BONKare un nemico, infliggendo {value2} {stat1}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 9920144605184
+    m_Localized: Guarire sopra {stat1} ti permette di {stat2} di {value1}. Inoltre conferisce {value2} {stat3}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 10333291937792
+    m_Localized: '{value1} possibilità di evocare il fuoco di drago colpendo nemici. I danni da fuoco possono ora bruciare.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 10851166846976
+    m_Localized: Infliggi {value1} {stat1} ai nemici in volo. {value2} possibilità di lanciare un nemico in aria.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 11024613900288
+    m_Localized: Spara sfere di energia ai nemici.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 11351337598976
+    m_Localized: Con questo bad boi puoi mangiare una quantità assurda di spaghetti. I colpi critici hanno una probabilità del {value1}% di diventare Megacrit. Ottieni {value2} {stat2} e aumenta i danni Megacrit del {value3}% per stack.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 11546175602688
+    m_Localized: '{value1} {stat1}, {value2} {stat2}. La guarigione ora infligge danni ai nemici vicini.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 11799800971264
+    m_Localized: '{value1} possibilità di infliggere danno da ghiaccio colpendo nemici. Il ghiaccio può ora congelare i nemici.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 11985210179584
+    m_Localized: '{value1} possibilità di {execute} un nemico. Eseguire {execute} aumenta {stat1} di {value2}.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 12363993579520
+    m_Localized: '{value1} possibilità di evocare fulmini colpendo nemici. I fulmini possono ora stordire i nemici.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 12828001042432
+    m_Localized: +1 possibilità di attivare effetti al colpo
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 13069458735104
+    m_Localized: Uccidere un nemico evoca {value1} anime che cercano il bersaglio
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 13201382178816
+    m_Localized: Se subisci danni sotto {value1} {stat1}, il tempo rallenta e infliggi {value2} danni.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 13549991755776
+    m_Localized: Gli attacchi hanno {value1} di esplodere, infliggendo {value2} {stat1} ai nemici circostanti
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 13710050590720
+    m_Localized: Attira periodicamente tutta l'esperienza intorno a te
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 8135954792448
+    m_Localized: Incudine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8184919097344
+    m_Localized: Cleaver Insanguinato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9755270709248
+    m_Localized: Grande Bonk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9917565108224
+    m_Localized: Chonkplate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10330838269952
+    m_Localized: Fuocodrago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10848155336704
+    m_Localized: Artiglio dell'Aquila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11023976366080
+    m_Localized: Nucleo Energetico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11350154805248
+    m_Localized: Forchettone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11545651314688
+    m_Localized: Libro Sacro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11799201185792
+    m_Localized: Cubetto di Ghiaccio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11983926722560
+    m_Localized: Pugnale di Joe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12362613653504
+    m_Localized: Sfera Fulmine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12827237679104
+    m_Localized: Lampada OP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13068942835712
+    m_Localized: Mietitore di Anime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13200639787008
+    m_Localized: Speed Boi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13201898078208
+    m_Localized: Polpetta Piccante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13709513719808
+    m_Localized: Magnete Succhioso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717634392064000
+    m_Localized: Guanti Potenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717635641966592
+    m_Localized: '{chance} di probabilità di colpire un nemico e creare un''esplosione gigante, danneggiando e spazzando via i nemici.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 8711271682801664
+    m_Localized: Anello Dorato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8711273603792896
+    m_Localized: Non sembra far nulla…
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37081012826669056
+    m_Localized: Applica {value1} stack di veleno e ottieni il {value2} di probabilità di far esplodere immediatamente tutti i danni da veleno colpendo un nemico.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 37081005419528192
+    m_Localized: Serpente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41354511971909632
+    m_Localized: Più spazio di manovra. +{value1} livelli massimi per tutte le armi. Ogni stack fornisce 1 livello max in meno, minimo {value2} a {value3} stack.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  - m_Id: 41354509748928512
+    m_Localized: Pentola (acciaio inox)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901193451962368
+    m_Localized: Cappello da mago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901194190159872
+    m_Localized: Espandi la conoscenza magica. +{value1} livelli massimi per tutti i tomi. Ogni stack fornisce 1 livello max in meno, minimo {value2} a {value3} stack.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351007
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208315039351007
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f2e8660700000000f279720700000000b256e00800000000b2b605090000000032e8650900000000f27bde090000000032de060a0000000072f0520a00000000b24d800a00000000f25abb0a000000003286e60a0000000072b73e0b0000000072c0aa0b0000000072f8e20b00000000b2af010c0000000072da520c00000000b21e780c00000000f212266b1b0000007215fcbc83000000f2a3b5eb92000000b2f165859f00

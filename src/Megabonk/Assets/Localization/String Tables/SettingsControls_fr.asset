@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: SettingsControls_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: afe4de2cd578e7446be8d5b15b954ce2, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 13558849536
+    m_Localized: Sensibilité
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16603914240
+    m_Localized: Fluidité de la Vue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20051632128
+    m_Localized: Sensibilité Manette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23344160768
+    m_Localized: Axe Horizontal Inversé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25827188736
+    m_Localized: Axe Vertical Inversé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28230524928
+    m_Localized: Rester Accroupi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32680681472
+    m_Localized: Vise Maintenue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35163709440
+    m_Localized: Avancer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37273444352
+    m_Localized: Reculer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40326897664
+    m_Localized: Gauche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47062949888
+    m_Localized: Droite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49768275968
+    m_Localized: Sauter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52737843200
+    m_Localized: Interagir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54042271744
+    m_Localized: Viser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55250231296
+    m_Localized: Glisser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 225987764224
+    m_Localized: Manette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4358561919115264
+    m_Localized: Vibration manette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17638684366077952
+    m_Localized: Tourner caméra avec flèches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17931843310583808
+    m_Localized: Pause si manette déconnectée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27803156565065728
+    m_Localized: Remise à zéro rapide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30636199503855616
+    m_Localized: Choisir améliorations avec chiffres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39391745866334208
+    m_Localized: Carte en jeu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42361180805791744
+    m_Localized: Saut (ignorer sauts multiples)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55016596920467456
+    m_Localized: Utilise Espace pour confirmer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59423840701382656
+    m_Localized: Maintenir pour courir sur le mur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61821287419478016
+    m_Localized: Utilisez les touches de déplacement horizontal pour naviguer entre les boutons d’ouverture des coffres
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

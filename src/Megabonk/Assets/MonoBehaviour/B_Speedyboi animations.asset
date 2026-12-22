@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: B_Speedyboi animations
+  m_EditorClassIdentifier:
+  AnimationFPS: 8
+  Animations:
+  - Name: Injured Run
+    Meshes:
+    - {fileID: 4300000, guid: 607f315847795f74e934446f972871de, type: 2}
+    - {fileID: 4300000, guid: a962c4592d63213429188f8769dc6e8a, type: 2}
+    - {fileID: 4300000, guid: 37ba6a5882f673f4698df7f9539c3c34, type: 2}
+    - {fileID: 4300000, guid: e80a46ac2f0ab454aad478f95fa65749, type: 2}
+    - {fileID: 4300000, guid: 30044c225b65b504d8700cf87734c659, type: 2}

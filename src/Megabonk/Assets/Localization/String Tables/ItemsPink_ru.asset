@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemsPink_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: 4865abdc84a5a0147b0244e92e1fc032, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208315039350970
+  m_TableData:
+  - m_Id: 184527486976
+    m_Localized: Увеличивает {stat1} на {value1} за каждые {value2} {stat2}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 380124659712
+    m_Localized: После каждых {value1} пройденных единиц, вызывается Боб (он мёртвый)
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 502292152320
+    m_Localized: Увеличивает {stat1} на {value1} за каждого убитого врага (макс. {value2})
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 731628306432
+    m_Localized: Увеличивает {stat1}, чем ниже твое ХП. чат, я влетаю
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 968900083712
+    m_Localized: Получает {stat1} и {stat2} за каждого врага, зараженного ядом
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 1195308613632
+    m_Localized: Криты имеют {value1} шанс взорваться и нанести {value2} урона окружающим врагам
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 1646720581632
+    m_Localized: Отражает любой входящий урон обратно атакующему и дает кратковременную неуязвимость.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 1879848386560
+    m_Localized: Чем быстрее ты двигаешься, тем больше получаешь {stat1}. Макс. {value1} за стак.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 2023423606784
+    m_Localized: Наносит {value1} больше {stat1}, когда в воздухе
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 2205368320000
+    m_Localized: Осколки опыта теперь разрезают врагов, нанося урон. Знание больно!
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 2400780943360
+    m_Localized: '{value1} шанс выпустить ракеты при убийстве врага'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 2685372858368
+    m_Localized: Получает {value1} {stat1} за каждые {value2} {stat2}. Также получает {value3} {stat2}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 3058330370048
+    m_Localized: Выпускает токсичные отходы при получении урона, отравляя ближайших врагов
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 3184427925504
+    m_Localized: При получении смертельного урона останавливает время. Используется один раз
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 181566308352
+    m_Localized: Кольцо Мускулов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377796820992
+    m_Localized: Боб (Мёртвый)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 499863650304
+    m_Localized: Демоническая Душа
+    m_Metadata:
+      m_Items: []
+  - m_Id: 729455656960
+    m_Localized: Геймерские Очки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963128721408
+    m_Localized: Противогаз
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191869284352
+    m_Localized: Бабушкин Тоник
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1645118357504
+    m_Localized: Зеркало
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1878405545984
+    m_Localized: Ролики
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2022786072576
+    m_Localized: Шарф
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2204877586432
+    m_Localized: Разбитое Знание
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2399711395840
+    m_Localized: Безбашенная Пушка
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2684777267200
+    m_Localized: Щит с Шипами
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3057550229504
+    m_Localized: Бочка с Токсинами
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3183886860288
+    m_Localized: Za Warudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716253438443520
+    m_Localized: Сларп Перчатки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716255283937280
+    m_Localized: Проклятые Лапки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716254239555584
+    m_Localized: Колдуй кровавую магию при ударе врага, нанося урон рядом стоящим врагам и лечась на {value}. Перезарядка — {time_seconds}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 7716256340901888
+    m_Localized: '{value1} {stat1}, {value2} {stat2}. {chance} шанс наложить проклятие при ударе.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 12707964644360192
+    m_Localized: Маска Квина
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12707965701324800
+    m_Localized: Шипы с шансом в {value1} могут взорваться и нанести урон всем рядом
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 41746912129449984
+    m_Localized: Каждые {value1}s сфера света взрывается, убивая всех ближайших врагов. Стаки уменьшают перезарядку на {value2}s и увеличивают радиус на {value3}m.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350970
+  - m_Id: 41746908954361856
+    m_Localized: Свет Боба
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208315039350970
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000b2f62a00000000003281580000000000f2f27400000000007258aa0000000000f296e10000000000f24d16010000000032687f0100000000b2afb50100000000721dd70100000000327a010200000000b2f92e0200000000b23c710200000000b212c80200000000b26ee50200000000f270e4691b00000032eee4691b00000072d5d3252d000000f26b98509400

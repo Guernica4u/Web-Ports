@@ -1,0 +1,268 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -299433217, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: Weapons
+  m_TableCollectionNameGuidString: 5d53022d3d4838d4daecd51331c0c80b
+  m_Entries:
+  - m_Id: 12589965312
+    m_Key: AURA_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Key: AURA_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Key: AEGIS_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Key: AEGIS_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Key: AXE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Key: AXE_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Key: BANANARANG_WEAPON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Key: BANANARANG_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Key: BONE_WEAPON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Key: BONE_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Key: BOW_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Key: BOW_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Key: DEXECUTIONER_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Key: DEXECUTIONER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Key: FIRESTAFF_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Key: FIRESTAFF_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Key: FLAMEWALKER_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Key: FLAMEWALKER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Key: FROSTWALKER_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Key: FROSTWALKER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Key: LIGHTNINGBOLT_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Key: LIGHTNINGBOLT_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Key: REVOLVER_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Key: REVOLVER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Key: SLUTTYROCKET_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Key: SLUTTYROCKET_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Key: SNIPER_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Key: SNIPER_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Key: SPACENOODLE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Key: SPACENOODLE_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Key: SWORD_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Key: SWORD_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Key: TORNADO_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Key: TORNADO_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Key: DRAGONBREATH_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Key: DRAGONBREATH_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Key: CHUNKERS_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Key: CHUNKERS_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Key: POISONFLASK_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Key: POISONFLASK_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Key: BLACKHOLE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Key: BLACKHOLE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Key: KATANA_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Key: KATANA_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Key: MINES_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Key: MINES_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Key: BLOODMAGIC_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Key: BLOODMAGIC_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Key: WIRELESSHDAGGER_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Key: WIRELESSDAGGER_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Key: DICE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Key: DICE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Key: CORRUPTEDSWORD_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Key: CORRUPTEDSWORD_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Key: HEROSWORD_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Key: HEROSWORD_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Key: SHOTGUN_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Key: SHOTGUN_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Key: SCYTHE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Key: SCYTHE_DESC
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6827621528620236900
+  references:
+    version: 2
+    RefIds:
+    - rid: 6827621528620236900
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1751209456303

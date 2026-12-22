@@ -1,0 +1,10 @@
+		Pass {
+			Name "Outline" Tags { "LightMode"="Always" }
+			Blend [_BlendSrc] [_BlendDst] ZTest [_ZTest] ZWrite [_ZWrite] Cull Front
+			CGPROGRAM
+			#pragma vertex vertOutline
+			#pragma fragment fragOutline
+			#pragma multi_compile_fog
+			#pragma shader_feature_local _MK_OUTLINE_NOISE
+			ENDCG
+		}

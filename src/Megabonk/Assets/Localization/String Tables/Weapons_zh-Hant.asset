@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_zh-Hant
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: zh-Hant
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: 靈氣
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: 在你周圍造成範圍傷害
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: 擋住攻擊並發出衝擊波
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: 神盾
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: 投擲旋轉的斧頭，造成範圍傷害
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: 斧頭
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: 投擲香蕉，會回到主人身邊
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: 香蕉回旋鏢
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: 骨頭
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: 投擲骨頭，會在敵人身上反彈
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: 射出能穿透敵人的箭矢
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: 弓
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: 穿透性刀刃，有機會瞬間斬殺敵人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: 斬首刀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: 火焰法杖
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: 射出火球，撞擊時爆炸
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: 在你身後留下一道火焰痕跡
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: 火焰行者
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: 凍結並傷害周圍敵人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: 冰霜行者
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: 召喚閃電劈擊附近敵人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: 雷電法杖
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: 左輪手槍
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: 向敵人連發多發子彈
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: 發射自動追蹤導彈
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: 流氓火箭
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: 發射穿透性子彈，可手動瞄準
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: 狙擊步槍
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: 連接到附近敵人，對之間的敵人造成傷害
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: 空間麵條
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: 斬擊多個敵人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: 劍
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: 龍捲風
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: 釋放龍捲風，擊退敵人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: 龍之吐息
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: 向附近敵人噴吐兇猛的龍息，形成錐形範圍。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: 查克斯
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: 召喚一堆肥肥的石頭在你身邊亂轉。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: 毒瓶
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: 對敵人丟出毒瓶，造成範圍傷害並施加中毒效果
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: 黑洞
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: 發射一個黑洞，吸引敵人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: 武士刀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: 鋒利刀刃，攻擊最近的敵人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: 地雷
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: 在你周圍放置地雷，敵人靠近時爆炸
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: 血之魔法
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: 召喚血之魔法，擊殺敵人有5%機率提高最大HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: 無線匕首
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: 向敵人投擲智能匕首。無線科技真是太瘋狂了
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: 骰子
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: 擲骰子造成1-6傷害。擲出6會永久提升武器爆擊率
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: 雙向揮砍，血量低時造成更多傷害
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: 墮落之劍
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: 英雄之劍
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: 貫穿多個敵人並釋放劍氣
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: 霰彈槍
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: 發射散射彈，近距離更強，可手動瞄準
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: 鐮刀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: 環繞一圈斬擊。擊殺精英敵人可充能更強大的攻擊。
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

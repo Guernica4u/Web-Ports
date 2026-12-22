@@ -1,0 +1,203 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Enemies_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 619d8d0009a229543b1fe36c4b6c6623, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 566766575616
+    m_Localized: Squelette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 594281209856
+    m_Localized: Squelette Doré
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3902114865152
+    m_Localized: Squelette XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3938034884608
+    m_Localized: Squelette Blindé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3974709878784
+    m_Localized: Goule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4001406623744
+    m_Localized: Baconator le Terrible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4086580355072
+    m_Localized: Momie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4109535780864
+    m_Localized: Slime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4128913465344
+    m_Localized: Gobelin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4157971603456
+    m_Localized: Gobelin Costaud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4229799059456
+    m_Localized: Char Gobelin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4364792733696
+    m_Localized: Squelette Poussiéreux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4398623989760
+    m_Localized: Squelette Blindé Poussiéreux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4267090616320
+    m_Localized: Golem de Pierre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304806899712
+    m_Localized: Fantôme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7334636789760
+    m_Localized: Fantôme noir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7454539358208
+    m_Localized: Abeille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7441717370880
+    m_Localized: Golem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7431982391296
+    m_Localized: Araignée Boomeuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7423182741504
+    m_Localized: Écorce Vader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7409513504768
+    m_Localized: Chadbois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7389221462016
+    m_Localized: Petite Écorce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007693176700928
+    m_Localized: Golem de Sable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007809996455936
+    m_Localized: Scorpion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007866476953600
+    m_Localized: Giga Scorpion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007921246175232
+    m_Localized: Fantasmouche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007937431994368
+    m_Localized: Tire-Cactus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007976862646272
+    m_Localized: Scorpion Costaud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008016997941248
+    m_Localized: Tank Momie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008070651478016
+    m_Localized: Momie Ancienne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008106424696832
+    m_Localized: Tumblebone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008138800529408
+    m_Localized: Ptit' Anubis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008140008488960
+    m_Localized: Anubro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008140679577600
+    m_Localized: Grand Juge Anubis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48625562158235648
+    m_Localized: Zombie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49706903801036800
+    m_Localized: Big Bob
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54118234046201856
+    m_Localized: Jeff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51150267259944960
+    m_Localized: Steve le flippant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119284975206400
+    m_Localized: Mike
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119325286662144
+    m_Localized: Ted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119326750474240
+    m_Localized: Gary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54819067645788160
+    m_Localized: Ghostham le Mort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57440319535448064
+    m_Localized: Roi squelette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58140036527423488
+    m_Localized: Fantôme violet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58140096325615616
+    m_Localized: Fantôme rouge
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

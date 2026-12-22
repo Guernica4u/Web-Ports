@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = CompileCheck
+build_property.ProjectDir = C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\compile-check\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

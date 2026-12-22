@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cd8bb47a301bac36ab257d0b4f87223, type: 3}
+  m_Name: WeaponDice
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 19
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 10477181917593600
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 10477185243676672
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eWeapon: 26
+  icon: {fileID: 2800000, guid: 5dd6c73964f5c3d4db61ff0854185703, type: 3}
+  onlySpawnWhenCloseEnemies: 0
+  damage: 0
+  knockback: 2.5
+  critChance: 0.1
+  element: 0
+  projectiles: 1
+  projectileBounces: 0
+  attackDuration: 2
+  maxDuration: 5
+  maxSizeMultiplier: -1
+  effectDuration: 1.5
+  projectileSpeed: 0.6
+  endCooldown: 0.5
+  burstTime: 1
+  minBurstInterval: 0.15
+  canBounce: 0
+  amplificationMode: 0
+  procCoefficient: 1
+  useVision: 1
+  canMultiHit: 1
+  hasCrosshair: 0
+  spawnProjectileRange: 40
+  isAura: 0
+  spawnOffset: {x: 0, y: 1, z: 1}
+  attack: {fileID: 1709254077376921, guid: 17a3e736e51f2b144bbafea63ddcbe3d, type: 2}
+  upgradeData: {fileID: 11400000, guid: a6b74197494eb8e428160cb1d49768ee, type: 2}
+  AchievementRequirement: {fileID: 11400000, guid: dc8a1b8f77f9d224898308871e74efe3, type: 2}
+  references:
+    version: 2
+    RefIds: []

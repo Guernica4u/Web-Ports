@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Hats_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 0fbafea8f186dc847bacd080c0f521f1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12124815360
+    m_Localized: Gorro de Santa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 147567280128
+    m_Localized: ¡Ho ho ho! No hace nada, pero se ve bastante bien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243630422032384
+    m_Localized: Microondas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243674789380096
+    m_Localized: Sombrero sospechoso (negro)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245045777334272
+    m_Localized: Sombrero sospechoso (azul)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245051791966208
+    m_Localized: Sombrero sospechoso (rosa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245124626055168
+    m_Localized: Sombrero sospechoso (dorado)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245156846698496
+    m_Localized: Gafas de sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245507834445824
+    m_Localized: Olla en la cabeza (acero inoxidable)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245508790747136
+    m_Localized: Mantendrá tu cabeza a salvo (acero inoxidable)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245598926340096
+    m_Localized: Sombrero Kevin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245843550732288
+    m_Localized: Mi querido queso mohoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246008894390272
+    m_Localized: Corona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246101651423232
+    m_Localized: Sombrero mágico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246165195128832
+    m_Localized: Rana verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246285135446016
+    m_Localized: Rana azul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246286838333440
+    m_Localized: Rana roja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246376000847872
+    m_Localized: Yelmo de hierro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246445966032896
+    m_Localized: Sombrero de copa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246489293193216
+    m_Localized: Sombrero de copa larguísimo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246577071587328
+    m_Localized: Casco de piloto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246678951231488
+    m_Localized: Sombrero de sheriff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246731765907456
+    m_Localized: Payaso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246768835166208
+    m_Localized: Auriculares
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243633479680000
+    m_Localized: No metas la cabeza dentro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243681097613312
+    m_Localized: Prueba de que eres un habitual
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245157597478912
+    m_Localized: Muy elegante. Ideal para evitar el contacto visual.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245600415318016
+    m_Localized: Kevin todavía te odia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246009607421952
+    m_Localized: 'El interior está grabado: «ve a tocar pasto»'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246102184099840
+    m_Localized: Te hace sentir más inteligente (no lo eres)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246273915682816
+    m_Localized: Te ganaste su confianza y amistad (está jodidamente muerto)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246379838636032
+    m_Localized: Muy incómodo y oxidado (no es acero inoxidable)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246446620344320
+    m_Localized: Un sombrero negro alto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246491583283200
+    m_Localized: ¿No es este sombrero demasiado largo..?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246624043597824
+    m_Localized: Este casco te vuelve extremadamente aerodinámico, probablemente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246680096276480
+    m_Localized: Mejor llevarlo al mediodía
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246732856426496
+    m_Localized: Te queda perfecto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246770030542848
+    m_Localized: miau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245842602819584
+    m_Localized: Sombrero de queso
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

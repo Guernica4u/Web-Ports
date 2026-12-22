@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsSkins_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: ac38f4dbf05db3649a3ed8ff4586a754, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208461326188643
+  m_TableData:
+  - m_Id: 9377546240
+    m_Localized: Kill {value} enemies as {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188643
+  - m_Id: 48296493056
+    m_Localized: Reach Level {value} in a run as {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188643
+  - m_Id: 50540445696
+    m_Localized: Kill a {final_boss} on {tier} 3 as {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188643
+  - m_Id: 52708900864
+    m_Localized: Defeat the first {stage_boss} in under {value} minutes as {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188643
+  - m_Id: 55573610496
+    m_Localized: Get {character} to {rank} {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188643
+  - m_Id: 38733847322558464
+    m_Localized: Finish the first crypt on {map} in under {value} seconds as {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188643
+  - m_Id: 54932877731725312
+    m_Localized: As {character}, defeat the final boss of {map} 3 in under {value} seconds while wearing {hat_name}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188643
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208461326188643
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f22e020000000000b23e0b000000000072c40b0000000000b2450c000000000072f00c0000000000729a3a9c89000080b0472929c300

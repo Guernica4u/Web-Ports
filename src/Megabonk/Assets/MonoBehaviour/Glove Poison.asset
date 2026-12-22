@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227c7c2b03271b51da74f0290a78442e, type: 3}
+  m_Name: Glove Poison
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 5
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d3c3ebe9352cd44ba2737b37ee1e528
+    m_TableEntryReference:
+      m_KeyId: 7766608486465536
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:1d3c3ebe9352cd44ba2737b37ee1e528
+    m_TableEntryReference:
+      m_KeyId: 7766609216274432
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  inItemPool: 1
+  eItem: 73
+  icon: {fileID: 2800000, guid: 711ef7a8d81d2c845b80f7854b2c4f90, type: 3}
+  rarity: 1
+  unlockRequirement: {fileID: 11400000, guid: 401ff188fd10178428e89b62ba7d597a, type: 2}
+  maxAmount: 0
+  maxAmountPerRun: 0
+  itemTickPriority: 0
+  references:
+    version: 2
+    RefIds: []

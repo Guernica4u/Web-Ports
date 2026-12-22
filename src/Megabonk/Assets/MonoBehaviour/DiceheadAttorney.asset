@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b31f4d0f23be9455bcc9a941106296fd, type: 3}
+  m_Name: DiceheadAttorney
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 0
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:214a397d377dae842b76b5a530f863dd
+    m_TableEntryReference:
+      m_KeyId: 9400848907108352
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  icon: {fileID: 2800000, guid: de87ba08c6420404f8b47e9318b8b66d, type: 3}
+  materials:
+  - {fileID: 2100000, guid: 8f3244fbbadeb7a4ba115c9d97a635b7, type: 2}
+  character: 18
+  unlockRequirement: {fileID: 11400000, guid: d5931b0e9d3505c4b836cfb9e0b435bb, type: 2}
+  skinType: 1
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsSkins_pl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: ac38f4dbf05db3649a3ed8ff4586a754, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208461326188630
+  m_TableData:
+  - m_Id: 9377546240
+    m_Localized: Zabij {value} przeciwników jako {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188630
+  - m_Id: 48296493056
+    m_Localized: Osiągnij poziom {value} w jednej rozgrywce jako {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188630
+  - m_Id: 50540445696
+    m_Localized: Pokonaj {final_boss} na {tier} 3 jako {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188630
+  - m_Id: 52708900864
+    m_Localized: Pokonaj pierwszego {stage_boss} w mniej niż {value} minut jako {character}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188630
+  - m_Id: 55573610496
+    m_Localized: Doprowadź {character} do {rank} {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188630
+  - m_Id: 38733847322558464
+    m_Localized: Ukończ pierwszą kryptę na mapie {map} w mniej niż {value} sekund jako {character}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188630
+  - m_Id: 54932877731725312
+    m_Localized: Jako {character} pokonaj finałowego bossa mapy {map} 3 w mniej niż {value} sekund, nosząc {hat_name}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188630
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208461326188630
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f22e020000000000b23e0b000000000072c40b0000000000b2450c000000000072f00c0000000000729a3a9c89000080b0472929c300

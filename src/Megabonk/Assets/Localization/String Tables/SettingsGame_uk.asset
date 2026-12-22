@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: SettingsGame_uk
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: uk
+  m_SharedData: {fileID: 11400000, guid: aa4d8013635bc05449c0f533d4af0afb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 6190220943360
+    m_Localized: Вібрація Камери
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6628584431616
+    m_Localized: Затримка Введення
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6658384961536
+    m_Localized: Показувати Підказки
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6693944270848
+    m_Localized: Розмір Мінікарти
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6699975680000
+    m_Localized: Колір ПолОси здоров’я
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6713842049024
+    m_Localized: Висота Перехрестя
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6729126092800
+    m_Localized: Розмір Перехрестя
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6747782356992
+    m_Localized: Прозорість Перехрестя
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6763557134336
+    m_Localized: Відлагоджувати FPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6776785969152
+    m_Localized: Відлагоджувати Швидкість
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6786458034176
+    m_Localized: Відлагоджувати RAM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6800307625984
+    m_Localized: Відлагоджувати Масштабування Ворогів
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6830770855936
+    m_Localized: Швидке Скидання
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6840845574144
+    m_Localized: Завантажити Результат на Таблицю Лідерів
+    m_Metadata:
+      m_Items: []
+  - m_Id: 244998933815296
+    m_Localized: Мова
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24114260429897728
+    m_Localized: Режим націлювання ворогів
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27825623606099968
+    m_Localized: Приховати рейтинги
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29969246854447104
+    m_Localized: Випадкова ціль
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30355329144455168
+    m_Localized: Обертання мінікарти
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42391137615478784
+    m_Localized: Показати розширені налаштування
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45678446679031808
+    m_Localized: Показати HUD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54321555751174144
+    m_Localized: Пропустити анімацію скрині
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54321557214986240
+    m_Localized: Пропустити анімацію порталу
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54322078483087360
+    m_Localized: Лічильник святинь
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55042996415102976
+    m_Localized: Увімкнути срібні горщики
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57884837158191104
+    m_Localized: Показати стрічку предметів
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58655824699064320
+    m_Localized: Надшвидкі скидання
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61830439831207936
+    m_Localized: Автовибір покращень при підвищенні рівня за найвищою рідкістю
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61830441848668160
+    m_Localized: Автовибір після рівня
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

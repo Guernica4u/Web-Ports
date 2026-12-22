@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -299433217, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemUtility Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: ItemUtility
+  m_TableCollectionNameGuidString: 3477d57b2808d554f88d1924747864de
+  m_Entries:
+  - m_Id: 6949044224
+    m_Key: ITEM_DESC_STAT_INCREASE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44527099445248
+    m_Key: ITEM_DESC_STAT_TRADEOFF
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4160208313276170344
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208313276170344
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1755681960331

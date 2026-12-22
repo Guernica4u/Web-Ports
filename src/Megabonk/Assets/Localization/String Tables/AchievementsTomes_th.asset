@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsTomes_th
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: th
+  m_SharedData: {fileID: 11400000, guid: 40499582d4f80054c9e2653a0d4cfdc0, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208389309464677
+  m_TableData:
+  - m_Id: 18756009984
+    m_Localized: อัพเกรด {axe} เป็นระดับ {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 79963488256
+    m_Localized: สังหารศัตรู {value} ตัว
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 82186469376
+    m_Localized: ใช้ {shrine_succ} {value} ครั้ง
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 85923594240
+    m_Localized: ฆ่าศัตรู {value} ตัวในฐานะ {sir_oofie}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 88104632320
+    m_Localized: ใช้{aegis}บล็อกการโจมตี {value} ครั้ง
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 91351023616
+    m_Localized: '{value}% โอกาสในการแจกเมื่อสังหารศัตรู'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 93662085120
+    m_Localized: ทำลายหม้อ {value} ใบในหนึ่งรอบ
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 95914426368
+    m_Localized: ชาร์จ {charge_shrine} ทั้งหมดในการวิ่งระดับ {tier} 3 ผ่าน 3 สเตจโดยไม่ออกจากโซนการชาร์จ
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 99240509440
+    m_Localized: จัดการ {stage_boss} ภายใน {value} นาที
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  - m_Id: 2516011057152
+    m_Localized: ยิงกระสุน {value} นัด
+    m_Metadata:
+      m_Items:
+      - rid: 4160208389309464677
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208389309464677
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f25d040000000000329e120000000000b22213000000000072011400000000007283140000000000f244150000000000b2ce150000000000f254160000000000321b170000000000f2cd49020000

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c9ec722e4a6d81b8a737e16ff4eaf7c, type: 3}
+  m_Name: Bandit
+  m_EditorClassIdentifier:
+  enemyName: 37
+  material: {fileID: 2100000, guid: 6438d9eb6416dd9448dd1cbfe83801e3, type: 2}
+  animation: {fileID: 11400000, guid: 3f35c01398857524ca64a1a8f79af6ca, type: 2}
+  rendererOffset: {x: 0, y: 0, z: 0}
+  rendererRotationOffset: {x: -90, y: 0, z: 0}
+  rendererScale: 1.25
+  colliderRadius: 1
+  overrideHeight: 0
+  colliderCenter: {x: 0, y: 0, z: 0}
+  hp: 11000
+  damage: 50
+  shield: 0
+  isPoison: 0
+  knockbackResistance: 4
+  nukeProtection: 1
+  mass: 200
+  speed: 10
+  isFlying: 0
+  teleportCooldown: 30
+  isRunningFromPlayer: 0
+  minStayAtDistance: 0
+  maxStayAtDistance: 0
+  xp: 1
+  despawnTime: 0
+  canBeElite: 0
+  canBeExecuted: 1
+  maxSuckTime: 15
+  specialAttacks:
+  - isEnabled: 1
+    priority: 0
+    attackName: BanditAttack
+    attackPrefab: {fileID: 1709254077376921, guid: cbafd48b789979647ab3516c8b869918, type: 2}
+    attackChargeTime: 0.4
+    attackRadius: 0.6
+    attackCooldown: 10
+    attackCooldownMax: 0
+    initialCooldown: 0
+    duration: 0
+    nextSpecialAttackCooldown: 3
+    triggerDistance: 15
+    endLag: 1
+    damageMultiplier: 0.8
+  maps: 0
+  minStage: 0
+  creditCost: 40
+  canSpawnAfterTime: 0
+  forceName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 2565239185408
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 837dcdeccafd112707d2ac0f6f1f0cc1, type: 3}
+  m_Name: a_forest1_speedrunner_plus
+  m_EditorClassIdentifier:
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:125078c51835c6443a6952dc2d0e18d4
+    m_TableEntryReference:
+      m_KeyId: 22150535674200064
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:125078c51835c6443a6952dc2d0e18d4
+    m_TableEntryReference:
+      m_KeyId: 22150476291244032
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isEnabled: 1
+  isHidden: 0
+  internalName: a_forest1_speedrunner_plus
+  statName:
+  targetValue: 0
+  targetValueFloat: 0
+  targetValueString: 4:15
+  icon: {fileID: 2800000, guid: 7ba7d0b4387bb604caecc819254b4e53, type: 3}
+  sortingOrder: 9
+  difficulty: 3
+  achievementType: 3
+  serializedLocalizationKeys: []
+  achIteration: 0
+  useIterations: 0
+  map: 1
+  tier: 0
+  silverMultiplier: 2
+  suggestionAuthor:
+  requiresNumChallengesCompleted: 1
+  prerequisiteChallenge: {fileID: 0}
+  challengeModifiers:
+  - {fileID: 11400000, guid: ef6a072779bf4fd49a46139f297feac7, type: 2}
+  winCondition: {fileID: 11400000, guid: 848d43c9717efe44eb2dab522e0c95e9, type: 2}
+  references:
+    version: 2
+    RefIds: []

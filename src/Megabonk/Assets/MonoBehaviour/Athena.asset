@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55b80866749e6ddd84468fe9aa8e26d0, type: 3}
+  m_Name: Athena
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 9
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 2487837499392
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 2522230792192
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eCharacter: 7
+  icon: {fileID: 2800000, guid: c9ac5dbfd8d26124bb04796c882c1b42, type: 3}
+  statModifiers:
+  - stat: 0
+    modifyType: 2
+    modification: 25
+  - stat: 4
+    modifyType: 2
+    modification: 0.15
+  - stat: 3
+    modifyType: 2
+    modification: 5
+  prefab: {fileID: 1709254077376921, guid: c6d75751f77f88a458f43cb3b437dd23, type: 2}
+  audioFootsteps:
+  - {fileID: 8300000, guid: befdf3134d186fe458c409468820a140, type: 3}
+  - {fileID: 8300000, guid: 2164fcf8aa3c17a488d0a1c35d20ca34, type: 3}
+  themeSong: {fileID: 0}
+  weapon: {fileID: 11400000, guid: 64c6520d4279b4847a79862d62b32b0d, type: 2}
+  passive: {fileID: 11400000, guid: 31d46efaf00943b43a88bb669346cbfa, type: 2}
+  colliderHeight: 3.85
+  colliderWidth: 0.5
+  StatCategoryRatios:
+  - category: 0
+    value: 0
+  - category: 1
+    value: 1
+  - category: 2
+    value: 0.16666661
+  - category: 3
+    value: 0.39999953
+  - category: 4
+    value: 0.5714286
+  - category: 5
+    value: 0.625
+  - category: 6
+    value: 1
+  achievementRequirement: {fileID: 11400000, guid: a8bc5c0d096eb89489acda215b556125, type: 2}
+  numQuestsRequiredForVisibilityInCharacterSelection: 10
+  meshDefault: {fileID: 4300000, guid: 48d311a8b46c7f040bf62a263fbbe5ed, type: 2}
+  meshLow: {fileID: 4300000, guid: 7185cd3d8d56c20439f5dbc09dd96bdc, type: 2}
+  meshLowest: {fileID: 4300000, guid: 7185cd3d8d56c20439f5dbc09dd96bdc, type: 2}
+  references:
+    version: 2
+    RefIds: []

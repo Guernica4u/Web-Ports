@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c02f77bd913c023892ecfe47047be5e, type: 3}
+  m_Name: a_boombox
+  m_EditorClassIdentifier:
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:d4fe887e34072a44db65df4cb0f4ec7d
+    m_TableEntryReference:
+      m_KeyId: 6933270091661312
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isEnabled: 1
+  isHidden: 0
+  internalName: a_boombox
+  statName:
+  targetValue: 3
+  targetValueFloat: 0
+  targetValueString:
+  icon: {fileID: 0}
+  sortingOrder: 0
+  difficulty: 1
+  achievementType: 0
+  serializedLocalizationKeys:
+  - key: forest
+    localizedValue:
+      m_TableReference:
+        m_TableCollectionName: GUID:fdcc2246dda33fc48940435e5f1862b0
+      m_TableEntryReference:
+        m_KeyId: 48052805632
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  achIteration: 0
+  useIterations: 0
+  references:
+    version: 2
+    RefIds: []

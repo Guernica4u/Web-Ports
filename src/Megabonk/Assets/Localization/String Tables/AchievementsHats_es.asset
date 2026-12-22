@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsHats_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: faa8ae7c30fb7a141b06cd06199e1aef, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1454253097152151565
+  m_TableData:
+  - m_Id: 11059462144
+    m_Localized: Abre el regalo oculto en {map}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544944737681408
+    m_Localized: Haz explotar {value} microondas
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544947694665728
+    m_Localized: Compra {value} objetos de un {shady_guy} {rarity}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544957190569984
+    m_Localized: Como {character}, completa la pelea final contra el jefe en {map} en menos de {value} segundos.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544959392579584
+    m_Localized: Como {character}, obtén {value}x {item_name} en una sola partida.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544961410039808
+    m_Localized: Recibe {value} golpes de {item1}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544965788893184
+    m_Localized: Como {character}, derrota a un jefe final de nivel {tier} 3 con {value} {item1} y 1 {item2} en tu inventario
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544989893558272
+    m_Localized: Consigue una estrella dorada en todos los personajes ({rank_level} 100).
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544992535969792
+    m_Localized: Como {character}, lleva {weapon1}, {weapon2} y {weapon3} al nivel {value}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7544996621221888
+    m_Localized: Encuentra las ranas en {map} {stage} {value}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7545001058795520
+    m_Localized: Como {character}, derrota al jefe final de {map} 3 usando {weapon1}, {weapon2}, {weapon3} y {weapon4}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7545002438721536
+    m_Localized: Consigue {value} bajas en {map} en una sola partida.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7545005437648896
+    m_Localized: Como {character}, mata a {value} enemigos con {weapon1} mientras estás en el aire.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7545007031484416
+    m_Localized: Como {character}, mata a cualquier jefe o miniboss en menos de {value} segundo.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7545009581621248
+    m_Localized: Como {character}, mata a {value} enemigos usando {item1}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  - m_Id: 7545953262272512
+    m_Localized: Como {character}, completa {map} {stage} 1 con al menos {value} santuarios {shrine_name} activados.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151565
+  references:
+    version: 2
+    RefIds:
+    - rid: 1454253097152151565
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00003293020000000080f05616ce1a000080300717ce1a000080303d19ce1a00008070c019ce1a000080b0381ace1a000080b03d1bce1a00008070da20ce1a000080f07721ce1a000080706b22ce1a000080f07323ce1a00008030c623ce1a000080f07824ce1a000080f0d724ce1a000080f06f25ce1a000080b02701cf1a00

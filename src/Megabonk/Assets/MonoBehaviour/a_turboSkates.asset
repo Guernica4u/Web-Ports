@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c02f77bd913c023892ecfe47047be5e, type: 3}
+  m_Name: a_turboSkates
+  m_EditorClassIdentifier:
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:83105fbaad8f2e34e993f5f1aed4de52
+    m_TableEntryReference:
+      m_KeyId: 58261716992000
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isEnabled: 1
+  isHidden: 0
+  internalName: a_turboSkates
+  statName:
+  targetValue: 5
+  targetValueFloat: 0
+  targetValueString:
+  icon: {fileID: 0}
+  sortingOrder: 0
+  difficulty: 2
+  achievementType: 4
+  serializedLocalizationKeys:
+  - key: cooldown_tome
+    localizedValue:
+      m_TableReference:
+        m_TableCollectionName: GUID:b3cc0f2193f2d174faddcd0cd8eddf9b
+      m_TableEntryReference:
+        m_KeyId: 32770720768000
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - key: agility_tome
+    localizedValue:
+      m_TableReference:
+        m_TableCollectionName: GUID:b3cc0f2193f2d174faddcd0cd8eddf9b
+      m_TableEntryReference:
+        m_KeyId: 70643326976
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  achIteration: 0
+  useIterations: 0
+  references:
+    version: 2
+    RefIds: []

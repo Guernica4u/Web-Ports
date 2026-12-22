@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_ko
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ko
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: 오라
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: 주변 적에게 피해를 입힌다
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: 공격을 막고 충격파를 발사
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: 에이지스
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: 회전 도끼를 던져서 범위 피해를 줌
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: 도끼
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: 주인에게 돌아오는 바나나를 던짐
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: 바나나랑
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: 뼈
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: 적을 튕겨 나가는 뼈를 던짐
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: 적을 관통하는 화살을 쏘는 활
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: 활
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: 관통 칼날. 적을 즉시 처치할 수 있는 작은 확률
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: 처형자
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: 불지팡이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: 충돌 시 폭발하는 불덩이를 쏘는 불지팡이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: 불길의 흔적을 남기며 이동
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: 불꽃걸음
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: 주변 적을 얼리고 피해를 줌
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: 서리걸음
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: 주변의 적에게 번개를 소환하여 공격
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: 번개 지팡이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: 리볼버
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: 적에게 여러 발의 총알 발사
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: 호밍 미사일 발사
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: 돌아이 로켓
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: 관통 탄환 발사. 수동 조준 가능
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: 저격 소총
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: 근처 적에게 붙어, 사이의 적에게 피해를 줌
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: 우주 누들
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: 여러 적을 베어 넘김
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: 검
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: 토네이도
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: 토네이도를 보내 적을 날려버림
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: 용의 숨결
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: 근처 적을 향해 원뿔 형태의 강력한 드래곤 브레스를 발사합니다.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: Chunkers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: 주위에 덩치 큰 바위를 소환해주지!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: 독병
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: 적에게 독병을 던져 범위 피해를 주고 중독시킨다.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: 블랙홀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: 적들을 빨아들이는 블랙홀을 쏜다.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: 카타나
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: 가까운 적을 노리는 날카로운 칼!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: 지뢰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: 적이 가까이 오면 폭발하는 지뢰를 주변에 뿌려봐!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: 피의 마법
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: 피의 마법을 소환한다! 적 처치 시 5% 확률로 최대 HP 증가!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: 무선 대거
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: 적에게 스마트 대거를 던져라! 요즘 무선 기술 진짜 대박이네!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: 주사위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: 주사위를 던져 1~6 피해. 6이 나오면 무기의 치명 확률이 영구 증가
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: 양쪽으로 휙휙 베기! 체력이 낮으면 데미지 대폭 업!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: 타락한 검
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: 용사의 검
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: 여러 적을 관통하고 멋진 슬래시 탄환 발사!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: 샷건
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: 근거리에서 강력한 산탄을 발사하며, 수동 조준이 가능합니다.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: 대낫
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: 주변을 원형으로 베기. 정예 적 처치 시 강력한 공격이 충전됨.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

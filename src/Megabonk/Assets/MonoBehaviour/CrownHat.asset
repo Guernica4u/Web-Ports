@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e65bf483b6b7de711829e639a4b9d308, type: 3}
+  m_Name: CrownHat
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 100
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:b8b39aa77d1e7f548a07b86a16e97afc
+    m_TableEntryReference:
+      m_KeyId: 7246008894390272
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:b8b39aa77d1e7f548a07b86a16e97afc
+    m_TableEntryReference:
+      m_KeyId: 7246009607421952
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eHat: 11
+  icon: {fileID: 2800000, guid: 7fb6a4f8132f0cc48b37503148befe35, type: 3}
+  unlockRequirement: {fileID: 11400000, guid: 801b6f30fca6ba54baf12b24d27b7892, type: 2}
+  useCharacterAltMesh: 1
+  mesh: {fileID: 4300000, guid: 291612ac90dba8c4c937ecf55459123a, type: 2}
+  material: {fileID: 2100000, guid: f5bf41f7509de374692580f5dd36aecf, type: 2}
+  orientations:
+  - character: 2
+    meshForHat: 0
+    pos: {x: 0, y: 0.554, z: 0.003}
+    rot: {x: 353.83954, y: -8.6506225E-07, z: 1.8682552E-07}
+    scale: {x: 1.0727942, y: 1.2021219, z: 1.2826915}
+  - character: 0
+    meshForHat: 0
+    pos: {x: -0, y: 0.48, z: -0.021}
+    rot: {x: -0, y: 0, z: 0}
+    scale: {x: 1.0291001, y: 1.2001435, z: 1.2001435}
+  - character: 18
+    meshForHat: 0
+    pos: {x: -0.006, y: 0.688, z: 0.021}
+    rot: {x: 2.349972, y: 6.8445966E-10, z: 3.3371588E-08}
+    scale: {x: 1.0442, y: 1.0442, z: 1.0442}
+  - character: 5
+    meshForHat: 0
+    pos: {x: 0, y: 0.478, z: 0.019}
+    rot: {x: 358.40756, y: -5.2960964E-08, z: 5.1942163E-08}
+    scale: {x: 1.103311, y: 1.1651865, z: 1.2996486}
+  - character: 1
+    meshForHat: 0
+    pos: {x: -0.002, y: 0.661, z: -0.045}
+    rot: {x: 350.34064, y: 355.83725, z: 0.8727973}
+    scale: {x: 1.1490743, y: 1.1953528, z: 1.1953528}
+  - character: 4
+    meshForHat: 2
+    pos: {x: 0, y: 0.401, z: 0.031}
+    rot: {x: 353.96606, y: 359.8398, z: 359.89896}
+    scale: {x: 0.98909175, y: 1.0779521, z: 1.0779524}
+  - character: 3
+    meshForHat: 0
+    pos: {x: -0, y: 0.481, z: 0.005}
+    rot: {x: 355.71298, y: 0, z: 0}
+    scale: {x: 1.1071408, y: 1.1713786, z: 1.2883681}
+  - character: 7
+    meshForHat: 0
+    pos: {x: -0.002, y: 0.457, z: 0.034}
+    rot: {x: 0.020050015, y: 8.537771E-06, z: 2.01597E-07}
+    scale: {x: 0.8418875, y: 0.80187386, z: 1.0136099}
+  - character: 6
+    meshForHat: 1
+    pos: {x: 0, y: 0.379, z: -0.018}
+    rot: {x: 352.89294, y: 359.1014, z: 0.2023514}
+    scale: {x: 0.8682237, y: 0.8911893, z: 1.0500107}
+  - character: 11
+    meshForHat: 0
+    pos: {x: -0, y: 0.883, z: 0.014}
+    rot: {x: 341.37436, y: 0.24036084, z: 359.9014}
+    scale: {x: 1.0506057, y: 1.0506043, z: 1.176581}
+  - character: 13
+    meshForHat: 0
+    pos: {x: 0, y: 0.593, z: -0.013}
+    rot: {x: 359.63187, y: 359.89844, z: 0.20083214}
+    scale: {x: 0.8544467, y: 0.8544467, z: 0.9708223}
+  - character: 9
+    meshForHat: 0
+    pos: {x: -0.004, y: -0.233, z: -0.063}
+    rot: {x: 355.432, y: 0, z: 0}
+    scale: {x: 1.3726455, y: 1.3726443, z: 1.3726455}
+  - character: 8
+    meshForHat: 0
+    pos: {x: 0, y: 0.406, z: -0.035}
+    rot: {x: 350.84338, y: 359.69974, z: 0.092352234}
+    scale: {x: 1.1158195, y: 1.0712475, z: 1.1056094}
+  - character: 12
+    meshForHat: 1
+    pos: {x: -0.001, y: 0.448, z: -0.012}
+    rot: {x: 4.7059083, y: -6.936645E-07, z: 1.4889666E-08}
+    scale: {x: 1.0339173, y: 1.0471424, z: 1.2478505}
+  - character: 14
+    meshForHat: 0
+    pos: {x: -0, y: 0.295, z: -0.075}
+    rot: {x: 354.22015, y: -4.4449317E-07, z: 3.3800248E-07}
+    scale: {x: 1.3131042, y: 1.4537827, z: 1.5150453}
+  - character: 15
+    meshForHat: 0
+    pos: {x: 0, y: 0.702, z: -0.051}
+    rot: {x: 352.6241, y: 1.7085371, z: 359.1581}
+    scale: {x: 1.166033, y: 1.1660316, z: 1.1660333}
+  - character: 10
+    meshForHat: 0
+    pos: {x: 0.004, y: 0.509, z: 0.03}
+    rot: {x: 0.9666997, y: -1.7069275E-06, z: 8.065233E-08}
+    scale: {x: 1.030221, y: 0.9483552, z: 1.200717}
+  - character: 16
+    meshForHat: 0
+    pos: {x: 0, y: 0.556, z: -0.002}
+    rot: {x: 355.95636, y: 3.7745348E-08, z: -1.0692141E-06}
+    scale: {x: 0.9524554, y: 0.9266934, z: 1.0327997}
+  - character: 17
+    meshForHat: 0
+    pos: {x: -0, y: 0.492, z: -0.025}
+    rot: {x: -0, y: 0, z: 0}
+    scale: {x: 1.2181419, y: 1.2216706, z: 1.4399451}
+  - character: 19
+    meshForHat: 0
+    pos: {x: -0, y: 0.517, z: 0.005}
+    rot: {x: 356.17725, y: 2.046586E-07, z: 2.667967E-07}
+    scale: {x: 1.1764667, y: 1.2280947, z: 1.4574728}
+  - character: 20
+    meshForHat: 0
+    pos: {x: -0, y: 0.597, z: 0.007}
+    rot: {x: 0.623002, y: 0, z: 0}
+    scale: {x: 1.2682519, y: 1.2682515, z: 1.2682521}
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Hats_zh-Hant
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: zh-Hant
+  m_SharedData: {fileID: 11400000, guid: 0fbafea8f186dc847bacd080c0f521f1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12124815360
+    m_Localized: 聖誕帽
+    m_Metadata:
+      m_Items: []
+  - m_Id: 147567280128
+    m_Localized: 哈哈哈！它什麼都不做，但看起來挺酷
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243630422032384
+    m_Localized: 微波爐
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243674789380096
+    m_Localized: 陰影帽（黑色）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245045777334272
+    m_Localized: 陰影帽（藍色）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245051791966208
+    m_Localized: 陰影帽（粉色）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245124626055168
+    m_Localized: 陰影帽（金色）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245156846698496
+    m_Localized: 太陽眼鏡
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245507834445824
+    m_Localized: 頭鍋（不鏽鋼）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245508790747136
+    m_Localized: 這能保護你的頭（不鏽鋼的）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245598926340096
+    m_Localized: 凱文帽
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245842602819584
+    m_Localized: 起司帽
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245843550732288
+    m_Localized: 我心愛的發霉起司
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246008894390272
+    m_Localized: 王冠
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246101651423232
+    m_Localized: 魔法帽
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246165195128832
+    m_Localized: 綠青蛙
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246285135446016
+    m_Localized: 藍青蛙
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246286838333440
+    m_Localized: 紅青蛙
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246376000847872
+    m_Localized: 鐵頭盔
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246445966032896
+    m_Localized: 高禮帽
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246489293193216
+    m_Localized: 超長高禮帽
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246577071587328
+    m_Localized: 飛行員頭盔
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246678951231488
+    m_Localized: 警長帽
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246731765907456
+    m_Localized: 小丑
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246768835166208
+    m_Localized: 耳機
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243633479680000
+    m_Localized: 不要把頭放進去
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243681097613312
+    m_Localized: 證明你是常客
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245157597478912
+    m_Localized: 很時尚。很適合避免眼神接觸。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245600415318016
+    m_Localized: 凱文還是討厭你
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246009607421952
+    m_Localized: 內側刻著：「請去摸摸草」
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246102184099840
+    m_Localized: 這會讓你感覺更聰明（其實沒有）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246273915682816
+    m_Localized: 你贏得了他的信任和友誼（他已經死了）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246379838636032
+    m_Localized: 非常不舒服，而且生鏽了（不是不鏽鋼）
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246446620344320
+    m_Localized: 一頂高高的黑色帽子
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246491583283200
+    m_Localized: 這頂帽子是不是有點太長了..？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246624043597824
+    m_Localized: 這個頭盔讓你變得極其空氣動力學，大概吧
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246680096276480
+    m_Localized: 最適合在正午戴
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246732856426496
+    m_Localized: 非常適合你
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246770030542848
+    m_Localized: 喵
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

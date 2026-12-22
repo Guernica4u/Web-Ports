@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsGeneral_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 284cd4fa09079024095c3fd4e970cb31, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1118517847771578481
+  m_TableData:
+  - m_Id: 363196448768
+    m_Localized: AmoureuxDesMurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6601609701359616
+    m_Localized: Évite les dégâts de chute {value} fois en te collant aux murs
+    m_Metadata:
+      m_Items:
+      - rid: 1118517847771578481
+  - m_Id: 6933270091661312
+    m_Localized: Trouve et active tous les boombox dans {forest}
+    m_Metadata:
+      m_Items:
+      - rid: 1118517847771578481
+  - m_Id: 6993160164212736
+    m_Localized: Achète {value} déblocages
+    m_Metadata:
+      m_Items:
+      - rid: 1118517847771578481
+  - m_Id: 7249505744453632
+    m_Localized: Achève {value} {quests}
+    m_Metadata:
+      m_Items:
+      - rid: 1118517847771578481
+  - m_Id: 8123430540017664
+    m_Localized: Défis
+    m_Metadata:
+      m_Items:
+      - rid: 1118517847771578481
+  - m_Id: 14861726259478528
+    m_Localized: Emplacement d'Arme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14861800175697920
+    m_Localized: Emplacement de grimoire
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1118517847771578481
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00003209217417000000f2bcc5a11800000072fb3dd818000000b21663c119000000b28f37dc1c00

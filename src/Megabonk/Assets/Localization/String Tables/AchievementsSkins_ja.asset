@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsSkins_ja
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ja
+  m_SharedData: {fileID: 11400000, guid: ac38f4dbf05db3649a3ed8ff4586a754, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208461326188644
+  m_TableData:
+  - m_Id: 9377546240
+    m_Localized: '{character}で敵を{value}体倒せ'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188644
+  - m_Id: 48296493056
+    m_Localized: '{character}でラン中にレベル{value}に到達せよ'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188644
+  - m_Id: 50540445696
+    m_Localized: '{character}で{tier} 3の{final_boss}を倒せ'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188644
+  - m_Id: 52708900864
+    m_Localized: '{character}で{stage_boss}を{value}分以内に撃破しろ'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188644
+  - m_Id: 55573610496
+    m_Localized: '{character}を{rank} {value}まで上げる'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188644
+  - m_Id: 38733847322558464
+    m_Localized: '{map}の最初の地下墓地を{character}で{value}秒以内にクリアしよう。'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188644
+  - m_Id: 54932877731725312
+    m_Localized: '{character}で{hat_name}を装備し、{map} 3の最終ボスを{value}秒以内に倒す'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188644
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208461326188644
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f22e020000000000b23e0b000000000072c40b0000000000b2450c000000000072f00c0000000000729a3a9c89000080b0472929c300

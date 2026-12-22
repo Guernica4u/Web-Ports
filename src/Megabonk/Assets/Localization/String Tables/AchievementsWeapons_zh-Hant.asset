@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsWeapons_zh-Hant
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: zh-Hant
+  m_SharedData: {fileID: 11400000, guid: c2497527e3029cf4694f88853393cb64, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208407041409168
+  m_TableData:
+  - m_Id: 594365513728
+    m_Localized: '{value} 分鐘內不挨打'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638733751582720
+    m_Localized: 以 {sir_oofie} 用 {armor_stat} 擋下 {value} 傷害
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638802051629056
+    m_Localized: 幹掉 {value} 個敵人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638808401805312
+    m_Localized: 找到隱藏的香蕉
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638810691895296
+    m_Localized: 用 {sword} 幹掉 {value} 個敵人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638812965208064
+    m_Localized: 把 {precision_tome} 升到 {value} 級
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638814991056896
+    m_Localized: 以 {clank} 身份幹掉 {value} 個敵人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638817985789952
+    m_Localized: 在 {desert} {tier} 2 打破 {tumbleweed} 時有 {value}% 機率獲得
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638820410097664
+    m_Localized: 把 {lightning_staff} 升到 {value} 級
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638822821822464
+    m_Localized: 在 {desert} 的沙塵暴中充能 {charge_shrine}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638825590063104
+    m_Localized: 用 {ice_cube} 冰凍 {value} 個敵人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638828786122752
+    m_Localized: 用 {slutty_rockets} 幹掉 {value} 個敵人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638831965405184
+    m_Localized: 用 {sword} 幹掉 {value} 個敵人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638833194336256
+    m_Localized: 在{desert} {tier} 1打破{tumbleweed}時，有{value}%的機會找到
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638834515542016
+    m_Localized: 把 {bloody_tome} 升到 {value} 級
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638835715112960
+    m_Localized: 把 {knockback_tome} 升到 {value} 級
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638836910489600
+    m_Localized: 在 {desert} 打败 {scorpionussy} {miniboss} {value} 次
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638838114254848
+    m_Localized: 把 {luck_tome} 升到 {value} 級
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638839393517568
+    m_Localized: 以 {fox} 身份在 {desert} 幹掉 {value} 個 {wisp}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638840500813824
+    m_Localized: 以 {tony} 身份完成 {desert} {tier} 2
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3638841717161984
+    m_Localized: 不拿任何物品、增益，也不用祭壇就擊敗 {stage_boss}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 3639213588348928
+    m_Localized: 在10分鐘內把{difficulty_tome}升到{value}級
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  - m_Id: 42504814414921728
+    m_Localized: 在{graveyard}擊殺{enemy1}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208407041409168
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208407041409168
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f2628a0000000000b2b868ed0c000000b29f78ed0c000000321a7aed0c000000b2a27aed0c000000322a7bed0c000000f2a27bed0c00000072557ced0c000000f2e57ced0c000000b2757ded0c000000b21a7eed0c00000032d97eed0c000000b2967fed0c000000f2df7fed0c000000b22e80ed0c000000327680ed0c00000072bd80ed0c000000320581ed0c000000725181ed0c000000729381ed0c000000f2db81ed0c0000003271d8ed0c000000724ce7019700

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: B_Mummy animations
+  m_EditorClassIdentifier:
+  AnimationFPS: 7
+  Animations:
+  - Name: Walking
+    Meshes:
+    - {fileID: 4300000, guid: f2a2280a9858dd5438e669d07ebd2a8a, type: 2}
+    - {fileID: 4300000, guid: aedbae26d94264a40b76ed97dacf75a1, type: 2}
+    - {fileID: 4300000, guid: ee68c52610193424590c4fc5660f6c48, type: 2}
+    - {fileID: 4300000, guid: 7d65dbd882abddf4487383cb2e1a2149, type: 2}
+    - {fileID: 4300000, guid: 28693ae96b6a0b44c937a75a076b5479, type: 2}
+    - {fileID: 4300000, guid: 62f4e88c57167f14eaac910571f3f49f, type: 2}
+    - {fileID: 4300000, guid: 54c883fb84fb9924085e20bb8d1a2bdc, type: 2}
+    - {fileID: 4300000, guid: 4266f4a6df60b084e8ba1bd95dee2d88, type: 2}

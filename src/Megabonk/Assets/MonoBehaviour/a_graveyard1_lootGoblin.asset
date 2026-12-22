@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 837dcdeccafd112707d2ac0f6f1f0cc1, type: 3}
+  m_Name: a_graveyard1_lootGoblin
+  m_EditorClassIdentifier:
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:125078c51835c6443a6952dc2d0e18d4
+    m_TableEntryReference:
+      m_KeyId: 60044961066909696
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:125078c51835c6443a6952dc2d0e18d4
+    m_TableEntryReference:
+      m_KeyId: 60044962149040128
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isEnabled: 1
+  isHidden: 0
+  internalName: a_graveyard1_lootGoblin
+  statName:
+  targetValue: 0
+  targetValueFloat: 0
+  targetValueString: 0
+  icon: {fileID: 2800000, guid: 8cf8aa622d628724183de44bc3b400c2, type: 3}
+  sortingOrder: 7
+  difficulty: 3
+  achievementType: 3
+  serializedLocalizationKeys: []
+  achIteration: 0
+  useIterations: 0
+  map: 8
+  tier: 0
+  silverMultiplier: 2
+  suggestionAuthor:
+  requiresNumChallengesCompleted: 1
+  prerequisiteChallenge: {fileID: 0}
+  challengeModifiers:
+  - {fileID: 11400000, guid: 1dfdb69f983556e4fa74604f872d6c23, type: 2}
+  winCondition: {fileID: 11400000, guid: 848d43c9717efe44eb2dab522e0c95e9, type: 2}
+  references:
+    version: 2
+    RefIds: []

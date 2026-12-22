@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: SettingsGame_zh-Hans
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: zh-Hans
+  m_SharedData: {fileID: 11400000, guid: aa4d8013635bc05449c0f533d4af0afb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 6190220943360
+    m_Localized: 镜头震动
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6628584431616
+    m_Localized: 操作延迟
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6658384961536
+    m_Localized: 显示提示
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6693944270848
+    m_Localized: 小地图大小
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6699975680000
+    m_Localized: 血条颜色
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6713842049024
+    m_Localized: 十字准星高度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6729126092800
+    m_Localized: 十字准星大小
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6747782356992
+    m_Localized: 十字准星透明度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6763557134336
+    m_Localized: 调试FPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6776785969152
+    m_Localized: 调试速度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6786458034176
+    m_Localized: 调试内存
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6800307625984
+    m_Localized: 调试敌人成长
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6830770855936
+    m_Localized: 快速重置
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6840845574144
+    m_Localized: 上传分数到排行榜
+    m_Metadata:
+      m_Items: []
+  - m_Id: 244998933815296
+    m_Localized: 语言
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24114260429897728
+    m_Localized: 敌人锁定模式
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27825623606099968
+    m_Localized: 隐藏排行榜
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29969246854447104
+    m_Localized: 随机锁定敌人
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30355329144455168
+    m_Localized: 小地图旋转
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42391137615478784
+    m_Localized: 显示高级设置
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45678446679031808
+    m_Localized: 显示HUD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54321555751174144
+    m_Localized: 跳过宝箱动画
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54321557214986240
+    m_Localized: 跳过传送门动画
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54322078483087360
+    m_Localized: 神龛计数器
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55042996415102976
+    m_Localized: 启用银制罐子
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57884837158191104
+    m_Localized: 显示物品记录
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58655824699064320
+    m_Localized: 极速重置
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61830439831207936
+    m_Localized: 升级时自动选择最高稀有度的升级
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61830441848668160
+    m_Localized: 自动选择起始等级
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

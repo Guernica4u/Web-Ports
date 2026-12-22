@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3e9f184166303973b1644754e08c713, type: 3}
+  m_Name: NintendoSwitchJoyCon_Left
+  m_EditorClassIdentifier:
+  _baseKeys:
+  - controller/nintendo_switch_joy_con_left
+  - controller/nintendo_switch2_joy_con_left
+  _glyphs:
+  - _key: stick/horizontal
+    _value: {fileID: 21300000, guid: 75c4267c50e604c47b25cc52e4109f57, type: 2}
+  - _key: stick/right
+    _value: {fileID: 21300000, guid: 70523bfebd2b8944cbbc99ea5121f8a3, type: 2}
+  - _key: stick/left
+    _value: {fileID: 21300000, guid: d8fe19fbeb6d937469709be466942bdf, type: 2}
+  - _key: stick/vertical
+    _value: {fileID: 21300000, guid: b24e98705830b0241969d3fd230c7c99, type: 2}
+  - _key: stick/up
+    _value: {fileID: 21300000, guid: c8ed3021f1b471a4088582c71431ab6a, type: 2}
+  - _key: stick/down
+    _value: {fileID: 21300000, guid: 7db8368ba0bfecb4a8f39062b17157bc, type: 2}
+  - _key: down_button
+    _value: {fileID: 21300000, guid: d7c7dfb6b75709e4596494c4ce682e05, type: 2}
+  - _key: right_button
+    _value: {fileID: 21300000, guid: d67ce1fd47fa83b48afd8ca72f99043b, type: 2}
+  - _key: left_button
+    _value: {fileID: 21300000, guid: 1db9cb0c1d451414ba06e5e4a086ce11, type: 2}
+  - _key: up_button
+    _value: {fileID: 21300000, guid: aba179d50e06d49428c619c1742250a5, type: 2}
+  - _key: sl
+    _value: {fileID: 21300000, guid: c6362d851453c5d4589ddcc0e338081f, type: 2}
+  - _key: sr
+    _value: {fileID: 21300000, guid: 0c62d248005ade142a5585c779d0c2ac, type: 2}
+  - _key: l
+    _value: {fileID: 21300000, guid: 707df96d72d82134aa0bb3a0c625fde6, type: 2}
+  - _key: zl
+    _value: {fileID: 21300000, guid: 54a16e1461f75bd408a63c3dd5f2f3ec, type: 2}
+  - _key: capture
+    _value: {fileID: 21300000, guid: 29e5619615255a94a82c9df94c380ad4, type: 2}
+  - _key: minus
+    _value: {fileID: 21300000, guid: 2423ea0833162764793271fd07a2ee41, type: 2}
+  - _key: stick/button
+    _value: {fileID: 21300000, guid: de161dab87fe6ae408676b7d81ff0535, type: 2}
+  - _key: stick
+    _value: {fileID: 21300000, guid: 80750dad92ec53d4184f9102f84021e4, type: 2}
+  - _key: mouse/horizontal
+    _value: {fileID: 21300000, guid: 72494b8bbb0ba3e4ea0c57c302730cf8, type: 2}
+  - _key: mouse/right
+    _value: {fileID: 21300000, guid: 7886a49e2b7c7934693a5eda884faf22, type: 2}
+  - _key: mouse/left
+    _value: {fileID: 21300000, guid: 141c8669111f7a6468546af4825c50e9, type: 2}
+  - _key: mouse/vertical
+    _value: {fileID: 21300000, guid: e318ee90beb865e45b4ddc699f86f2fe, type: 2}
+  - _key: mouse/up
+    _value: {fileID: 21300000, guid: ab27a37abf6bbf0418a9d390ea2e47f5, type: 2}
+  - _key: mouse/down
+    _value: {fileID: 21300000, guid: a402a9c858974da41b69c3d7a347d14e, type: 2}
+  - _key: mouse/all
+    _value: {fileID: 21300000, guid: 14808bfdb56857b46912705473ad9bc5, type: 2}

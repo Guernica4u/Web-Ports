@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsHats_th
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: th
+  m_SharedData: {fileID: 11400000, guid: faa8ae7c30fb7a141b06cd06199e1aef, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1454253097152151567
+  m_TableData:
+  - m_Id: 11059462144
+    m_Localized: เปิดของขวัญที่ซ่อนอยู่บน {map}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544944737681408
+    m_Localized: ระเบิดไมโครเวฟ {value} เครื่อง
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544947694665728
+    m_Localized: ซื้อไอเทม {value} ชิ้นจาก {shady_guy} ระดับ {rarity}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544957190569984
+    m_Localized: ใช้ {character} จบไฟต์บอสสุดท้ายบน {map} ภายใน {value} วินาที
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544959392579584
+    m_Localized: ใช้ {character} รับ {value}x {item_name} ภายในการเล่นครั้งเดียว
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544961410039808
+    m_Localized: โดน {item1} ชก {value} ครั้ง
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544965788893184
+    m_Localized: ใช้ {character} ปราบบอสสุดท้ายระดับ {tier} 3 โดยมี {value} {item1} และ {item2} 1 ชิ้นในกระเป๋า
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544989893558272
+    m_Localized: รับดาวทองกับตัวละครทุกตัว ({rank_level} 100)
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544992535969792
+    m_Localized: ใช้ {character} อัป {weapon1}, {weapon2} และ {weapon3} ให้ถึงเลเวล {value}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7544996621221888
+    m_Localized: ค้นหากบใน {map} {stage} {value}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7545001058795520
+    m_Localized: ใช้ {character} ปราบบอสสุดท้ายของ {map} 3 โดยใช้ {weapon1}, {weapon2}, {weapon3} และ {weapon4}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7545002438721536
+    m_Localized: ทำคิลได้ {value} ครั้งบน {map} ภายในการเล่นครั้งเดียว
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7545005437648896
+    m_Localized: ใช้ {character} สังหารศัตรู {value} ตัวด้วย {weapon1} ระหว่างลอยอยู่กลางอากาศ
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7545007031484416
+    m_Localized: ใช้ {character} สังหารบอสหรือมินิบอสภายใน {value} วินาที
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7545009581621248
+    m_Localized: ใช้ {character} สังหารศัตรู {value} ตัวด้วย {item1}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  - m_Id: 7545953262272512
+    m_Localized: ใช้ {character} ผ่าน {map} {stage} 1 โดยเปิดใช้งานศาล {shrine_name} อย่างน้อย {value} แห่ง
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151567
+  references:
+    version: 2
+    RefIds:
+    - rid: 1454253097152151567
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00003293020000000080f05616ce1a000080300717ce1a000080303d19ce1a00008070c019ce1a000080b0381ace1a000080b03d1bce1a00008070da20ce1a000080f07721ce1a000080706b22ce1a000080f07323ce1a00008030c623ce1a000080f07824ce1a000080f0d724ce1a000080f06f25ce1a000080b02701cf1a00

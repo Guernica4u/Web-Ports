@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Game_Moai_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 1d429d2b0a7d5d844b625d9207edae24, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 8114642944
+    m_Localized: O Moai desvia o olhar com uma desaprovação quieta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57334800384
+    m_Localized: 'O Moai sussurra apenas uma palavra: ''Nossa.'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65270423552
+    m_Localized: O Moai tosse desconfortavelmente e evita contato visual.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79816269824
+    m_Localized: O Moai avalia você... e acha que você é mais ou menos aceitável.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107351875584
+    m_Localized: 'O Moai sussurra apenas uma palavra: ''Meh.'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110858313728
+    m_Localized: O Moai dá de ombros. Um julgamento justo e equilibrado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 157616414720
+    m_Localized: O Moai acena com aprovação. Uma honra rara.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 160179134464
+    m_Localized: 'O Moai sussurra apenas uma palavra: ''Legal.'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 163081592832
+    m_Localized: O Moai começa a fazer um beatbox. Brevemente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 224461037568
+    m_Localized: O Moai dá um mortal. Ninguém vai acreditar em você.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 227740983296
+    m_Localized: 'O Moai sussurra apenas uma palavra: ''Top''.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 231004151808
+    m_Localized: O Moai te dá um joinha. Você nem sabia que ele tinha polegares.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

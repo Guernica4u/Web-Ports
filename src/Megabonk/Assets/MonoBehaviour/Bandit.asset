@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: Bandit
+  m_EditorClassIdentifier:
+  AnimationFPS: 7
+  Animations:
+  - Name: RunForEnemyAnimation
+    Meshes:
+    - {fileID: 4300000, guid: 7949c3f8d55610d498e883344c9cb6fd, type: 2}
+    - {fileID: 4300000, guid: c918b05ac63ef1e4abb8134074eedd31, type: 2}
+    - {fileID: 4300000, guid: 87718e0ea61d44f428c40b7112ac497d, type: 2}
+    - {fileID: 4300000, guid: 00c0209b977a782428a25f1a73c6e04a, type: 2}
+    - {fileID: 4300000, guid: c6b2b6eba3e178c49bd79c98ac7e9584, type: 2}
+    - {fileID: 4300000, guid: 14a3bc1c3d84faa4199b95c963806a24, type: 2}
+    - {fileID: 4300000, guid: 1d0903869065f7244814ac6a48fbf376, type: 2}
+    - {fileID: 4300000, guid: 812b0a85c80f3d645bb10b717cd8c807, type: 2}

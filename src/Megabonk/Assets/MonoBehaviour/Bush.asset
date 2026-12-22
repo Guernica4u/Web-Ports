@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: Bush
+  m_EditorClassIdentifier:
+  AnimationFPS: 7
+  Animations:
+  - Name: MovingBushQuest
+    Meshes:
+    - {fileID: 4300000, guid: 95d1e9de295e6cb40989db5d6ad431f2, type: 2}
+    - {fileID: 4300000, guid: a5656c15db276c14d8248d9d43161135, type: 2}
+    - {fileID: 4300000, guid: 0cfc131d313bef04d96199a92d798211, type: 2}
+    - {fileID: 4300000, guid: 9d455cdf4936b4a44bed06fb863ad274, type: 2}
+    - {fileID: 4300000, guid: f18a3ba4407a4a046bb5389c26b54f7f, type: 2}
+    - {fileID: 4300000, guid: ca342a7d22bf67b42af56b6cc83860b5, type: 2}
+    - {fileID: 4300000, guid: ebc1394834d9c9f4993d0fe683eb0653, type: 2}
+    - {fileID: 4300000, guid: b6787f1f38bfdf04c84f5c967912d5d4, type: 2}
+    - {fileID: 4300000, guid: 55f06187cb87889409a7e18ba4aaa0a9, type: 2}
+    - {fileID: 4300000, guid: 1344f0904eb293a429c93f0a9f6dd22a, type: 2}

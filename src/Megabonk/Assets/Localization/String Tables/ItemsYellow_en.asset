@@ -1,0 +1,225 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemsYellow_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 791e74c6a5708c44a8b8e12daf5bbc91, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208315039350998
+  m_TableData:
+  - m_Id: 8135954792448
+    m_Localized: Anvil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8138576232448
+    m_Localized: Weapon Upgrades can now have +1 stats
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 8184919097344
+    m_Localized: Bloody Cleaver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8188253569024
+    m_Localized: '{stat1} now triggers {bloodmark} stacks. Also gain {value1} chance to apply {bloodmark}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 9755270709248
+    m_Localized: Big Bonk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9759620202496
+    m_Localized: '{value1} chance to BONK an enemy, dealing {value2} {stat1}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 9917565108224
+    m_Localized: Chonkplate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9920144605184
+    m_Localized: Healing above {stat1} allows you to {stat2} by {value1}. Also gives {value2} {stat3}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 10330838269952
+    m_Localized: Dragonfire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10333291937792
+    m_Localized: '{value1} chance to summon dragonfire when hitting enemies. Fire damage can now apply burn.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 10848155336704
+    m_Localized: Eagle Claw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10851166846976
+    m_Localized: Deal {value1} more {stat1} to airborne enemies. {value2} chance to knock enemy into the air.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 11023976366080
+    m_Localized: Energy Core
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11024613900288
+    m_Localized: Shoot energy orbs at enemies.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 11351337598976
+    m_Localized: You can eat so much spaghetti with this bad boi. Also crits have a {value1}% chance to become Megacrits. Gain {value2} {stat2} and increase Megacrit damage by {value3}% per stack.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 11350154805248
+    m_Localized: Giant Fork
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11545651314688
+    m_Localized: Holy Book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11546175602688
+    m_Localized: '{value1} {stat1},  {value2} {stat2}. Healing will now radiate damage to nearby enemies.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 11799201185792
+    m_Localized: Ice Cube
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11799800971264
+    m_Localized: '{value1} chance to inflict ice damage when hitting enemies. Ice can now freeze enemies.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 11983926722560
+    m_Localized: Joe's Dagger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11985210179584
+    m_Localized: '{value1} chance to {execute} an enemy. Performing {execute} increases {stat1} by {value2}.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 12362613653504
+    m_Localized: Lightning Orb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12363993579520
+    m_Localized: '{value1} chance to summon lightning when hitting enemies. Lightning can now stun enemies.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 12827237679104
+    m_Localized: Overpowered Lamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12828001042432
+    m_Localized: +1 chance to proc on hit effects
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 13068942835712
+    m_Localized: Soul Harvester
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13069458735104
+    m_Localized: Killing an enemy summons {value1} homing souls
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 13200639787008
+    m_Localized: Speed Boi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13201382178816
+    m_Localized: Upon taking damage below {value1} {stat1}, slow down time and deal {value2} damage.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 13201898078208
+    m_Localized: Spicy Meatball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13549991755776
+    m_Localized: Attacks have a {value1} chance to explode, dealing {value2} {stat1} to surrounding enemies
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 13709513719808
+    m_Localized: Sucky Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13710050590720
+    m_Localized: Periodically drag in all XP around you
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 7717634392064000
+    m_Localized: Power Gloves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717635641966592
+    m_Localized: '{chance} chance upon hitting an enemy to create a giant blast, damaging and knocking away enemies.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 8711271682801664
+    m_Localized: Golden Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8711273603792896
+    m_Localized: It doesn't seem to do anything...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37081005419528192
+    m_Localized: Snek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37081012826669056
+    m_Localized: Apply {value1} stacks of poison and get a {value2} chance to instantly burst all the poison damage when hitting an enemy.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 41354509748928512
+    m_Localized: Pot (stainless steel)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41354511971909632
+    m_Localized: More room to cook. +{value1} max levels for all weapons. Gives one less max level per stack, for a minimum of {value2} at {value3} stacks.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  - m_Id: 44901193451962368
+    m_Localized: Wizard's Hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901194190159872
+    m_Localized: Expand magical knowledge. +{value1} max levels for all tomes. Gives one less max level per stack, for a minimum of {value2} at {value3} stacks.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350998
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208315039350998
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f2e8660700000000f279720700000000b256e00800000000b2b605090000000032e8650900000000f27bde090000000032de060a0000000072f0520a00000000b24d800a00000000f25abb0a000000003286e60a0000000072b73e0b0000000072c0aa0b0000000072f8e20b00000000b2af010c0000000072da520c00000000b21e780c00000000f212266b1b0000007215fcbc83000000f2a3b5eb92000000b2f165859f00

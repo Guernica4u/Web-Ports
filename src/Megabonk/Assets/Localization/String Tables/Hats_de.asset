@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Hats_de
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 0fbafea8f186dc847bacd080c0f521f1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12124815360
+    m_Localized: Weihnachtsmütze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 147567280128
+    m_Localized: Ho ho ho! Macht nichts, sieht aber ziemlich cool aus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243630422032384
+    m_Localized: Mikrowelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243674789380096
+    m_Localized: Schattiger Hut (schwarz)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245045777334272
+    m_Localized: Schattiger Hut (blau)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245051791966208
+    m_Localized: Schattiger Hut (rosa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245124626055168
+    m_Localized: Schattiger Hut (gold)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245156846698496
+    m_Localized: Sonnenbrille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245507834445824
+    m_Localized: Kochtopf auf dem Kopf (Edelstahl)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245508790747136
+    m_Localized: Hält deinen Kopf sicher (aus Edelstahl)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245598926340096
+    m_Localized: Kevin-Hut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245842602819584
+    m_Localized: Käsehut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245843550732288
+    m_Localized: Schimmelkäse, mein Geliebter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246008894390272
+    m_Localized: Krone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246101651423232
+    m_Localized: Magischer Hut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246165195128832
+    m_Localized: Grüner Frosch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246285135446016
+    m_Localized: Blauer Frosch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246286838333440
+    m_Localized: Roter Frosch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246376000847872
+    m_Localized: Eisenhelm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246445966032896
+    m_Localized: Zylinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246489293193216
+    m_Localized: Sehr langer Zylinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246577071587328
+    m_Localized: Pilotenhelm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246678951231488
+    m_Localized: Sheriff-Hut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246731765907456
+    m_Localized: Clown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246768835166208
+    m_Localized: Headset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243633479680000
+    m_Localized: Steck deinen Kopf nicht rein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243681097613312
+    m_Localized: Beweis, dass du Stammkunde bist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245157597478912
+    m_Localized: Sehr stylisch. Ideal, um Blickkontakt zu vermeiden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245600415318016
+    m_Localized: Kevin hasst dich immer noch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246009607421952
+    m_Localized: 'Innen eingraviert: „geh mal Gras anfassen“'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246102184099840
+    m_Localized: Das lässt dich schlauer fühlen (bist du nicht)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246273915682816
+    m_Localized: Du hast sein Vertrauen und seine Freundschaft gewonnen (er ist verdammt tot)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246379838636032
+    m_Localized: Sehr unbequem und rostig (kein Edelstahl)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246446620344320
+    m_Localized: Ein hoher schwarzer Hut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246491583283200
+    m_Localized: Ist dieser Hut nicht viel zu lang..?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246624043597824
+    m_Localized: Dieser Helm macht dich extrem aerodynamisch, wahrscheinlich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246680096276480
+    m_Localized: Am besten zur Mittagszeit tragen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246732856426496
+    m_Localized: Steht dir perfekt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246770030542848
+    m_Localized: miau
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

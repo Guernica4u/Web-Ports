@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Hats_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 0fbafea8f186dc847bacd080c0f521f1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12124815360
+    m_Localized: Bonnet de Noël
+    m_Metadata:
+      m_Items: []
+  - m_Id: 147567280128
+    m_Localized: Ho ho ho ! Ça ne fait rien, mais ça a plutôt la classe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243630422032384
+    m_Localized: Micro-ondes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243674789380096
+    m_Localized: Chapeau louche (noir)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245045777334272
+    m_Localized: Chapeau louche (bleu)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245051791966208
+    m_Localized: Chapeau louche (rose)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245124626055168
+    m_Localized: Chapeau louche (doré)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245156846698496
+    m_Localized: Lunettes de soleil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245507834445824
+    m_Localized: Marmite sur la tête (inox)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245508790747136
+    m_Localized: Gardera ta tête en sécurité (c’est de l’inox)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245598926340096
+    m_Localized: Chapeau Kevin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245842602819584
+    m_Localized: Chapeau au fromage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245843550732288
+    m_Localized: Fromage moisi, mon bien-aimé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246008894390272
+    m_Localized: Couronne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246101651423232
+    m_Localized: Chapeau magique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246165195128832
+    m_Localized: Grenouille verte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246285135446016
+    m_Localized: Grenouille bleue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246286838333440
+    m_Localized: Grenouille rouge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246376000847872
+    m_Localized: Heaume en fer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246445966032896
+    m_Localized: Haut-de-forme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246489293193216
+    m_Localized: Haut-de-forme très long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246577071587328
+    m_Localized: Casque de pilote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246678951231488
+    m_Localized: Chapeau de shérif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246731765907456
+    m_Localized: Clown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246768835166208
+    m_Localized: Casque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243633479680000
+    m_Localized: Ne mets pas ta tête dedans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243681097613312
+    m_Localized: Preuve que tu es un habitué
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245157597478912
+    m_Localized: Très stylé. Parfait pour éviter le regard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245600415318016
+    m_Localized: Kevin te déteste toujours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246009607421952
+    m_Localized: 'L’intérieur est gravé : « va toucher de l’herbe »'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246102184099840
+    m_Localized: Ça te fait te sentir plus intelligent (tu ne l’es pas)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246273915682816
+    m_Localized: Tu as gagné sa confiance et son amitié (il est putain de mort)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246379838636032
+    m_Localized: Très inconfortable et rouillé (pas en inox)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246446620344320
+    m_Localized: Un grand chapeau noir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246491583283200
+    m_Localized: Ce chapeau n’est pas un peu trop long..?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246624043597824
+    m_Localized: Ce casque te rend extrêmement aérodynamique, probablement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246680096276480
+    m_Localized: À porter de préférence à midi pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246732856426496
+    m_Localized: Ça te va parfaitement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246770030542848
+    m_Localized: miaou
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

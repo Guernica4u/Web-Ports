@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27081952e13128c81ae573d9edba95bd, type: 3}
+  m_Name: 4_GraveyardBoss
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  isInJukebox: 1
+  isInRandomPool: 0
+  maxStageCompatibility: 999
+  category: 3
+  trackName: Killer Bonk
+  intro: {fileID: 8300000, guid: 0b5bffe617aa54d40aa96dcea4d60168, type: 3}
+  loop: {fileID: 8300000, guid: b1350b107948f2442940f904619c178a, type: 3}

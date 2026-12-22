@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Game_Ui_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: 7edaccf016d6721439ad1e4917891642, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4887607538137956451
+  m_TableData:
+  - m_Id: 244802925600768
+    m_Localized: Инвентарь
+    m_Metadata:
+      m_Items: []
+  - m_Id: 268909415211008
+    m_Localized: Стата
+    m_Metadata:
+      m_Items: []
+  - m_Id: 303830817021952
+    m_Localized: Открыть
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305183157100544
+    m_Localized: Выгнать
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305144254930944
+    m_Localized: Взять
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305088785260544
+    m_Localized: Уйти
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305560313110528
+    m_Localized: Обновить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 310397859766272
+    m_Localized: Пропустить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 310538767409152
+    m_Localized: Предложения по улучшению
+    m_Metadata:
+      m_Items: []
+  - m_Id: 310574586765312
+    m_Localized: Предложения предметов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 310599391879168
+    m_Localized: Магазин Тёмного Типа
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318971763728384
+    m_Localized: Святыня даёт тебе награду!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318991497928704
+    m_Localized: Святыня предлагает тебе ультра-сбалансированное предложение!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 319185828421632
+    m_Localized: Святыня Заряда
+    m_Metadata:
+      m_Items: []
+  - m_Id: 319750042001408
+    m_Localized: Пропустить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 328058807230464
+    m_Localized: 'Святыня предлагает сбалансированную опцию:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 379218125627392
+    m_Localized: Получи {upgrade}
+    m_Metadata:
+      m_Items:
+      - rid: 4887607538137956451
+  references:
+    version: 2
+    RefIds:
+    - rid: 4887607538137956451
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00a0ab99e5580100

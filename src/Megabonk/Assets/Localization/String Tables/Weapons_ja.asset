@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_ja
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ja
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: オーラ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: 周囲の敵にダメージを与える
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: 攻撃を防ぎショックウェーブを放つ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: イージス
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: 回転する斧を投げて範囲ダメージを与える
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: アックス
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: 戻ってくるバナナを投げる
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: バナナラン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: ボーン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: 敵に跳ね返る骨を投げる
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: 貫通する矢を放つ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: ボウ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: 貫通する剣。低確率で一撃必殺
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: デクセキューショナー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: ファイアスタッフ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: 爆発するファイアボールを放つ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: 後ろに火の跡を残す
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: フレイムウォーカー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: 周囲の敵を凍結しダメージを与える
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: フロストウォーカー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: 雷を呼び出して近くの敵を攻撃する
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: 雷撃の杖
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: リボルバー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: 敵に複数の弾丸を撃ち放つ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: 追尾ミサイルを発射する
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: ルーズロケット
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: 貫通する弾丸を撃つ。手動で狙いを定めることも可能
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: スナイパーライフル
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: 近くの敵に取り付く。間の敵にもダメージを与える
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: スペースヌードル
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: 複数の敵を切り裂く
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: ソード
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: トルネード
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: 竜巻を送り出し、敵を吹き飛ばす
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: ドラゴンブレス
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: 近くの敵に向かって、凶猛なドラゴンブレスを円錐状に放つ。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: チャンクス
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: ゴロゴロした岩が周りを回るぞ！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: ポイズンフラスコ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: 敵に毒フラスコを投げつけて、範囲ダメージと毒ダメージを与えるぜ！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: ブラックホール
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: 敵を引き寄せるブラックホールを発射！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: カタナ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: 近くの敵を狙う鋭い刃だぜ！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: 地雷
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: 敵が近づくとドカンと爆発する地雷を仕掛けろ！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: 血の魔法
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: 呪血を召喚！敵を倒すと5％の確率で最大HPアップ！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: ワイヤレスダガー
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: 敵にスマートダガーを投げろ！最新のワイヤレス技術が炸裂！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: ダイス
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: サイコロを投げ1～6ダメージ。6が出ると武器のクリ率が永続アップ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: 左右同時に切りつけるぜ！HPが低いとダメージ増加！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: 堕落の剣
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: 英雄の剣
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: 複数の敵を貫きながら斬撃弾を発射する！
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: ショットガン
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: 近距離で強力な弾幕を放ち、手動で照準可能。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: 大鎌
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: 周囲を斬りつける。エリート敵を倒すと強力な攻撃がチャージされる。
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

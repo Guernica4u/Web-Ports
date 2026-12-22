@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55b80866749e6ddd84468fe9aa8e26d0, type: 3}
+  m_Name: Ninja
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 18
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 6882290591465472
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 6882292743143424
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eCharacter: 16
+  icon: {fileID: 2800000, guid: e1ca3aaa776d48e448e0e4fe69fb224d, type: 3}
+  statModifiers:
+  - stat: 25
+    modifyType: 0
+    modification: 0.15
+  - stat: 26
+    modifyType: 2
+    modification: 2
+  - stat: 27
+    modifyType: 2
+    modification: 0.5
+  - stat: 29
+    modifyType: 2
+    modification: 3
+  - stat: 5
+    modifyType: 2
+    modification: 0.05
+  prefab: {fileID: 1709254077376921, guid: 08773fc1342956145b7c9f0eaf581026, type: 2}
+  audioFootsteps:
+  - {fileID: 8300000, guid: 1a6b38ea335579b4aa36516dc957d3f7, type: 3}
+  - {fileID: 8300000, guid: d4b0681f7bbdc5543b3d8d05f0684679, type: 3}
+  - {fileID: 8300000, guid: 9428160f3bab55441be27fd234e68728, type: 3}
+  themeSong: {fileID: 0}
+  weapon: {fileID: 11400000, guid: 4b988a65d9a4e2142996fac888a1664c, type: 2}
+  passive: {fileID: 11400000, guid: f60aa576e87cee4449675fca2468d0f1, type: 2}
+  colliderHeight: 3.85
+  colliderWidth: 0.5
+  StatCategoryRatios:
+  - category: 0
+    value: 0
+  - category: 1
+    value: 0
+  - category: 2
+    value: 0.9305555
+  - category: 3
+    value: 0.6999995
+  - category: 4
+    value: 0.5714286
+  - category: 5
+    value: 0.625
+  - category: 6
+    value: 1
+  achievementRequirement: {fileID: 11400000, guid: 4711d381502943b4181f800e56ffbb52, type: 2}
+  numQuestsRequiredForVisibilityInCharacterSelection: 25
+  meshDefault: {fileID: 0}
+  meshLow: {fileID: 0}
+  meshLowest: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

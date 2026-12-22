@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -299433217, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Hats Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: Hats
+  m_TableCollectionNameGuidString: b8b39aa77d1e7f548a07b86a16e97afc
+  m_Entries:
+  - m_Id: 12124815360
+    m_Key: SANTA_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 147567280128
+    m_Key: SANTA_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243630422032384
+    m_Key: MICROWAVE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243633479680000
+    m_Key: MICROWAVE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243674789380096
+    m_Key: SHADYBLACK_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243681097613312
+    m_Key: SHADYBLACK_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245045777334272
+    m_Key: SHADYBLUE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245048663015424
+    m_Key: SHADYBLUE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245051791966208
+    m_Key: SHADYPINK_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245054711201792
+    m_Key: SHADYPINK_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245124626055168
+    m_Key: SHADYGOLD_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245127121666048
+    m_Key: SHADYGOLD_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245156846698496
+    m_Key: SUNGLASSES_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245157597478912
+    m_Key: SUNGLASSES_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245507834445824
+    m_Key: HEADPOT_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245508790747136
+    m_Key: HEADPOT_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245598926340096
+    m_Key: KEVINHAT_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245600415318016
+    m_Key: KEVINHAT_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245842602819584
+    m_Key: CHEESYHAT_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245843550732288
+    m_Key: CHEESYHAT_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246008894390272
+    m_Key: CROWN_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246009607421952
+    m_Key: CROWN_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246101651423232
+    m_Key: MAGICHAT_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246102184099840
+    m_Key: MAGICHAT_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246165195128832
+    m_Key: FROG1_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246273915682816
+    m_Key: FROG1_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246285135446016
+    m_Key: FROG2_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246286251130880
+    m_Key: FROG2_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246286838333440
+    m_Key: FROG3_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246287580725248
+    m_Key: FROG3_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246376000847872
+    m_Key: IRONHELM_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246379838636032
+    m_Key: IRONHELM_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246445966032896
+    m_Key: TOPHAT_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246446620344320
+    m_Key: TOPHAT_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246489293193216
+    m_Key: TOPHAT2_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246491583283200
+    m_Key: TOPHAT2_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246577071587328
+    m_Key: PILOT_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246624043597824
+    m_Key: PILOT_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246678951231488
+    m_Key: SHERIFF_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246680096276480
+    m_Key: SHERIFF_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246731765907456
+    m_Key: CLOWN_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246732856426496
+    m_Key: CLOWN_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246768835166208
+    m_Key: HEADSET_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246770030542848
+    m_Key: HEADSET_DESC
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1454253073349214304
+  references:
+    version: 2
+    RefIds:
+    - rid: 1454253073349214304
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1766415734043

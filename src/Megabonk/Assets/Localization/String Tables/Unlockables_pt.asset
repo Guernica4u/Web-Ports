@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Unlockables_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 596645dc0b0494047aaaaada14054981, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208323061481482
+  m_TableData:
+  - m_Id: 1112961425408
+    m_Localized: Item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1437466337280
+    m_Localized: Personagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1450464485376
+    m_Localized: Skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1820808945664
+    m_Localized: Grimório
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1840878690304
+    m_Localized: Arma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1754392141824
+    m_Localized: Fase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48175967346688
+    m_Localized: Itens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48201435160576
+    m_Localized: Personagens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48234293338112
+    m_Localized: Skins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48268434972672
+    m_Localized: Fases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48293428830208
+    m_Localized: Grimórios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48336055541760
+    m_Localized: Armas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18962585008340992
+    m_Localized: 'Sugerido: {author}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208323061481482
+  - m_Id: 23671199371493376
+    m_Localized: Item de Loja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63812037204115456
+    m_Localized: Chapéu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63812071584825344
+    m_Localized: Chapéus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68565517126893568
+    m_Localized: Stats úteis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 76481317955469312
+    m_Localized: Atributos do personagem
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208323061481482
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 000072df5e5e4300

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: DynamicWindows_zh-Hans
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: zh-Hans
+  m_SharedData: {fileID: 11400000, guid: 5e40cfcd30dcb1246bc713e66ad1f575, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1486761992192
+    m_Localized: 你想要重新开始吗？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1736432132096
+    m_Localized: 你确定要结束这局回到菜单吗？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2230173016064
+    m_Localized: 你确定要重置所有设置和存档吗？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21333970045239296
+    m_Localized: 退出游戏？
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58701114172899328
+    m_Localized: 注意：跳过开箱动画将无法驱逐物品。
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64811551847219200
+    m_Localized: 同步进度
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64811571916963840
+    m_Localized: 是否要使用你的 Steam 成就来恢复丢失的进度？这将同步你的游戏进度，使其与 Steam 成就一致。
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

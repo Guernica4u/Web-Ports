@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Game_PauseUi_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: 83c760854396a954c8b2be01cb80f7cc, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 967192584192
+    m_Localized: Перезапуск
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4612399104
+    m_Localized: Пауза
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1390512396017664
+    m_Localized: Продолжить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391313877180416
+    m_Localized: Выход в меню
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392122610294784
+    m_Localized: Журнал святилища
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38739902622466048
+    m_Localized: Карта
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

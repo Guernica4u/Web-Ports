@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c9ec722e4a6d81b8a737e16ff4eaf7c, type: 3}
+  m_Name: Miniboss_Ghostham
+  m_EditorClassIdentifier:
+  enemyName: 49
+  material: {fileID: 2100000, guid: d307ed77035dcb24c8f3d81b058065ec, type: 2}
+  animation: {fileID: 11400000, guid: 4f84023f1cd3a3a408be20c95bc0996c, type: 2}
+  rendererOffset: {x: 0, y: 0, z: 0}
+  rendererRotationOffset: {x: -90, y: 0, z: 0}
+  rendererScale: 1.3
+  colliderRadius: 2
+  overrideHeight: 0
+  colliderCenter: {x: 0, y: 0, z: 0}
+  hp: 320
+  damage: 45
+  shield: 0
+  isPoison: 0
+  knockbackResistance: 3
+  nukeProtection: 1
+  mass: 150
+  speed: 6.5
+  isFlying: 1
+  teleportCooldown: 30
+  isRunningFromPlayer: 0
+  minStayAtDistance: 0
+  maxStayAtDistance: 0
+  xp: 1
+  despawnTime: 0
+  canBeElite: 0
+  canBeExecuted: 1
+  maxSuckTime: 15
+  specialAttacks:
+  - isEnabled: 1
+    priority: 0
+    attackName: SphereSlam
+    attackPrefab: {fileID: 1709254077376921, guid: 261ab35cf29ee2c44b72aaaeb9b5989c, type: 2}
+    attackChargeTime: 1.1
+    attackRadius: 9
+    attackCooldown: 5
+    attackCooldownMax: 0
+    initialCooldown: 0
+    duration: 0
+    nextSpecialAttackCooldown: 3
+    triggerDistance: 14
+    endLag: 1
+    damageMultiplier: 1
+  - isEnabled: 1
+    priority: 0
+    attackName: PigMudSplash
+    attackPrefab: {fileID: 1709254077376921, guid: 2a82bde74f7b6704489123b5797c6adf, type: 2}
+    attackChargeTime: 1
+    attackRadius: 6
+    attackCooldown: 5
+    attackCooldownMax: 0
+    initialCooldown: 0
+    duration: 0
+    nextSpecialAttackCooldown: 3
+    triggerDistance: 400
+    endLag: 1
+    damageMultiplier: 0.7
+  - isEnabled: 1
+    priority: 0
+    attackName: PigMudSplashPredictive
+    attackPrefab: {fileID: 1709254077376921, guid: 8fc2cdf2918ef964d9494fdb7607da0d, type: 2}
+    attackChargeTime: 1.1
+    attackRadius: 5
+    attackCooldown: 5
+    attackCooldownMax: 0
+    initialCooldown: 0
+    duration: 0
+    nextSpecialAttackCooldown: 3
+    triggerDistance: 400
+    endLag: 1
+    damageMultiplier: 0.7
+  maps: 8
+  minStage: 0
+  creditCost: 40
+  canSpawnAfterTime: 0
+  forceName:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

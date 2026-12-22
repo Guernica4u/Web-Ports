@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cd8bb47a301bac36ab257d0b4f87223, type: 3}
+  m_Name: WeaponFlameWalker
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 0
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 271401569984512
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 271441491369984
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eWeapon: 10
+  icon: {fileID: 2800000, guid: cb9940b7293ed6545a9a5a65ab58c548, type: 3}
+  onlySpawnWhenCloseEnemies: 0
+  damage: 5
+  knockback: 0
+  critChance: 0
+  element: 3
+  projectiles: 1
+  projectileBounces: 0
+  attackDuration: 1.5
+  maxDuration: 8
+  maxSizeMultiplier: -1
+  effectDuration: 1.5
+  projectileSpeed: 0.5
+  endCooldown: 0
+  burstTime: 1
+  minBurstInterval: 0.1
+  canBounce: 0
+  amplificationMode: 0
+  procCoefficient: 0.8
+  useVision: 1
+  canMultiHit: 1
+  hasCrosshair: 0
+  spawnProjectileRange: 40
+  isAura: 0
+  spawnOffset: {x: 0, y: 1, z: 1}
+  attack: {fileID: 1709254077376921, guid: 4136f2e012bb5f547be1524d83975e76, type: 2}
+  upgradeData: {fileID: 11400000, guid: 9cc43956b3d8cb142bf1566380bb66f1, type: 2}
+  AchievementRequirement: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

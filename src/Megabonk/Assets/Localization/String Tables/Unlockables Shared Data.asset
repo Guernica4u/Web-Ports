@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -299433217, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Unlockables Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: Unlockables
+  m_TableCollectionNameGuidString: 703f4444f9b58394eb0b74666ab5a809
+  m_Entries:
+  - m_Id: 1112961425408
+    m_Key: ITEM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1437466337280
+    m_Key: CHARACTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1450464485376
+    m_Key: CHARACTER_COLOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1754392141824
+    m_Key: MAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1820808945664
+    m_Key: TOME_BOOK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1840878690304
+    m_Key: WEAPON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48175967346688
+    m_Key: ITEMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48201435160576
+    m_Key: CHARACTERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48234293338112
+    m_Key: CHARACTER_COLORS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48268434972672
+    m_Key: MAPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48293428830208
+    m_Key: TOME_BOOKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48336055541760
+    m_Key: WEAPONS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18962585008340992
+    m_Key: SUGGESTED_BY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23671199371493376
+    m_Key: SHOP_ITEM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63812037204115456
+    m_Key: HAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63812071584825344
+    m_Key: HATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 68565517126893568
+    m_Key: AFFECTED_STATS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 76481317955469312
+    m_Key: CHARACTER_STATS
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6827621528620236884
+  references:
+    version: 2
+    RefIds:
+    - rid: 6827621528620236884
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1751194515262

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Rarities_es-419
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es-419
+  m_SharedData: {fileID: 11400000, guid: 2ca8e75bc53f4154b9c64d75bd2001bf, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 5459648512
+    m_Localized: Común
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17048510464
+    m_Localized: Poco común
+    m_Metadata:
+      m_Items: []
+  - m_Id: 46073094144
+    m_Localized: Raro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52603625472
+    m_Localized: Épico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61441024000
+    m_Localized: Legendario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 118366117888
+    m_Localized: Nuevo
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

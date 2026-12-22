@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227c7c2b03271b51da74f0290a78442e, type: 3}
+  m_Name: Anvil
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 12
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f471d8bac646d5049aa682f06b9dedde
+    m_TableEntryReference:
+      m_KeyId: 8135954792448
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:f471d8bac646d5049aa682f06b9dedde
+    m_TableEntryReference:
+      m_KeyId: 8138576232448
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  inItemPool: 1
+  eItem: 41
+  icon: {fileID: 2800000, guid: c7def1e12e1b6c148b64ca404377ccc8, type: 3}
+  rarity: 3
+  unlockRequirement: {fileID: 11400000, guid: cc66e284079f33d4db4d6b14f40670b9, type: 2}
+  maxAmount: 1
+  maxAmountPerRun: 0
+  itemTickPriority: 0
+  references:
+    version: 2
+    RefIds: []

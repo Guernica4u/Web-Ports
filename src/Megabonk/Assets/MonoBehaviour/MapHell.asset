@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7010112928816c8375fa1aa589920bd, type: 3}
+  m_Name: MapHell
+  m_EditorClassIdentifier:
+  isEnabled: 0
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 0
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  stages:
+  - {fileID: 11400000, guid: 3fa5d03384d0dbc42ba3f8186c1cfcb7, type: 2}
+  - {fileID: 11400000, guid: 3fa5d03384d0dbc42ba3f8186c1cfcb7, type: 2}
+  - {fileID: 11400000, guid: 3fa5d03384d0dbc42ba3f8186c1cfcb7, type: 2}
+  eMap: 64
+  icon: {fileID: 2800000, guid: 8ff640b3d612c864aa7b3dbf9f3530a1, type: 3}
+  mapIconBig: {fileID: 0}
+  mapType: 1
+  achievementRequirement: {fileID: 0}
+  unlockOrder: 2
+  shrines:
+  - {fileID: 1709254077376921, guid: f56c3b006d9179c42b9e37305992cef1, type: 2}
+  randomObjectsOverride: []
+  numShrinesMultiplier: 1
+  numChestsMultiplier: 1
+  numShrinesPotsAndOtherMultiplier: 1
+  stageDuration: 600
+  ambience: {fileID: 8300000, guid: 45f43f62160e1d048a1a032250aaad6e, type: 3}
+  musicTracks:
+  - {fileID: 11400000, guid: 769baabe87aa44c4da2d7a281ccea8d7, type: 2}
+  bossTrack: {fileID: 0}
+  isWaterDamaging: 1
+  finalStageMaterial: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

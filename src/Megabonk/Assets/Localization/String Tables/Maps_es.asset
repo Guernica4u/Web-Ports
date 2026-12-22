@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Maps_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 0cbcae7b26c6db04cbbceaf4eff752d4, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160207927763009753
+  m_TableData:
+  - m_Id: 89479946240
+    m_Localized: Bosque Verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017352265728
+    m_Localized: Bosque Profundo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027032719360
+    m_Localized: Bosque Maldito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48052805632
+    m_Localized: Bosque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1411541344256
+    m_Localized: Un lugar verde lleno de árboles, pájaros y buena onda. También todo intentará matarte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2148044894871552
+    m_Localized: Solo buenas vibras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2148086942769152
+    m_Localized: Las vibras son raras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2148098963644416
+    m_Localized: uy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12064487162118144
+    m_Localized: '{mapname} (Grieta)'
+    m_Metadata:
+      m_Items:
+      - rid: 4160207927763009753
+  - m_Id: 12346566399524864
+    m_Localized: Desierto Polvoriento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12346612180353024
+    m_Localized: Desierto del Crepúsculo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12346663346667520
+    m_Localized: Desierto Calcinado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12346721592967168
+    m_Localized: Huele a arena caliente... Odio esa maldita arena caliente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12346478096842752
+    m_Localized: Desierto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12346536393474048
+    m_Localized: Un lugar caliente, seco y polvoriento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12346969312755712
+    m_Localized: ¡Oh, mierda!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12346967676977152
+    m_Localized: Seco y polvoriento... Me recuerda a anoche.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48962979721510912
+    m_Localized: Cementerio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48963091852034048
+    m_Localized: El hogar de fantasmas y otras criaturas espeluznantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48963162865795072
+    m_Localized: Este lugar tiene reseñas horribles en Google Maps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53282692710662144
+    m_Localized: Cripta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53282717406724096
+    m_Localized: Encuentra la salida
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160207927763009753
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000b24f96dc2a00

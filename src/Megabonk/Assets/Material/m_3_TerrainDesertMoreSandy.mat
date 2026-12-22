@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: m_3_TerrainDesertMoreSandy
+  m_Shader: {fileID: 4800000, guid: 62b6fd61ef5083846b4b04a599f1a8c1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _BelowYTexture:
+        m_Texture: {fileID: 2800000, guid: 2d956639add64964bb82eb8fd0b00926, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 2800000, guid: 2d956639add64964bb82eb8fd0b00926, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTexSide:
+        m_Texture: {fileID: 2800000, guid: f77d184bd442fdf44919460751f62542, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Noise:
+        m_Texture: {fileID: 2800000, guid: 14efdf144587bc441a3b00cd8cb25a9f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Normal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _NormalT:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _Ramp:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _BaseScale: 0.04
+      _BaseThreshold: 0.29
+      _BelowYBlend: 3.24
+      _BelowYThreshold: 8
+      _BlendHeight: 1
+      _BottomThreshold: 0
+      _BumpScale: 1
+      _Cutoff: 0.5
+      _DetailNormalMapScale: 1
+      _DirtNoiseScale: 0.18
+      _DirtScale: 0.34
+      _DirtStrength: 0.692
+      _DstBlend: 0
+      _EdgeWidth: 0.5
+      _GlossMapScale: 1
+      _Glossiness: 0.5
+      _GlossyReflections: 1
+      _HeightThreshold: 7.5
+      _LowScale: 1
+      _Metallic: 0
+      _Mode: 0
+      _NoiseScale: 0.002
+      _NoiseSize: 0.1
+      _OcclusionStrength: 1
+      _OutlineWidth: 0.01
+      _Parallax: 0.02
+      _RimPower: 0
+      _Scale: 0.015
+      _SideScale: 0.015
+      _SmoothnessTextureChannel: 0
+      _SpecularHighlights: 1
+      _SrcBlend: 1
+      _TopSpread: 0.4
+      _UVSec: 0
+      _YThreshold: 0
+      _ZWrite: 1
+    m_Colors:
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _EdgeColor: {r: 0, g: 0, b: 0, a: 0}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+      _RimColor: {r: 0, g: 0, b: 0, a: 1}
+      _RimColor2: {r: 0.05660379, g: 0.05660379, b: 0.05660379, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

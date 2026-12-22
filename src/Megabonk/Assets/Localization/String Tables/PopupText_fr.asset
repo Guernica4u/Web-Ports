@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: PopupText_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 22d26d6d59e709e4a821dfe7b178bfc3, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4887607508251181152
+  m_TableData:
+  - m_Id: 1510908600320
+    m_Localized: Il te faut plus d'objets {rarity}
+    m_Metadata:
+      m_Items:
+      - rid: 4887607508251181152
+  - m_Id: 5310826389504
+    m_Localized: Max {maxAmount} {itemName}
+    m_Metadata:
+      m_Items:
+      - rid: 4887607508251181152
+  - m_Id: 412076449792
+    m_Localized: Pas assez d'argent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4702778138624
+    m_Localized: Impossible de bannir un objet possédé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5023466233856
+    m_Localized: Plus de bannissements disponibles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5913770172416
+    m_Localized: Personnage pas encore débloqué
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26125898850304
+    m_Localized: Niveau max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26195708846080
+    m_Localized: Pas assez d'argent en argent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26295839465472
+    m_Localized: Pas de remboursement possible
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4887607508251181152
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00a02bc95f01000000a0eb85d4040000

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27081952e13128c81ae573d9edba95bd, type: 3}
+  m_Name: 2_Desert4
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  isInJukebox: 1
+  isInRandomPool: 1
+  maxStageCompatibility: 999
+  category: 1
+  trackName: She mega on my bonk (all night long)
+  intro: {fileID: 8300000, guid: 11fd83b24df6cc441955344ffe6e092f, type: 3}
+  loop: {fileID: 8300000, guid: 71dcbc7efbc3315458876938fbb14187, type: 3}

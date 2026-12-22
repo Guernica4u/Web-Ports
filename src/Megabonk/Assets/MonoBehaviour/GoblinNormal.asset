@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: GoblinNormal
+  m_EditorClassIdentifier:
+  AnimationFPS: 6
+  Animations:
+  - Name: Walking (1)
+    Meshes:
+    - {fileID: 4300000, guid: f329662dd0525ab438e105109c936b03, type: 2}
+    - {fileID: 4300000, guid: 28cfe779b78f1064886efc5133a2bbfe, type: 2}
+    - {fileID: 4300000, guid: 746a3bcbe11726946aeae43b896421fe, type: 2}
+    - {fileID: 4300000, guid: 127854f54aae27d4a85c06b80dd0b535, type: 2}
+    - {fileID: 4300000, guid: b3044b7e49c20d74c8bdde7af45194d3, type: 2}
+    - {fileID: 4300000, guid: 9d3efbd263bb18647a4592de63a18fe6, type: 2}
+    - {fileID: 4300000, guid: 976d432e1cd08a146bddda84ba22ceaf, type: 2}
+    - {fileID: 4300000, guid: dfe36b9970aeed344ab01016c8637958, type: 2}

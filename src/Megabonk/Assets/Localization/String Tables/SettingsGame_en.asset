@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: SettingsGame_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: aa4d8013635bc05449c0f533d4af0afb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 6190220943360
+    m_Localized: Camera Shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6628584431616
+    m_Localized: Input Delay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6658384961536
+    m_Localized: Show Tips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6693944270848
+    m_Localized: Minimap Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6699975680000
+    m_Localized: HP Bar Color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6713842049024
+    m_Localized: Crosshair Height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6729126092800
+    m_Localized: Crosshair Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6747782356992
+    m_Localized: Crosshair Alpha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6763557134336
+    m_Localized: Debug FPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6776785969152
+    m_Localized: Debug Speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6786458034176
+    m_Localized: Debug RAM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6800307625984
+    m_Localized: Debug Enemy Scaling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6830770855936
+    m_Localized: Quick Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6840845574144
+    m_Localized: Upload score to Leaderboards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 244998933815296
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24114260429897728
+    m_Localized: Enemy Targeting Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27825623606099968
+    m_Localized: Hide Leaderboards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29969246854447104
+    m_Localized: Random Enemy Targeting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30355329144455168
+    m_Localized: Minimap Rotation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42391137615478784
+    m_Localized: Show Advanced Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45678446679031808
+    m_Localized: Show HUD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54321555751174144
+    m_Localized: Skip Chest Animation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54321557214986240
+    m_Localized: Skip Portal Animation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54322078483087360
+    m_Localized: Shrine Counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55042996415102976
+    m_Localized: Enable Silver Pots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57884837158191104
+    m_Localized: Show Item Feed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58655824699064320
+    m_Localized: Super Quick Resets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61830439831207936
+    m_Localized: Auto Select Levelup Upgrades by Highest Rarity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61830441848668160
+    m_Localized: Auto Select After Level
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

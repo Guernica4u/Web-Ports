@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: Аура
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: Наносит урон врагам вокруг тебя
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: Эгида
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: Блокирует атаки и выпускает ударные волны
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: Топор
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: Бросает вращающиеся топоры, наносящие урон по области
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: Бананаранг
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: Бросает бананы, которые возвращаются к владельцу
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: Кость
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: Бросает кости, которые отскакивают от врагов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: Лук
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: Стреляет стрелами, которые пронзают врагов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: Дексекьюционер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: Пронизывающее лезвие. Небольшой шанс мгновенно казнить врага.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: Огненный Посох
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: Стреляет огненными шарами, которые взрываются при ударе
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: Огненный Странник
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: Оставляет за собой огненный след
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: Ледяной Странник
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: Замораживает и наносит урон врагам вокруг тебя
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: Посох Молний
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: Вызывает молнию, чтобы поразить ближайших врагов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: Револьвер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: Стреляет несколькими пулями по врагам
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: Свободная Ракета
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: Запускает самонаводящиеся ракеты
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: Снайперская Винтовка
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: Стреляет пронзающими пулями. Можно навести вручную.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: Космическая Лапша
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: Прицепляется к ближайшему врагу. Наносит урон врагам между ними.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: Меч
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: Рубит нескольких врагов подряд
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: Торнадо
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: Выпускает торнадо, отбрасывая врагов назад
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: Дыхание Дракона
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: Выпускает свирепое драконье дыхание конусом в сторону ближайших врагов.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: Чанкеры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: Призывает массивные камни, летающие вокруг тебя.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: Ядовитая Колба
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: Бросай колбы с ядом во врагов, нанося урон по площади и отравляя их.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: Чёрная дыра
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: Запускает чёрную дыру, засасывающую врагов.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: Катана
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: Острое лезвие, которое находит ближайшего врага.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: Мины
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: Ставь мины, которые зафигачат врагов, как только те подойдут близко.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: Кровавая магия
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: Вызывай кровавую магию! 5% шанс увеличить Макс. Здоровье при убийстве врагов.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: Беспроводной кинжал
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: Метай умные кинжалы во врагов. Эти беспроводные штуки сегодня творят чудеса.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: Кубик
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: Бросай кости (1–6 урона). Выпавшая 6 навсегда повышает Crit Chance оружия
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: Рубит в обе стороны. Бьёт больнее, когда здоровья мало.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: Осквернённый Меч
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: Меч Героя
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: Рубит кучу врагов и выпускает режущую волну.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: Дробовик
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: Стреляет веером, мощнее вблизи. Можно прицелиться вручную.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: Коса
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: Руби по кругу. Убийство элитных врагов заряжает мощную атаку.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

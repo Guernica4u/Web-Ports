@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsItems_zh-Hans
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: zh-Hans
+  m_SharedData: {fileID: 11400000, guid: da76079108e259a4c8224df40b085817, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208339136151666
+  m_TableData:
+  - m_Id: 8521908224
+    m_Localized: 把{agility_tome}升到{value}级
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 4801701216256
+    m_Localized: 死{value}次
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 4860673130496
+    m_Localized: 在{value}秒内干掉一个{miniboss}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 4958987616256
+    m_Localized: 获得{value}%{difficulty_stat}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 5063153156096
+    m_Localized: 在{final_swarm}中撑{value}秒
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 5177695404032
+    m_Localized: 买{value}个宝箱
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 5225225256960
+    m_Localized: 暴击{value}次
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 5309094559744
+    m_Localized: 用{thorns_stat}伤害干掉{value}个仙人掌敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 5421472546816
+    m_Localized: 在{value}秒内搞定一个{stage_boss}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 5505866137600
+    m_Localized: 把{cooldown_tome}升到{value}级
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 34309435162624
+    m_Localized: 升级 {regen_tome} 到等级 {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 34640084729856
+    m_Localized: 站着不动干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 35200678625280
+    m_Localized: 在一次游戏中获得 {value} 个 {leeching_crystal}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 35438793457664
+    m_Localized: 用 {sword} 干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 36144342499328
+    m_Localized: 用 {blood_magic} 提高 {max_hp} {value} 次
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 36273657085952
+    m_Localized: 用 {lifesteal_stat} 回血 {value} 点
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 36359271219200
+    m_Localized: 打破 {value} 个罐子
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 36412828286976
+    m_Localized: 将 {xp_tome} 升级到等级 {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58261716992000
+    m_Localized: 在一次游戏中把 {cooldown_tome} 和 {agility_tome} 都升级到等级 {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58263528931328
+    m_Localized: 在 {final_swarm} 坚持 {value} 分钟
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58264304877568
+    m_Localized: 用 {poison} 伤害干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58264959188992
+    m_Localized: 升级 {attraction_tome} 到等级 {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58265592528896
+    m_Localized: 用 {slutty_rockets} 干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58266288783360
+    m_Localized: 用{sniper_rifle}干掉{value}个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58267446411264
+    m_Localized: 用 {Amog} 干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58268042002432
+    m_Localized: 在生命值低于 {value}% 时干掉 {stage_boss}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58499580166144
+    m_Localized: 作为 {Calcium} 达到等级 {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 58500272226304
+    m_Localized: 作为 {Birdo} 干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63615414697984
+    m_Localized: 在 {final_swarm} 坚持 {value} 分钟
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63616949813248
+    m_Localized: 完成 {value} {challenges}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63617616707584
+    m_Localized: 用火焰伤害干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63618220687360
+    m_Localized: 击败 {final_boss} {value} 次
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63619940352000
+    m_Localized: 作为 {vlad} 达到等级 {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63620544331776
+    m_Localized: 無傷擊敗第一個 {stage_boss}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63621181865984
+    m_Localized: 用 {dexecutioner} 干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63621743902720
+    m_Localized: 用闪电伤害干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63831090003968
+    m_Localized: 完成关卡，并激活至少{value}个{cursed_shrine}。
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63831748509696
+    m_Localized: 让 {maxhp_stat} 达到 {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 63832381849600
+    m_Localized: 完成地图上的所有 {charge_shrine}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 6127159545561088
+    m_Localized: 用 {frostwalker} 干掉 {value} 个敌人
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 12354450302828544
+    m_Localized: 使用{athena}击败{stage_boss}，并用{aegis}造成最后一击
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 30481347721166848
+    m_Localized: 在{graveyard_map}上找到
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 36908488864169984
+    m_Localized: 在{graveyard_map}的地穴中找到
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 41049915613380608
+    m_Localized: 打开{mapName}中第一个墓穴里的所有宝箱和罐子
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 41394730939056128
+    m_Localized: 在{graveyard}中使用灯造成致命一击击杀{enemy}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 41665177144393728
+    m_Localized: 使用{character}在{map}中打碎所有南瓜
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  - m_Id: 44545105384833024
+    m_Localized: 使用{character}用 {item} 将任意武器升级到超过 40 级
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151666
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208339136151666
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f2fb010000000000b2fb5d0400000000b2b66b0400000000b29a82040000000072db9a0400000000b286b50400000000b297c00400000000b21ed40400000000f248ee040000000032ef010500000000b249341f00000000f245811f00000000f2cb032000000000b23c3b2000000000b282df2000000000729efd2000000000728d112100000000b2051e2100000000f21cfd3400000000f288fd340000000032b7fd340000000032defd3400000000f203fe3400000000722dfe34000000007272fe3400000000f295fe3400000000b27e343500000000f2a7343500000000329edb3900000000b2f9db39000000007221dc39000000007245dc3900000000f2abdc3900000000f2cfdc3900000000f2f5dc39000000007217dd390000000072d50d3a00000000b2fc0d3a0000000072220e3a0000000032809ec415000000b29d4ee42b00000032cf9f4a6c000000f2371320830000003246aed69100000032d94910930000003203420694000000f28e89419e00

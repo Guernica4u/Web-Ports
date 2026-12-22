@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsItems_de
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: da76079108e259a4c8224df40b085817, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208339136151650
+  m_TableData:
+  - m_Id: 8521908224
+    m_Localized: Verbessere {agility_tome} auf Level {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 4801701216256
+    m_Localized: Stirb {value} Mal
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 4860673130496
+    m_Localized: Besiege einen {miniboss} in {value} Sekunden
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 4958987616256
+    m_Localized: Erlange {value}% {difficulty_stat}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 5063153156096
+    m_Localized: Überlebe den {final_swarm} für {value} Sekunden
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 5177695404032
+    m_Localized: Kaufe {value} Truhen
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 5225225256960
+    m_Localized: Erziele {value} kritische Treffer
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 5309094559744
+    m_Localized: Besiege {value} Kaktusgegner mit {thorns_stat}-Schaden
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 5421472546816
+    m_Localized: Besiege einen {stage_boss} in unter {value} Sekunden
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 5505866137600
+    m_Localized: Upgrade {cooldown_tome} auf Stufe {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 34309435162624
+    m_Localized: Verbessere {regen_tome} auf Stufe {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 34640084729856
+    m_Localized: Töte {value} Gegner, ohne dich zu bewegen
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 35200678625280
+    m_Localized: Erlange {value} {leeching_crystal} in einem Durchlauf
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 35438793457664
+    m_Localized: Töte {value} Gegner mit dem {sword}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 36144342499328
+    m_Localized: Erhöhe {max_hp} mit {blood_magic} {value}-mal
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 36273657085952
+    m_Localized: Heile {value} HP mit {lifesteal_stat}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 36359271219200
+    m_Localized: Brich {value} Töpfe
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 36412828286976
+    m_Localized: Verbessere {xp_tome} auf Stufe {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58261716992000
+    m_Localized: Verbessere sowohl {cooldown_tome} als auch {agility_tome} auf Stufe {value} in einem Durchlauf
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58263528931328
+    m_Localized: Überlebe den {final_swarm} {value} Minuten lang
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58264304877568
+    m_Localized: Töte {value} Gegner mit {poison}-Schaden
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58264959188992
+    m_Localized: Verbessere {attraction_tome} auf Stufe {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58265592528896
+    m_Localized: Töte {value} Gegner mit {slutty_rockets}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58266288783360
+    m_Localized: Erschieße {value} Feinde mit dem {sniper_rifle}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58267446411264
+    m_Localized: Töte {value} Gegner mit {Amog}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58268042002432
+    m_Localized: Besiege einen {stage_boss} mit weniger als {value}% HP übrig
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58499580166144
+    m_Localized: Erreiche Stufe {value} als {Calcium}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 58500272226304
+    m_Localized: Töte {value} Gegner als {Birdo}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63615414697984
+    m_Localized: Überlebe den {final_swarm} {value} Minuten lang
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63616949813248
+    m_Localized: Vervollständige {value} {challenges}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63617616707584
+    m_Localized: Töte {value} Gegner mit Feuerschaden
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63618220687360
+    m_Localized: Bezwinge den {final_boss} {value} Mal
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63619940352000
+    m_Localized: Erreiche Stufe {value} als {vlad}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63620544331776
+    m_Localized: Töte den ersten {stage_boss}, ohne in diesem Lauf Schaden zu nehmen
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63621181865984
+    m_Localized: Töte {value} Gegner mit dem {dexecutioner}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63621743902720
+    m_Localized: Töte {value} Gegner mit Blitzschaden
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63831090003968
+    m_Localized: Schließe ein Level ab mit mindestens {value} aktivierten {cursed_shrine}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63831748509696
+    m_Localized: Erreiche {maxhp_stat} auf {value}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 63832381849600
+    m_Localized: Schließe jedes {charge_shrine} auf der Karte ab
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 6127159545561088
+    m_Localized: Hol dir {value} Kills mit {frostwalker}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 12354450302828544
+    m_Localized: Besiege {stage_boss} als {athena} und setze den finalen Schlag mit {aegis}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 30481347721166848
+    m_Localized: Finde auf {graveyard_map}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 36908488864169984
+    m_Localized: In der Krypta auf {graveyard_map} finden
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 41049915613380608
+    m_Localized: Öffne alle Truhen und Töpfe in der ersten Krypta auf {mapName}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 41394730939056128
+    m_Localized: Töte {enemy} auf {graveyard} mit einem tödlichen Schlag durch Lampenschaden.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 41665177144393728
+    m_Localized: Zerstöre als {character} alle Kürbisse auf {map}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  - m_Id: 44545105384833024
+    m_Localized: Verbessere als {character} mit {item} eine beliebige Waffe über das Maximallevel 40 hinaus.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208339136151650
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208339136151650
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f2fb010000000000b2fb5d0400000000b2b66b0400000000b29a82040000000072db9a0400000000b286b50400000000b297c00400000000b21ed40400000000f248ee040000000032ef010500000000b249341f00000000f245811f00000000f2cb032000000000b23c3b2000000000b282df2000000000729efd2000000000728d112100000000b2051e2100000000f21cfd3400000000f288fd340000000032b7fd340000000032defd3400000000f203fe3400000000722dfe34000000007272fe3400000000f295fe3400000000b27e343500000000f2a7343500000000329edb3900000000b2f9db39000000007221dc39000000007245dc3900000000f2abdc3900000000f2cfdc3900000000f2f5dc39000000007217dd390000000072d50d3a00000000b2fc0d3a0000000072220e3a0000000032809ec415000000b29d4ee42b00000032cf9f4a6c000000f2371320830000003246aed69100000032d94910930000003203420694000000f28e89419e00

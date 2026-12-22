@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227c7c2b03271b51da74f0290a78442e, type: 3}
+  m_Name: Overpowered Lamp
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 0
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f471d8bac646d5049aa682f06b9dedde
+    m_TableEntryReference:
+      m_KeyId: 12827237679104
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:f471d8bac646d5049aa682f06b9dedde
+    m_TableEntryReference:
+      m_KeyId: 12828001042432
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  inItemPool: 1
+  eItem: 26
+  icon: {fileID: 2800000, guid: f8f910b725d7bf24fba8187af6451f41, type: 3}
+  rarity: 3
+  unlockRequirement: {fileID: 0}
+  maxAmount: 2
+  maxAmountPerRun: 0
+  itemTickPriority: 0
+  references:
+    version: 2
+    RefIds: []

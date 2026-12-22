@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemsPink_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 4865abdc84a5a0147b0244e92e1fc032, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208315039350977
+  m_TableData:
+  - m_Id: 184527486976
+    m_Localized: Aumenta {stat1} en {value1} por cada {value2} {stat2}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 380124659712
+    m_Localized: Por cada {value1} unidades movidas, invoca a Bob (sí, está muerto)
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 502292152320
+    m_Localized: Aumenta {stat1} en {value1} por cada asesinato (máx. {value2})
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 731628306432
+    m_Localized: Aumenta {stat1} cuanto más bajo está tu HP. chat, me estoy lockeando
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 968900083712
+    m_Localized: Consigue {stat1} y {stat2} por cada enemigo infectado con veneno
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 1195308613632
+    m_Localized: Los golpes críticos tienen un {value1} de probabilidad de explotar e infligir {value2} de daño a los enemigos cercanos
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 1646720581632
+    m_Localized: Refleja cualquier daño al atacante y obtén una breve invulnerabilidad
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 1879848386560
+    m_Localized: Cuanto más rápido te mueves, más {stat1} consigues. Máx. {value1} por acumulo
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 2023423606784
+    m_Localized: Haz {value1} más {stat1} mientras estés en el aire
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 2205368320000
+    m_Localized: Las esquirlas de XP ahora atraviesan enemigos causando daño. El conocimiento duele
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 2400780943360
+    m_Localized: '{value1} de probabilidad de lanzar misiles al matar un enemigo'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 2685372858368
+    m_Localized: Obtén {value1} {stat1} por cada {value2} {stat2}. También obtén {value3} {stat2}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 3058330370048
+    m_Localized: Libera desechos tóxicos al recibir daño, envenenando a todos los enemigos cercanos
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 3184427925504
+    m_Localized: Al recibir daño que te mataría, congela el tiempo. Se rompe tras un uso
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 181566308352
+    m_Localized: Anillo Musculoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377796820992
+    m_Localized: Bob (Muerto)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 499863650304
+    m_Localized: Alma Demoníaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 729455656960
+    m_Localized: Gafas de Gamer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963128721408
+    m_Localized: Máscara de Gas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191869284352
+    m_Localized: Tónico Secreto de la Abuela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1645118357504
+    m_Localized: Espejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1878405545984
+    m_Localized: Patines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2022786072576
+    m_Localized: Bufanda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2204877586432
+    m_Localized: Conocimiento Fragmentado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2399711395840
+    m_Localized: Cañón Descontrolado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2684777267200
+    m_Localized: Escudo Espinoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3057550229504
+    m_Localized: Barril Tóxico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3183886860288
+    m_Localized: Za Warudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716253438443520
+    m_Localized: Guantes Slurp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716255283937280
+    m_Localized: Agarres Malditos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716254239555584
+    m_Localized: Lánzate magia de sangre al golpear a un enemigo, dañando a los enemigos cercanos y curándote {value}. Recarga de {time_seconds} segundos.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 7716256340901888
+    m_Localized: '{value1} {stat1}, {value2} {stat2}. {chance} de activar magia maldita al golpear a un enemigo.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 12707964644360192
+    m_Localized: La Máscara de Quin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12707965701324800
+    m_Localized: El daño de espinas tiene un {value1} de probabilidad de explotar y golpear a los enemigos cercanos
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 41746912129449984
+    m_Localized: Una esfera de luz explota cada {value1}s y mata a todos los enemigos cercanos. Los stacks reducen el cooldown en {value2}s y aumentan el radio en {value3}m.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350977
+  - m_Id: 41746908954361856
+    m_Localized: La luz de Bob
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208315039350977
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000b2f62a00000000003281580000000000f2f27400000000007258aa0000000000f296e10000000000f24d16010000000032687f0100000000b2afb50100000000721dd70100000000327a010200000000b2f92e0200000000b23c710200000000b212c80200000000b26ee50200000000f270e4691b00000032eee4691b00000072d5d3252d000000f26b98509400

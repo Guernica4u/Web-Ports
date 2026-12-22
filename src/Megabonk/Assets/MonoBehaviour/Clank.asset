@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55b80866749e6ddd84468fe9aa8e26d0, type: 3}
+  m_Name: Clank
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 8
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 19667685711872
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 19688397185024
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eCharacter: 3
+  icon: {fileID: 2800000, guid: 99734502ccb07104ca1adf0a1c1efc2d, type: 3}
+  statModifiers:
+  - stat: 25
+    modifyType: 0
+    modification: 0.07
+  - stat: 2
+    modifyType: 2
+    modification: 50
+  - stat: 26
+    modifyType: 2
+    modification: 2
+  - stat: 27
+    modifyType: 2
+    modification: 0.5
+  - stat: 29
+    modifyType: 2
+    modification: 3
+  - stat: 0
+    modifyType: 2
+    modification: -60
+  prefab: {fileID: 1709254077376921, guid: 5ba3e59da87b9744984f819ae54e3fb3, type: 2}
+  audioFootsteps:
+  - {fileID: 8300000, guid: 2fb956d0c2dd58e48a840e620f3a53f5, type: 3}
+  themeSong: {fileID: 11400000, guid: a0b92ff49132bba45b880e6329acb9cc, type: 2}
+  weapon: {fileID: 11400000, guid: f138dd47292fb5146aed40f684e93ef1, type: 2}
+  passive: {fileID: 11400000, guid: c5dad9dc6e8bd5445b2a2b30981611e4, type: 2}
+  colliderHeight: 3.85
+  colliderWidth: 0.7
+  StatCategoryRatios:
+  - category: 0
+    value: 0
+  - category: 1
+    value: 0.24000001
+  - category: 2
+    value: 1
+  - category: 3
+    value: 0.6999995
+  - category: 4
+    value: 0.85714287
+  - category: 5
+    value: 0.5
+  - category: 6
+    value: 1
+  achievementRequirement: {fileID: 11400000, guid: 35e80e8a1682650478f14a635c540180, type: 2}
+  numQuestsRequiredForVisibilityInCharacterSelection: 0
+  meshDefault: {fileID: 4300000, guid: 555b833ed026581458a0df9e06ba9332, type: 2}
+  meshLow: {fileID: 4300000, guid: 79132973f8929284c9284e78f07636fa, type: 2}
+  meshLowest: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

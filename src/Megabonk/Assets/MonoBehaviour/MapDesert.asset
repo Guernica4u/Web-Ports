@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7010112928816c8375fa1aa589920bd, type: 3}
+  m_Name: MapDesert
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 0
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:fdcc2246dda33fc48940435e5f1862b0
+    m_TableEntryReference:
+      m_KeyId: 12346478096842752
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:fdcc2246dda33fc48940435e5f1862b0
+    m_TableEntryReference:
+      m_KeyId: 12346536393474048
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  stages:
+  - {fileID: 11400000, guid: 82eadcd7be2739e42b9b59bf3740415d, type: 2}
+  - {fileID: 11400000, guid: c080e49fc4242ae4c97da6faedb4941a, type: 2}
+  - {fileID: 11400000, guid: 3e6ad4af1d6e7a8408abcd7a9138ad1a, type: 2}
+  eMap: 2
+  icon: {fileID: 2800000, guid: 637246ae555285a4daf85f1d347a4f33, type: 3}
+  mapIconBig: {fileID: 2800000, guid: 506004a529c05a9449c57a6b7add72ab, type: 3}
+  mapType: 1
+  achievementRequirement: {fileID: 11400000, guid: 46f5aa0aa32576f438557775405bd51a, type: 2}
+  unlockOrder: 1
+  shrines:
+  - {fileID: 1709254077376921, guid: 37f04e510b1d2de43ab88e6ceae09682, type: 2}
+  - {fileID: 1709254077376921, guid: 7c763170bf11d1544b1cb4320ce28abd, type: 2}
+  - {fileID: 1709254077376921, guid: f56c3b006d9179c42b9e37305992cef1, type: 2}
+  - {fileID: 1709254077376921, guid: 71ab3a5d3be0c39429a8c5db58d63c22, type: 2}
+  - {fileID: 1709254077376921, guid: 1e1d830611fcb3d45afc2e72b4add8fa, type: 2}
+  randomObjectsOverride: []
+  numShrinesMultiplier: 1
+  numChestsMultiplier: 1
+  numShrinesPotsAndOtherMultiplier: 1
+  stageDuration: 600
+  ambience: {fileID: 8300000, guid: ad88feea24635be4f9a414ea5ff50f6c, type: 3}
+  musicTracks:
+  - {fileID: 11400000, guid: a0b92ff49132bba45b880e6329acb9cc, type: 2}
+  - {fileID: 11400000, guid: a09b27c42ac0d9d4c95a71646cecdd3d, type: 2}
+  - {fileID: 11400000, guid: 4988c9a003592d34ba4a9624d7ba512a, type: 2}
+  - {fileID: 11400000, guid: 4ee6a27bbcd6aff4d92dd904ddce1fcc, type: 2}
+  bossTrack: {fileID: 11400000, guid: c6302d7c23d770c4590a70fec429bda4, type: 2}
+  isWaterDamaging: 0
+  finalStageMaterial: {fileID: 2100000, guid: 10623285dc97c3a42bbfd0de605d4628, type: 2}
+  references:
+    version: 2
+    RefIds: []

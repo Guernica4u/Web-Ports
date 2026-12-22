@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: B_Slime animations
+  m_EditorClassIdentifier:
+  AnimationFPS: 6
+  Animations:
+  - Name: SlimeLowFps
+    Meshes:
+    - {fileID: 4300000, guid: edca4e962ea27f74b914b702f8be3111, type: 2}
+    - {fileID: 4300000, guid: 8b6b1e6139691664fbf34dbab6920fcf, type: 2}
+    - {fileID: 4300000, guid: 84a95bedfc0f2704999fb18400b26651, type: 2}
+    - {fileID: 4300000, guid: c40b08915532b374f956f97b4a27c1c7, type: 2}
+    - {fileID: 4300000, guid: bd80a70870ecb33438c8276c116bdcc1, type: 2}
+    - {fileID: 4300000, guid: eed4fea3aef2d884c9f133e3c3f6f094, type: 2}
+    - {fileID: 4300000, guid: a25b6992caef96347b259bd7d49a79e7, type: 2}
+    - {fileID: 4300000, guid: b9bf493900ca87440b43cc76b2b021e9, type: 2}
+    - {fileID: 4300000, guid: 23abb4d6fd3f6d14fae594403a953df8, type: 2}
+    - {fileID: 4300000, guid: c822debb6a0d79c40bf03e8f7ab94934, type: 2}
+    - {fileID: 4300000, guid: 60e2bef8cabad85469074f3b1c0935a2, type: 2}
+    - {fileID: 4300000, guid: 95de8b7a6f7c9e042a279c1e25f9206f, type: 2}
+    - {fileID: 4300000, guid: bebab091689bde744aac3db3f6a050fa, type: 2}
+    - {fileID: 4300000, guid: f9cbe26e663aff145a92616932d8acc0, type: 2}
+    - {fileID: 4300000, guid: b7b969dcc3996324fab6711d2702a251, type: 2}

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: SettingsVisuals_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: f77e8818d04e114468902d73235d136c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 29077774336
+    m_Localized: Números de Daño
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44412149760
+    m_Localized: Destello de Daño
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7606081781104640
+    m_Localized: Efectos de Baja HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38961002069491712
+    m_Localized: Opacidad Automática de Partículas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38960998537887744
+    m_Localized: Opacidad de Partículas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74604113046831104
+    m_Localized: Color del indicador de ataque enemigo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75214382760493056
+    m_Localized: Texto de aumento de XP y oro
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

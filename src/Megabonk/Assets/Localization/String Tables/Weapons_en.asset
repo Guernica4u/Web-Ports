@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: Aura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: Damage enemies in an area around you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: Blocks incoming attacks and sends out shockwaves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: Aegis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: Throws spinning axes that deal area-damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: Axe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: Throws bananas that return to the owner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: Bananarang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: Bone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: Throws bones that bounce off enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: Shoots arrows that pierce enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: Bow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: A piercing blade. Small chance to instantly execute an enemy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: Dexecutioner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: Firestaff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: Shoots fireballs that explode on impact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: Leaves a trail of fire behind you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: Flamewalker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: Freezes and damages enemies in an area around you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: Frostwalker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: Summons lightning to smite nearby enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: Lightning Staff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: Revolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: Fires multiple bullets at enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: Fires homing missiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: Slutty Rocket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: Fires piercing bullets. Can be manually aimed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: Sniper Rifle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: Attaches to a nearby enemy. Deals damage to enemies in-between.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: Space Noodle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: Slashes through multiple enemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: Sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: Sends out tornadoes, knocking enemies back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: Dragon's Breath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: Fires a fierce dragon's breath in a cone towards nearby enemies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: Chunkers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: Summons chunky rocks that orbit around you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: Poison Flask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: Throws toxic flasks at enemies, dealing area-damage and poisoning them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: Black Hole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: Shoots a black hole that pulls enemies in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: Katana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: A sharp blade that targets the closest enemy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: Mines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: Deploys mines around you that explode when enemies get close.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: Blood Magic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: Summons blood magic. 5% chance to increase Max HP upon killing enemies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: Wireless Dagger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: Throw smart daggers at your enemies. Wireless tech goes crazy these days.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: Dice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: Throw dice that deal 1-6 damage. Rolling a 6 increases the weapon's Crit Chance permanently.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: Slashes in both directions. Deals increased damage at low HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: Corrupted Sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: Hero Sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: Slashes through multiple enemies and fires a slashing projectile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: Shotgun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: Fires a spread shot, stronger at close range. Can be manually aimed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: Scythe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: Slash in a circle around you. Killing Elite Enemies charges a stronger attack.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

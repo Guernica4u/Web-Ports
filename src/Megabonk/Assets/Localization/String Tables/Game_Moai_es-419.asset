@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Game_Moai_es-419
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es-419
+  m_SharedData: {fileID: 11400000, guid: 1d429d2b0a7d5d844b625d9207edae24, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 8114642944
+    m_Localized: El Moai mira hacia otro lado con desaprobación silenciosa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57334800384
+    m_Localized: 'El Moai susurra una palabra: ''Uf.'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65270423552
+    m_Localized: El Moai tose incómodo y evita el contacto visual.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79816269824
+    m_Localized: El Moai te juzga... y te encuentra medianamente aceptable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107351875584
+    m_Localized: 'El Moai susurra una palabra: ''Psé.'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110858313728
+    m_Localized: El Moai se encoge de hombros. Un juicio justo y balanceado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 157616414720
+    m_Localized: El Moai asiente con aprobación. Un honor raro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 160179134464
+    m_Localized: 'El Moai susurra una palabra: ''Bien.'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 163081592832
+    m_Localized: El Moai comienza a hacer beatbox. Brevemente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 224461037568
+    m_Localized: El Moai hace una voltereta atrás. Nadie te creerá.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 227740983296
+    m_Localized: 'El Moai susurra una palabra: ''Épico''.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 231004151808
+    m_Localized: El Moai te da un pulgar arriba. Ni siquiera sabías que tenía pulgares.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

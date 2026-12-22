@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0763790ba2acacca379b79fc632c4672, type: 3}
+  m_Name: Plague
+  m_EditorClassIdentifier:
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f2f37496fd9c4024084f2f9a4e7b18c4
+    m_TableEntryReference:
+      m_KeyId: 5533104142843904
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:f2f37496fd9c4024084f2f9a4e7b18c4
+    m_TableEntryReference:
+      m_KeyId: 5533106495848448
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  ePassive: 12
+  icon: {fileID: 2800000, guid: a58ee59566adc404d9eca58bc9d9fc99, type: 3}
+  references:
+    version: 2
+    RefIds: []

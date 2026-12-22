@@ -1,0 +1,17 @@
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\bin\Release\net10.0\dllfix.exe
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\bin\Release\net10.0\dllfix.deps.json
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\bin\Release\net10.0\dllfix.runtimeconfig.json
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\bin\Release\net10.0\dllfix.dll
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\bin\Release\net10.0\dllfix.pdb
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\bin\Release\net10.0\Unity.Cecil.dll
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.csproj.AssemblyReference.cache
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.GeneratedMSBuildEditorConfig.editorconfig
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.AssemblyInfoInputs.cache
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.AssemblyInfo.cs
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.csproj.CoreCompileInputs.cache
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.csproj.Up2Date
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.dll
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\refint\dllfix.dll
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.pdb
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\dllfix.genruntimeconfig.cache
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\dllfix\obj\Release\net10.0\ref\dllfix.dll

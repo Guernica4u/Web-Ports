@@ -1,0 +1,225 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemsYellow_es-419
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es-419
+  m_SharedData: {fileID: 11400000, guid: 791e74c6a5708c44a8b8e12daf5bbc91, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208315039351002
+  m_TableData:
+  - m_Id: 8138576232448
+    m_Localized: Las mejoras de armas pueden tener +1 en estadísticas
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 8188253569024
+    m_Localized: '{stat1} ahora activa las acumulaciones de {bloodmark}. Además, tienes {value1} más de probabilidad de aplicar {bloodmark}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 9759620202496
+    m_Localized: '{value1} de probabilidad de hacer BONK a un enemigo, causando {value2} {stat1}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 9920144605184
+    m_Localized: Curar por encima de {stat1} te permite {stat2} en {value1}. También da {value2} {stat3}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 10333291937792
+    m_Localized: '{value1} de probabilidad de invocar fuego de dragón al golpear enemigos. El daño de fuego ahora puede quemar.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 10851166846976
+    m_Localized: Haces {value1} {stat1} a enemigos en el aire. {value2} de probabilidad de lanzar al enemigo por los aires.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 11024613900288
+    m_Localized: Dispara orbes de energía a los enemigos.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 11351337598976
+    m_Localized: Con este bad boi puedes comer una cantidad absurda de espaguetis. Los críticos tienen un {value1}% de probabilidad de convertirse en Megacrits. Obtienes {value2} {stat2} y el daño de Megacrit aumenta un {value3}% por stack.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 11546175602688
+    m_Localized: '{value1} {stat1}, {value2} {stat2}. Curar ahora irradiará daño a enemigos cercanos.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 11799800971264
+    m_Localized: '{value1} de probabilidad de infligir daño de hielo al golpear enemigos. El hielo ahora puede congelar a los enemigos.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 11985210179584
+    m_Localized: '{value1} de probabilidad de {execute} a un enemigo. Realizar {execute} incrementa {stat1} en {value2}.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 12363993579520
+    m_Localized: '{value1} de probabilidad de invocar rayos al golpear enemigos. El rayo ahora puede aturdir a los enemigos.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 12828001042432
+    m_Localized: +1 de probabilidad de activar efectos al golpear
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 13069458735104
+    m_Localized: Al matar a un enemigo invoca {value1} almas rastreadoras
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 13201382178816
+    m_Localized: Si recibes daño por debajo de {value1} {stat1}, el tiempo se hace más lento y metes {value2} de daño.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 13549991755776
+    m_Localized: Los ataques tienen {value1} de probabilidad de explotar, causando {value2} {stat1} a los enemigos cercanos
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 13710050590720
+    m_Localized: Periódicamente atrae toda la XP a tu alrededor
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 8135954792448
+    m_Localized: Yunque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8184919097344
+    m_Localized: Cleaver Sangriento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9755270709248
+    m_Localized: Gran Bonk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9917565108224
+    m_Localized: Chonkplaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10330838269952
+    m_Localized: Fuego de Dragón
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10848155336704
+    m_Localized: Garra de Águila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11023976366080
+    m_Localized: Núcleo de Energía
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11350154805248
+    m_Localized: Tenedor Gigante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11545651314688
+    m_Localized: Libro Sagrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11799201185792
+    m_Localized: Cubo de Hielo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11983926722560
+    m_Localized: Daga de Joe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12362613653504
+    m_Localized: Orbe de Rayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12827237679104
+    m_Localized: Lámpara Overpowered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13068942835712
+    m_Localized: Cosechador de Almas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13200639787008
+    m_Localized: Chico Rápido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13201898078208
+    m_Localized: Albóndiga Picante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13709513719808
+    m_Localized: Sucky Imán
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717634392064000
+    m_Localized: Guantes de Poder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717635641966592
+    m_Localized: '{chance} de chance al golpear a un enemigo para crear una explosión gigante, dañando y mandando a volar a los enemigos.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 8711271682801664
+    m_Localized: Anillo Dorado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8711273603792896
+    m_Localized: ¡No parece hacer nada...!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37081012826669056
+    m_Localized: Aplica {value1} acumulaciones de veneno y te da un {value2} de probabilidad de detonar al instante todo el daño por veneno al golpear a un enemigo.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 37081005419528192
+    m_Localized: Serpiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41354511971909632
+    m_Localized: Más margen para cocinar. +{value1} niveles máximos para todas las armas. Cada stack otorga 1 nivel máx. menos, mínimo de {value2} con {value3} stacks.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  - m_Id: 41354509748928512
+    m_Localized: Olla (acero inoxidable)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901193451962368
+    m_Localized: Sombrero de mago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901194190159872
+    m_Localized: Amplía el conocimiento mágico. +{value1} niveles máximos para todos los tomos. Cada stack otorga 1 nivel máx. menos, mínimo de {value2} con {value3} stacks.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351002
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208315039351002
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f2e8660700000000f279720700000000b256e00800000000b2b605090000000032e8650900000000f27bde090000000032de060a0000000072f0520a00000000b24d800a00000000f25abb0a000000003286e60a0000000072b73e0b0000000072c0aa0b0000000072f8e20b00000000b2af010c0000000072da520c00000000b21e780c00000000f212266b1b0000007215fcbc83000000f2a3b5eb92000000b2f165859f00

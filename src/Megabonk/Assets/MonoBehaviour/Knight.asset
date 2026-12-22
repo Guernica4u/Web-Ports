@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55b80866749e6ddd84468fe9aa8e26d0, type: 3}
+  m_Name: Knight
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 0
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 3526166814720
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:f6c7c849792e6a64b8ab3a2e40469b2e
+    m_TableEntryReference:
+      m_KeyId: 3527295082496
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eCharacter: 2
+  icon: {fileID: 2800000, guid: d4b2fdf5c3c6e2043a5808e3f8bd416f, type: 3}
+  statModifiers:
+  - stat: 25
+    modifyType: 0
+    modification: -0.02
+  - stat: 0
+    modifyType: 2
+    modification: 50
+  - stat: 4
+    modifyType: 2
+    modification: 0.15
+  prefab: {fileID: 1709254077376921, guid: 05a5c95da40067640bfae840d6d5dddc, type: 2}
+  audioFootsteps:
+  - {fileID: 8300000, guid: 294e10207e2c56a4c9eef22a1466442e, type: 3}
+  - {fileID: 8300000, guid: e2647f7f1fcce8641953393408e24339, type: 3}
+  themeSong: {fileID: 0}
+  weapon: {fileID: 11400000, guid: 9ccc631b38ed05644b953e55bed80faf, type: 2}
+  passive: {fileID: 11400000, guid: 9efce111b07e8aa40a488e6b0b421c52, type: 2}
+  colliderHeight: 3.85
+  colliderWidth: 0.7
+  StatCategoryRatios:
+  - category: 0
+    value: 0
+  - category: 1
+    value: 0.768
+  - category: 2
+    value: 0.14999996
+  - category: 3
+    value: 0.39999953
+  - category: 4
+    value: 0.85714287
+  - category: 5
+    value: 0.125
+  - category: 6
+    value: 1
+  achievementRequirement: {fileID: 0}
+  numQuestsRequiredForVisibilityInCharacterSelection: 0
+  meshDefault: {fileID: 0}
+  meshLow: {fileID: 0}
+  meshLowest: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

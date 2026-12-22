@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: Wisp
+  m_EditorClassIdentifier:
+  AnimationFPS: 8
+  Animations:
+  - Name: WispMoving
+    Meshes:
+    - {fileID: 4300000, guid: 57dfbece37c3b7c45ae1ade1dbfc45eb, type: 2}
+    - {fileID: 4300000, guid: 33b260a26063f6c4baeb8f071366c65d, type: 2}
+    - {fileID: 4300000, guid: 3a640ca7487227e4285309a19ca3625c, type: 2}
+    - {fileID: 4300000, guid: 2374222e3a77797449348e69465526c1, type: 2}
+    - {fileID: 4300000, guid: 89bfc4226f914c44b8a4a331b52fc26f, type: 2}
+    - {fileID: 4300000, guid: 8d8465522c3656a43974405899aa76d2, type: 2}
+    - {fileID: 4300000, guid: 33ed0ec17a19d324ea4bc8d16ae595f2, type: 2}
+    - {fileID: 4300000, guid: b5b00742134a1a94bb5b3c09d8cdb292, type: 2}

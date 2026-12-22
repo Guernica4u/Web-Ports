@@ -1,0 +1,7 @@
+Build/
+work/
+src/Megabonk/Library/
+src/Megabonk/Temp/
+src/Megabonk/Logs/
+src/Megabonk/obj/
+src/Megabonk/UserSettings/

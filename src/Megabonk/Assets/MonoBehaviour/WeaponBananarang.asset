@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cd8bb47a301bac36ab257d0b4f87223, type: 3}
+  m_Name: WeaponBananarang
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 5
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 270977878171648
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 271019322089472
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eWeapon: 12
+  icon: {fileID: 2800000, guid: 95724b5b313a2634e83411188bd9478b, type: 3}
+  onlySpawnWhenCloseEnemies: 1
+  damage: 9
+  knockback: 1
+  critChance: 0
+  element: 0
+  projectiles: 1
+  projectileBounces: 999
+  attackDuration: 3
+  maxDuration: 10
+  maxSizeMultiplier: -1
+  effectDuration: 1.5
+  projectileSpeed: 1
+  endCooldown: 0.8
+  burstTime: 0.9
+  minBurstInterval: 0.1
+  canBounce: 0
+  amplificationMode: 1
+  procCoefficient: 1
+  useVision: 1
+  canMultiHit: 1
+  hasCrosshair: 0
+  spawnProjectileRange: 40
+  isAura: 0
+  spawnOffset: {x: 0, y: 1, z: 1}
+  attack: {fileID: 1709254077376921, guid: cbe0ba76dad49944f934924978f3ea3a, type: 2}
+  upgradeData: {fileID: 11400000, guid: 93869d86868527c4597ce695cdacf667, type: 2}
+  AchievementRequirement: {fileID: 11400000, guid: 3540903342adfba4aacef524b7cffb53, type: 2}
+  references:
+    version: 2
+    RefIds: []

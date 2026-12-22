@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Hats_tr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: tr
+  m_SharedData: {fileID: 11400000, guid: 0fbafea8f186dc847bacd080c0f521f1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12124815360
+    m_Localized: Noel Baba Şapkası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 147567280128
+    m_Localized: Ho ho ho! Hiçbir işe yaramaz ama oldukça havalı durur.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243630422032384
+    m_Localized: Mikrodalga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243674789380096
+    m_Localized: Şüpheli şapka (siyah)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245045777334272
+    m_Localized: Şüpheli şapka (mavi)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245051791966208
+    m_Localized: Şüpheli şapka (pembe)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245124626055168
+    m_Localized: Şüpheli şapka (altın)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245156846698496
+    m_Localized: Güneş gözlüğü
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245507834445824
+    m_Localized: Kafada tencere (paslanmaz çelik)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245508790747136
+    m_Localized: Kafanı güvende tutar (paslanmaz çelik)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245598926340096
+    m_Localized: Kevin şapkası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245843550732288
+    m_Localized: Sevgili küflü peynirim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246008894390272
+    m_Localized: Taç
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246101651423232
+    m_Localized: Büyülü şapka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246165195128832
+    m_Localized: Yeşil kurbağa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246285135446016
+    m_Localized: Mavi kurbağa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246286838333440
+    m_Localized: Kırmızı kurbağa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246376000847872
+    m_Localized: Demir miğfer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246445966032896
+    m_Localized: Silindir şapka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246489293193216
+    m_Localized: Çok uzun silindir şapka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246577071587328
+    m_Localized: Pilot miğferi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246678951231488
+    m_Localized: Şerif şapkası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246731765907456
+    m_Localized: Palyaço
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246768835166208
+    m_Localized: Kulaklık
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243633479680000
+    m_Localized: Kafanı içine sokma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243681097613312
+    m_Localized: Müdavim olduğunun kanıtı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245157597478912
+    m_Localized: Çok şık. Göz teması kurmamak için birebir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245600415318016
+    m_Localized: Kevin hâlâ senden nefret ediyor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246009607421952
+    m_Localized: 'İçine kazınmış: “git biraz çimene dokun”'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246102184099840
+    m_Localized: Seni daha zeki hissettirir (değilsin)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246273915682816
+    m_Localized: Onun güvenini ve dostluğunu kazandın (adam bildiğin ölü)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246379838636032
+    m_Localized: Çok rahatsız ve paslı (paslanmaz değil)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246446620344320
+    m_Localized: Uzun siyah bir şapka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246491583283200
+    m_Localized: Bu şapka biraz fazla uzun değil mi..?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246624043597824
+    m_Localized: Bu miğfer seni aşırı aerodinamik yapar, muhtemelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246680096276480
+    m_Localized: En iyi öğlen vakti takılır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246732856426496
+    m_Localized: Sana çok yakışıyor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7246770030542848
+    m_Localized: miyav
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7245842602819584
+    m_Localized: Peynir şapkası
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

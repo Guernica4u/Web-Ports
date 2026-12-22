@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_es-419
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es-419
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: Aura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: Daño a enemigos a tu alrededor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: Bloquea ataques y lanza ondas de choque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: Aegis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: Lanza hachas giratorias con daño de área
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: Hacha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: Lanza bananas que regresan al dueño
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: Bananarang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: Hueso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: Lanza huesos que rebotan en enemigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: Dispara flechas que atraviesan enemigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: Arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: Hoja perforante. Pequeña posibilidad de ejecución instantánea.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: Dexecutioner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: Vara de Fuego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: Dispara bolas de fuego que explotan al impactar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: Deja un rastro de fuego al pasar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: Caminante de Fuego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: Congela y daña a enemigos cercanos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: Caminante de Hielo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: Invoca rayos que fulminan a enemigos cercanos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: Báculo de Rayos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: Revólver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: Dispara múltiples balas a los enemigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: Lanza misiles teledirigidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: Cohete Desbocado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: Dispara balas penetrantes. Se puede apuntar manualmente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: Rifle Francotirador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: Se adhiere a un enemigo cercano. Daña a los enemigos intermedios.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: Fideo Espacial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: Corta a múltiples enemigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: Espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: Lanza tornados que echan a los enemigos atrás
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: Aliento de Dragón
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: Lanza un feroz aliento de dragón en cono hacia los enemigos cercanos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: Chunkers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: Invoca rocas macizas que giran a tu alrededor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: Frasco Venenoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: Lanza frascos tóxicos a los enemigos, causándoles daño en área y envenenándolos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: Agujero Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: Dispara un agujero negro que atrae a los enemigos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: Katana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: Una espada afilada que ataca al enemigo más cercano.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: Minas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: Lanza minas a tu alrededor que explotan cuando los enemigos se acercan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: Magia Sangrienta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: Invoca magia sangrienta. 5% de probabilidad de aumentar la salud máxima al derrotar enemigos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: Daga Inalámbrica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: Lanza dagas inteligentes a tus enemigos. La tecnología sin cables está loca estos días.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: Dado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: Lanza un dado que hace 1–6 de daño. Con un 6 sube para siempre la Crit Chance del arma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: Corta en ambas direcciones. Hace más daño cuando tienes poca vida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: Espada Corrupta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: Espada de Héroe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: Atraviesa múltiples enemigos y lanza un proyectil cortante.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: Escopeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: Dispara una ráfaga amplia, más potente a corta distancia. Puedes apuntar manualmente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: Guadaña
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: Corta en círculo a tu alrededor. Matar enemigos élite carga un ataque más fuerte.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

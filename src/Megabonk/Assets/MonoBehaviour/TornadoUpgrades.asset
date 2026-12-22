@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa54391f93260f736e9e61aab002e2cc, type: 3}
+  m_Name: TornadoUpgrades
+  m_EditorClassIdentifier:
+  upgradeModifiers:
+  - stat: 11
+    modifyType: 0
+    modification: 0.2
+  - stat: 12
+    modifyType: 2
+    modification: 2
+  - stat: 16
+    modifyType: 2
+    modification: 1
+  - stat: 24
+    modifyType: 0
+    modification: 0.2
+  - stat: 9
+    modifyType: 0
+    modification: 0.14

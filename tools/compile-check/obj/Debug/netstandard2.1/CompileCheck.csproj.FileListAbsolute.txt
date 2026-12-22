@@ -1,0 +1,5 @@
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\compile-check\obj\Debug\netstandard2.1\CompileCheck.csproj.AssemblyReference.cache
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\compile-check\obj\Debug\netstandard2.1\CompileCheck.GeneratedMSBuildEditorConfig.editorconfig
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\compile-check\obj\Debug\netstandard2.1\CompileCheck.AssemblyInfoInputs.cache
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\compile-check\obj\Debug\netstandard2.1\CompileCheck.AssemblyInfo.cs
+C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\tools\compile-check\obj\Debug\netstandard2.1\CompileCheck.csproj.CoreCompileInputs.cache

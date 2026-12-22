@@ -1,0 +1,225 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemsYellow_th
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: th
+  m_SharedData: {fileID: 11400000, guid: 791e74c6a5708c44a8b8e12daf5bbc91, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208315039350995
+  m_TableData:
+  - m_Id: 8138576232448
+    m_Localized: อัปเกรดอาวุธได้สเตท +1
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 8188253569024
+    m_Localized: '{stat1} จะทำให้เกิด {bloodmark} สะสมขึ้นได้แล้ว! เพิ่มโอกาส {value1} ในการสร้าง {bloodmark}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 9759620202496
+    m_Localized: '{value1} โอกาสบองค์ศัตรู แรง {value2} {stat1}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 9920144605184
+    m_Localized: ฟื้นเลือดเกิน {stat1} ทำให้ {stat2} ขึ้น {value1}. แล้วยังได้ {value2} {stat3} อีกด้วย
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 10333291937792
+    m_Localized: '{value1} โอกาสเรียกไฟมังกรเมื่อฟาดศัตรู ไฟนี้ทำให้ติดเบิร์นได้'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 10851166846976
+    m_Localized: ทำ {value1} {stat1} กับศัตรูที่ลอยตัว {value2} โอกาสให้ศัตรูลอยขึ้นฟ้า
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 11024613900288
+    m_Localized: ยิงลูกพลังงานใส่ศัตรู
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 11351337598976
+    m_Localized: แบดบอยชิ้นนี้ทำให้กินสปาเก็ตตี้ได้ไม่รู้จบ คริติคอลมีโอกาส {value1}% กลายเป็นเมก้าคริต ได้รับ {value2} {stat2} และเพิ่มดาเมจเมก้าคริต {value3}% ต่อสแต็ก
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 11546175602688
+    m_Localized: '{value1} {stat1}, {value2} {stat2}. ฟื้นฟูเลือดตอนนี้ทำให้เกิดความเสียหายต่อศัตรูใกล้เคียง'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 11799800971264
+    m_Localized: '{value1} โอกาสทำดาเมจน้ำแข็งเมื่อโจมตีศัตรู น้ำแข็งนี้แช่แข็งศัตรูได้'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 11985210179584
+    m_Localized: '{value1} โอกาส {execute} ศัตรู การ {execute} เพิ่ม {stat1} ขึ้น {value2}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 12363993579520
+    m_Localized: '{value1} โอกาสเรียกสายฟ้าเมื่อฟาดศัตรู สายฟ้านี้ทำให้ศัตรูช็อกได้'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 12828001042432
+    m_Localized: +1 โอกาสสกิลทำงานเมื่อฟาดโดน
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 13069458735104
+    m_Localized: ฆ่าศัตรูเรียกลูกวิญญาณ {value1}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 13201382178816
+    m_Localized: เมื่อโดนดาเมจต่ำกว่า {value1} {stat1} เวลาจะช้าลงและสร้างดาเมจ {value2}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 13549991755776
+    m_Localized: โจมตีมี {value1} โอกาสระเบิด แรง {value2} {stat1} ให้ศัตรูรอบๆ
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 13710050590720
+    m_Localized: ดึง XP รอบๆ ตัวคุณเป็นระยะๆ
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 8135954792448
+    m_Localized: ทั่ง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8184919097344
+    m_Localized: มีดสับเลือดสาด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9755270709248
+    m_Localized: บองค์ใหญ่บึ้ม
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9917565108224
+    m_Localized: เกราะหนาอ้วน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10330838269952
+    m_Localized: ไฟมังกร
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10848155336704
+    m_Localized: กรงเล็บอินทรี
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11023976366080
+    m_Localized: แกนพลังงาน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11350154805248
+    m_Localized: ส้อมยักษ์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11545651314688
+    m_Localized: คัมภีร์ศักดิ์สิทธิ์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11799201185792
+    m_Localized: น้ำแข็งก้อน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11983926722560
+    m_Localized: มีดโจก
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12362613653504
+    m_Localized: ลูกแก้วสายฟ้า
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12827237679104
+    m_Localized: โคมไฟบิ๊กบูม
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13068942835712
+    m_Localized: ผู้เก็บเกี่ยวจิตวิญญาณ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13200639787008
+    m_Localized: สปีดบอย
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13201898078208
+    m_Localized: มีตบอลเผ็ดร้อน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13709513719808
+    m_Localized: แม่เหล็กซัคกี้
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717634392064000
+    m_Localized: ถุงมือพลัง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717635641966592
+    m_Localized: '{chance} โอกาสเมื่อโจมตีศัตรูที่จะสร้างระเบิดขนาดใหญ่ สร้างความเสียหายและกระเด็นศัตรูออกไป'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 8711271682801664
+    m_Localized: โกลเด้นริง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8711273603792896
+    m_Localized: ดูเหมือนจะไม่ทำอะไรเลย...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37081012826669056
+    m_Localized: วางพิษ {value1} ชั้น และมีโอกาส {value2} ที่จะระเบิดความเสียหายจากพิษทั้งหมดทันทีเมื่อโจมตีศัตรู
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 37081005419528192
+    m_Localized: งู
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41354511971909632
+    m_Localized: มีพื้นที่ให้ปรุงมากขึ้น อาวุธทั้งหมดได้เลเวลสูงสุด +{value1} แต่ละสแต็กจะให้เลเวลสูงสุดน้อยลง 1 ขั้น ต่ำสุด {value2} ที่ {value3} สแต็ก
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  - m_Id: 41354509748928512
+    m_Localized: หม้อ (สแตนเลส)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901193451962368
+    m_Localized: หมวกพ่อมด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901194190159872
+    m_Localized: ขยายความรู้เวทมนตร์ อัปเลเวลสูงสุดให้คัมภีร์ทั้งหมด +{value1} แต่ละสแต็กจะให้เลเวลสูงสุดน้อยลง 1 ขั้น ต่ำสุด {value2} ที่ {value3} สแต็ก
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350995
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208315039350995
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f2e8660700000000f279720700000000b256e00800000000b2b605090000000032e8650900000000f27bde090000000032de060a0000000072f0520a00000000b24d800a00000000f25abb0a000000003286e60a0000000072b73e0b0000000072c0aa0b0000000072f8e20b00000000b2af010c0000000072da520c00000000b21e780c00000000f212266b1b0000007215fcbc83000000f2a3b5eb92000000b2f165859f00

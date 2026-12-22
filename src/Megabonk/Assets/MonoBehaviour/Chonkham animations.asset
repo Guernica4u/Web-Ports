@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: Chonkham animations
+  m_EditorClassIdentifier:
+  AnimationFPS: 8
+  Animations:
+  - Name: Walking
+    Meshes:
+    - {fileID: 4300000, guid: cf30507589948b746a782961d98017c8, type: 2}
+    - {fileID: 4300000, guid: b98c28005a17cad43abf7071690d4b2e, type: 2}
+    - {fileID: 4300000, guid: 182c1f78e29b88a4ab195c72ae92798b, type: 2}
+    - {fileID: 4300000, guid: 3c9ee383c632f754abb6aa8aae9d75e0, type: 2}
+    - {fileID: 4300000, guid: 11a046d21cad266488b9aaebfb79601f, type: 2}
+    - {fileID: 4300000, guid: f6ce659aeede508468f913c4df423ac3, type: 2}
+    - {fileID: 4300000, guid: c74bc765729cbae4484f40f177de15d8, type: 2}
+    - {fileID: 4300000, guid: ade7d93cd7e8f78408c4b84cdc15b020, type: 2}
+    - {fileID: 4300000, guid: 19d22304b825da1469b528ffa02c3fc8, type: 2}
+    - {fileID: 4300000, guid: 8dfa9706f164b5247bcd3701c7992f5f, type: 2}
+    - {fileID: 4300000, guid: 8035408ec5f154942aa3f750ee3b489e, type: 2}

@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemsPink_th
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: th
+  m_SharedData: {fileID: 11400000, guid: 4865abdc84a5a0147b0244e92e1fc032, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208315039350975
+  m_TableData:
+  - m_Id: 184527486976
+    m_Localized: เพิ่ม {stat1} ขึ้น {value1} ต่อ {value2} {stat2}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 380124659712
+    m_Localized: ทุก {value1} หน่วยที่เคลื่อนที่ เรียกบ็อบ (เขาตายแล้ว)
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 502292152320
+    m_Localized: เพิ่ม {stat1} ขึ้น {value1} ต่อการสังหาร (สูงสุด {value2})
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 731628306432
+    m_Localized: เพิ่ม {stat1} เมื่อ HP คุณต่ำลง ล็อคอิน!
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 968900083712
+    m_Localized: รับ {stat1} และ {stat2} สำหรับทุกศัตรูที่ติดพิษ
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 1195308613632
+    m_Localized: คริติคอลมีโอกาส {value1} ที่จะระเบิดและสร้างความเสียหาย {value2} ให้ศัตรูใกล้เคียง
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 1646720581632
+    m_Localized: สะท้อนความเสียหายกลับใส่ผู้โจมตี และทำให้คุณอมตะชั่วคราว
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 1879848386560
+    m_Localized: เคลื่อนที่เร็วเท่าไหร่ ยิ่งได้ {stat1} มากขึ้น สูงสุด {value1} ต่อสแตก
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 2023423606784
+    m_Localized: สร้าง {stat1} เพิ่ม {value1} ขณะลอยกลางอากาศ
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 2205368320000
+    m_Localized: ชิ้น XP ตอนนี้เจาะทะลุศัตรู ทำความเสียหายขณะผ่านไป ความรู้มันเจ็บจริง
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 2400780943360
+    m_Localized: มีโอกาส {value1} ที่จะสร้างขีปนาวุธหลังสังหารศัตรู
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 2685372858368
+    m_Localized: ได้รับ {value1} {stat1} ทุก {value2} {stat2} และได้ {value3} {stat2}
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 3058330370048
+    m_Localized: ปล่อยสารพิษเมื่อโดนโจมตี วางยาศัตรูที่อยู่ใกล้
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 3184427925504
+    m_Localized: เมื่อโดนโจมตีที่ทำให้ถึงแก่ชีวิต หยุดเวลา แตกหลังจากใช้งานหนึ่งครั้ง
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 181566308352
+    m_Localized: แหวนบีฟฟี่
+    m_Metadata:
+      m_Items: []
+  - m_Id: 377796820992
+    m_Localized: Bob (ตายแล้ว)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 499863650304
+    m_Localized: วิญญาณปีศาจ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 729455656960
+    m_Localized: แว่นนักเกม
+    m_Metadata:
+      m_Items: []
+  - m_Id: 963128721408
+    m_Localized: หน้ากากแก๊ส
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1191869284352
+    m_Localized: ยาวิเศษของคุณยาย
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1645118357504
+    m_Localized: กระจก
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1878405545984
+    m_Localized: โรลเลอร์เบลด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2022786072576
+    m_Localized: ผ้าพันคอ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2204877586432
+    m_Localized: ความรู้ที่แตกละเอียด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2399711395840
+    m_Localized: ปืนใหญ่บ้า
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2684777267200
+    m_Localized: โล่แหลม
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3057550229504
+    m_Localized: บาร์เรลมีพิษ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3183886860288
+    m_Localized: Za Warudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716253438443520
+    m_Localized: ถุงมือสลอร์ป
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716255283937280
+    m_Localized: กราบบี้ต้องคำสาป
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7716254239555584
+    m_Localized: ร่ายเวทเลือดเมื่อโจมตีศัตรู สร้างความเสียหายรอบตัวและฟื้นพลังชีวิต {value} หน่วย รีโหลดภายใน {time_seconds} วินาที
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 7716256340901888
+    m_Localized: '{value1} {stat1}, {value2} {stat2}. โอกาส {chance} ร่ายเวทต้องคำสาปเมื่อโจมตี.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 12707964644360192
+    m_Localized: หน้ากากของควิน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12707965701324800
+    m_Localized: การโจมตีด้วยหนามมีโอกาส {value1} ที่จะระเบิดและสร้างความเสียหายให้ศัตรูรอบข้าง
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 41746912129449984
+    m_Localized: ลูกแก้วแสงจะระเบิดทุก {value1}s สังหารศัตรูใกล้เคียงทั้งหมด การซ้อนจะลดคูลดาวน์ {value2}s และเพิ่มระยะ {value3}m
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039350975
+  - m_Id: 41746908954361856
+    m_Localized: แสงของบ็อบ
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208315039350975
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000b2f62a00000000003281580000000000f2f27400000000007258aa0000000000f296e10000000000f24d16010000000032687f0100000000b2afb50100000000721dd70100000000327a010200000000b2f92e0200000000b23c710200000000b212c80200000000b26ee50200000000f270e4691b00000032eee4691b00000072d5d3252d000000f26b98509400

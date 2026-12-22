@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: GoblinTank
+  m_EditorClassIdentifier:
+  AnimationFPS: 6
+  Animations:
+  - Name: Walking
+    Meshes:
+    - {fileID: 4300000, guid: 4ede22c2862935445a3cca24721987dc, type: 2}
+    - {fileID: 4300000, guid: a3225654cd4b5fc448fa523ee83e2d44, type: 2}
+    - {fileID: 4300000, guid: 2ddd150221ab4854ebcab7732212f163, type: 2}
+    - {fileID: 4300000, guid: d86ad8502d840d94889ffbd06af63e97, type: 2}
+    - {fileID: 4300000, guid: 41f19f989e0a5bc449884808a4040615, type: 2}
+    - {fileID: 4300000, guid: 191bf17d1ad89e84aafaef7e3363c983, type: 2}
+    - {fileID: 4300000, guid: 601354dbba63ea04899ab24c4677c7bd, type: 2}
+    - {fileID: 4300000, guid: cfd0f1de318edf143bcb1e9bba86fe26, type: 2}
+    - {fileID: 4300000, guid: 896d1babe21864b4db1e9a7b8febfa5e, type: 2}
+    - {fileID: 4300000, guid: db7654dd9e102f547b7b6391cfe30b04, type: 2}
+    - {fileID: 4300000, guid: 90270c5454899a447895be98c78b3477, type: 2}
+    - {fileID: 4300000, guid: 99ccc372edf67494e8e8a9db397523c3, type: 2}

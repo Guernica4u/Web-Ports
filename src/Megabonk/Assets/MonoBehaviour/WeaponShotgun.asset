@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cd8bb47a301bac36ab257d0b4f87223, type: 3}
+  m_Name: WeaponShotgun
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 10
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 13310876139520000
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 13310880816168960
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eWeapon: 29
+  icon: {fileID: 2800000, guid: 47486ac8df5c5e0488ae3cfa319a5052, type: 3}
+  onlySpawnWhenCloseEnemies: 0
+  damage: 9
+  knockback: 3
+  critChance: 0.05
+  element: 0
+  projectiles: 1
+  projectileBounces: 0
+  attackDuration: 0.8
+  maxDuration: 0.8
+  maxSizeMultiplier: -1
+  effectDuration: 0.8
+  projectileSpeed: 2
+  endCooldown: 1
+  burstTime: 1
+  minBurstInterval: 0.25
+  canBounce: 0
+  amplificationMode: 0
+  procCoefficient: 1
+  useVision: 1
+  canMultiHit: 1
+  hasCrosshair: 1
+  spawnProjectileRange: 20
+  isAura: 0
+  spawnOffset: {x: 0, y: 0.6, z: 1}
+  attack: {fileID: 1709254077376921, guid: 4145d9bed5b5c374a954ef3e040c150c, type: 2}
+  upgradeData: {fileID: 11400000, guid: 96ceee13b8d8ffb409363aa613532e67, type: 2}
+  AchievementRequirement: {fileID: 11400000, guid: c5d24120e3841ad439fb71cc501b5267, type: 2}
+  references:
+    version: 2
+    RefIds: []

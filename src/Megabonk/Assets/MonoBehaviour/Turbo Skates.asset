@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 227c7c2b03271b51da74f0290a78442e, type: 3}
+  m_Name: Turbo Skates
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 7
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:59ac5eef9ad329147827ebbe0922b147
+    m_TableEntryReference:
+      m_KeyId: 1878405545984
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:59ac5eef9ad329147827ebbe0922b147
+    m_TableEntryReference:
+      m_KeyId: 1879848386560
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  inItemPool: 1
+  eItem: 37
+  icon: {fileID: 2800000, guid: 62cfd56f4735d1749a0f2a01dda8f65d, type: 3}
+  rarity: 2
+  unlockRequirement: {fileID: 11400000, guid: 776cc2c1d46d67345b706aed9b4d505d, type: 2}
+  maxAmount: 0
+  maxAmountPerRun: 0
+  itemTickPriority: 0
+  references:
+    version: 2
+    RefIds: []

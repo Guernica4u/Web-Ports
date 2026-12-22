@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 837dcdeccafd112707d2ac0f6f1f0cc1, type: 3}
+  m_Name: a_desert3_1_harder
+  m_EditorClassIdentifier:
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:125078c51835c6443a6952dc2d0e18d4
+    m_TableEntryReference:
+      m_KeyId: 20705385504702464
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName:
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  isEnabled: 1
+  isHidden: 0
+  internalName: a_desert3_1_harder
+  statName:
+  targetValue: 0
+  targetValueFloat: 0
+  targetValueString:
+  icon: {fileID: 2800000, guid: 6fefbed7724d67643acffe3d689e9cf6, type: 3}
+  sortingOrder: 11
+  difficulty: 3
+  achievementType: 3
+  serializedLocalizationKeys: []
+  achIteration: 0
+  useIterations: 0
+  map: 2
+  tier: 2
+  silverMultiplier: 1.75
+  suggestionAuthor:
+  requiresNumChallengesCompleted: 0
+  prerequisiteChallenge: {fileID: 0}
+  challengeModifiers:
+  - {fileID: 11400000, guid: f303fa6e1a275634eb0fa0eadad9f096, type: 2}
+  winCondition: {fileID: 11400000, guid: 848d43c9717efe44eb2dab522e0c95e9, type: 2}
+  references:
+    version: 2
+    RefIds: []

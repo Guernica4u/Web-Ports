@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: PopupText_zh-Hans
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: zh-Hans
+  m_SharedData: {fileID: 11400000, guid: 22d26d6d59e709e4a821dfe7b178bfc3, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4887607508251181149
+  m_TableData:
+  - m_Id: 1510908600320
+    m_Localized: 需要更多{rarity}物品
+    m_Metadata:
+      m_Items:
+      - rid: 4887607508251181149
+  - m_Id: 5310826389504
+    m_Localized: 最多{maxAmount}{itemName}
+    m_Metadata:
+      m_Items:
+      - rid: 4887607508251181149
+  - m_Id: 412076449792
+    m_Localized: 买不起
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4702778138624
+    m_Localized: 无法放逐已拥有的物品
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5023466233856
+    m_Localized: 没有放逐次数了
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5913770172416
+    m_Localized: 角色尚未解锁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26125898850304
+    m_Localized: 最高等级
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26195708846080
+    m_Localized: 银币不够
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26295839465472
+    m_Localized: 无法退款
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4887607508251181149
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00a02bc95f01000000a0eb85d4040000

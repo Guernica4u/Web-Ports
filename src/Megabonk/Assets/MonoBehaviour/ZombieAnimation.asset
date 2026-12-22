@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d6193f1b272d88613c059582a0608b, type: 3}
+  m_Name: ZombieAnimation
+  m_EditorClassIdentifier:
+  AnimationFPS: 8
+  Animations:
+  - Name: GhoulWalk
+    Meshes:
+    - {fileID: 4300000, guid: ff64402dd2b83f54facaeb683a4ea3e8, type: 2}
+    - {fileID: 4300000, guid: bfe45904db95d2c498f5c297f7769363, type: 2}
+    - {fileID: 4300000, guid: f700eac19dc626942a231ca3586c9a06, type: 2}
+    - {fileID: 4300000, guid: e876ef6cfec5689469029d3e52209ab9, type: 2}
+    - {fileID: 4300000, guid: 3df7e586b63352741a91270852e82fe4, type: 2}
+    - {fileID: 4300000, guid: e38cc134d2c10de4185a0d279068700a, type: 2}
+    - {fileID: 4300000, guid: 6b50d8ed71231c0418c055e975bebeb8, type: 2}
+    - {fileID: 4300000, guid: 7647a722181233549b0ed36cd1f1e392, type: 2}
+    - {fileID: 4300000, guid: b4cd209ef8c14d8438345e5d7986939e, type: 2}
+    - {fileID: 4300000, guid: 8fef707eadb83d74fb2e53ae2fcd5925, type: 2}
+    - {fileID: 4300000, guid: 6df61c85dc4ea384e92623fc12804b8d, type: 2}
+    - {fileID: 4300000, guid: 9b5bee4fc6913564baa5991d304bd8d5, type: 2}
+    - {fileID: 4300000, guid: 6dfb9b3ad793c1f439fec1aa1f167501, type: 2}
+    - {fileID: 4300000, guid: 5d9b21c78eafc6c4c8ef3c8933637ff6, type: 2}
+    - {fileID: 4300000, guid: d9b534e5309790644b66a5aa9044f0ef, type: 2}
+    - {fileID: 4300000, guid: 9dc9c60e07aaa1f4bae63ec91156afac, type: 2}

@@ -1,0 +1,225 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ItemsYellow_pl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: 791e74c6a5708c44a8b8e12daf5bbc91, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208315039351003
+  m_TableData:
+  - m_Id: 8138576232448
+    m_Localized: Ulepszenia broni mogą teraz mieć +1 do statystyk
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 8188253569024
+    m_Localized: '{stat1} teraz aktywuje {bloodmark} stosy. Dodatkowo masz {value1} szansy na nałożenie {bloodmark}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 9759620202496
+    m_Localized: '{value1} szansa na BONKnięcie przeciwnika, zadając {value2} {stat1}'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 9920144605184
+    m_Localized: Leczenie powyżej {stat1} pozwala ci {stat2} o {value1}. Daje również {value2} {stat3}.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 10333291937792
+    m_Localized: '{value1} szansa na przywołanie smoczego ognia, gdy atakujesz. Ogień teraz może podpalać.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 10851166846976
+    m_Localized: Zadaj {value1} {stat1} wrogom w powietrzu. {value2} szansa na wyrzucenie wroga w powietrze.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 11024613900288
+    m_Localized: Strzelaj kulami energii do wrogów.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 11351337598976
+    m_Localized: Z tym bad boiem zjesz absurdalne ilości spaghetti. Ciosy krytyczne mają {value1}% szansy stać się megakrytem. Zyskujesz {value2} {stat2}, a obrażenia megakrytów rosną o {value3}% za stack.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 11546175602688
+    m_Localized: '{value1} {stat1}, {value2} {stat2}. Leczenie teraz promieniuje obrażeniami na pobliskich wrogów.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 11799800971264
+    m_Localized: '{value1} szansa na zadanie obrażeń lodowych, gdy atakujesz. Lód teraz może zamrażać wrogów.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 11985210179584
+    m_Localized: '{value1} szansa na {execute} przeciwnika. Wykonanie {execute} zwiększa {stat1} o {value2}.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 12363993579520
+    m_Localized: '{value1} szansa na przywołanie błyskawicy, gdy atakujesz. Błyskawica teraz może ogłuszać.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 12828001042432
+    m_Localized: +1 szansa na wywołanie efektów przy trafieniu
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 13069458735104
+    m_Localized: Zabicie wroga przywołuje {value1} homingowe dusze
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 13201382178816
+    m_Localized: Gdy otrzymasz obrażenia poniżej {value1} {stat1}, czas zwalnia i zadajesz {value2} obrażeń.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 13549991755776
+    m_Localized: Ataki mają {value1} szansę na wybuch, zadając {value2} {stat1} pobliskim wrogom
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 13710050590720
+    m_Localized: Okresowo przyciąga całe XP wokół ciebie
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 8135954792448
+    m_Localized: Kowadło
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8184919097344
+    m_Localized: Krwawa Tasak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9755270709248
+    m_Localized: Wielki Bonk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9917565108224
+    m_Localized: Chonkplate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10330838269952
+    m_Localized: Smoqowy Ogień
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10848155336704
+    m_Localized: Orli Pazur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11023976366080
+    m_Localized: Rdzeń Energii
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11350154805248
+    m_Localized: Olbrzymi Widelec
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11545651314688
+    m_Localized: Święta Książka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11799201185792
+    m_Localized: Kostka Lodu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11983926722560
+    m_Localized: Sztylet Joe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12362613653504
+    m_Localized: Kula Błyskawicy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12827237679104
+    m_Localized: Zbyt Mocna Lampa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13068942835712
+    m_Localized: Żniwiarz Dusz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13200639787008
+    m_Localized: Szybciak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13201898078208
+    m_Localized: Pikantna Klopsik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13709513719808
+    m_Localized: Zasysający Magnes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717634392064000
+    m_Localized: Rękawice Mocy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7717635641966592
+    m_Localized: Masz {chance} szans na wielki wybuch! Obrażenia i odrzut.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 8711271682801664
+    m_Localized: Złoty Pierścień
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8711273603792896
+    m_Localized: Chyba nic nie robi...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37081012826669056
+    m_Localized: Nakłada {value1} ładunków trucizny i daje {value2} szansy na natychmiastowy wybuch całych obrażeń od trucizny przy trafieniu wroga.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 37081005419528192
+    m_Localized: Wąż
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41354511971909632
+    m_Localized: Więcej miejsca na gotowanie. +{value1} maks. poziomów dla wszystkich broni. Każdy stack daje o 1 maks. poziom mniej, minimum {value2} przy {value3} stackach.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  - m_Id: 41354509748928512
+    m_Localized: Garnek (ze stali nierdzewnej)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901193451962368
+    m_Localized: Kapelusz czarodzieja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 44901194190159872
+    m_Localized: Poszerza magiczną wiedzę. +{value1} maks. poziomów dla wszystkich tomów. Każdy stack daje o 1 maks. poziom mniej, minimum {value2} przy {value3} stackach.
+    m_Metadata:
+      m_Items:
+      - rid: 4160208315039351003
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208315039351003
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f2e8660700000000f279720700000000b256e00800000000b2b605090000000032e8650900000000f27bde090000000032de060a0000000072f0520a00000000b24d800a00000000f25abb0a000000003286e60a0000000072b73e0b0000000072c0aa0b0000000072f8e20b00000000b2af010c0000000072da520c00000000b21e780c00000000f212266b1b0000007215fcbc83000000f2a3b5eb92000000b2f165859f00

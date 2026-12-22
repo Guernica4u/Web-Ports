@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsSkins_ko
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ko
+  m_SharedData: {fileID: 11400000, guid: ac38f4dbf05db3649a3ed8ff4586a754, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 4160208461326188638
+  m_TableData:
+  - m_Id: 9377546240
+    m_Localized: '{character}로 적 {value}명 처치'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188638
+  - m_Id: 48296493056
+    m_Localized: '{character}로 한 번의 플레이에서 레벨 {value}에 도달하라'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188638
+  - m_Id: 50540445696
+    m_Localized: '{character}로 {tier} 3에서 {final_boss} 격파'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188638
+  - m_Id: 52708900864
+    m_Localized: '{character}로 첫 {stage_boss}를 {value}분 이내에 격파하라'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188638
+  - m_Id: 55573610496
+    m_Localized: '{character}를 {rank} {value}까지 올리기'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188638
+  - m_Id: 38733847322558464
+    m_Localized: '{map}의 첫 지하 묘지를 {character}으로 {value}초 안에 완료하세요.'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188638
+  - m_Id: 54932877731725312
+    m_Localized: '{character}로 {hat_name}를 착용하고 {map} 3의 최종 보스를 {value}초 안에 처치'
+    m_Metadata:
+      m_Items:
+      - rid: 4160208461326188638
+  references:
+    version: 2
+    RefIds:
+    - rid: 4160208461326188638
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 0000f22e020000000000b23e0b000000000072c40b0000000000b2450c000000000072f00c0000000000729a3a9c89000080b0472929c300

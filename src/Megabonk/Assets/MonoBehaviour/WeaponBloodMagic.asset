@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cd8bb47a301bac36ab257d0b4f87223, type: 3}
+  m_Name: WeaponBloodMagic
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 13
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 9305554534137856
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:5d53022d3d4838d4daecd51331c0c80b
+    m_TableEntryReference:
+      m_KeyId: 9305582950547456
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  eWeapon: 24
+  icon: {fileID: 2800000, guid: 07284f67110482643a7145e07d7b6d30, type: 3}
+  onlySpawnWhenCloseEnemies: 1
+  damage: 9
+  knockback: 1
+  critChance: 0
+  element: 0
+  projectiles: 1
+  projectileBounces: 999
+  attackDuration: 0.75
+  maxDuration: 0.75
+  maxSizeMultiplier: -1
+  effectDuration: 0
+  projectileSpeed: 1
+  endCooldown: 1.5
+  burstTime: 0.02
+  minBurstInterval: 0.02
+  canBounce: 0
+  amplificationMode: 1
+  procCoefficient: 1
+  useVision: 0
+  canMultiHit: 1
+  hasCrosshair: 0
+  spawnProjectileRange: 50
+  isAura: 0
+  spawnOffset: {x: 0, y: 1, z: 1}
+  attack: {fileID: 1709254077376921, guid: e7d7a10c9db8d174d82f6cf6019c69fc, type: 2}
+  upgradeData: {fileID: 11400000, guid: 750a6b26498fb984da963006e26d634f, type: 2}
+  AchievementRequirement: {fileID: 11400000, guid: 3c88c275c6a016547853ae7225f682e3, type: 2}
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: SettingsGame_it
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: aa4d8013635bc05449c0f533d4af0afb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 6190220943360
+    m_Localized: Scuotimento della Camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6628584431616
+    m_Localized: Ritardo Input
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6658384961536
+    m_Localized: Mostra Consigli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6693944270848
+    m_Localized: Dimensione Minimap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6699975680000
+    m_Localized: Colore Barra HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6713842049024
+    m_Localized: Altezza Mirino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6729126092800
+    m_Localized: Dimensione Mirino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6747782356992
+    m_Localized: Trasparenza Mirino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6763557134336
+    m_Localized: Debug FPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6776785969152
+    m_Localized: Debug Velocità
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6786458034176
+    m_Localized: Debug RAM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6800307625984
+    m_Localized: Scalatura Nemici Debug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6830770855936
+    m_Localized: Reset Veloce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6840845574144
+    m_Localized: Carica Punteggio sulle Classifiche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 244998933815296
+    m_Localized: Lingua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24114260429897728
+    m_Localized: Modalità bersaglio nemico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27825623606099968
+    m_Localized: Nascondi Classifiche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 29969246854447104
+    m_Localized: Bersaglio casuale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30355329144455168
+    m_Localized: Rotazione minimappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42391137615478784
+    m_Localized: Mostra Impostazioni Avanzate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 45678446679031808
+    m_Localized: Mostra l'HUD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54321555751174144
+    m_Localized: Salta animazione del forziere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54321557214986240
+    m_Localized: Salta animazione del portale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54322078483087360
+    m_Localized: Contatore dei santuari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55042996415102976
+    m_Localized: Abilita i vasi d’argento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57884837158191104
+    m_Localized: Mostra registro oggetti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58655824699064320
+    m_Localized: Reset super veloci
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61830439831207936
+    m_Localized: Selezione automatica degli upgrade di livello per rarità massima
+    m_Metadata:
+      m_Items: []
+  - m_Id: 61830441848668160
+    m_Localized: Selezione automatica dopo il livello
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

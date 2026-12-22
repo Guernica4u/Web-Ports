@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: Aura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: Dá dano aos inimigos ao seu redor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: Bloqueia ataques e envia ondas de choque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: Égide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: Atira machados giratórios que causam dano em área
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: Machado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: Atira bananas que voltam para o dono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: Bananarangue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: Osso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: Joga ossos que ricocheteiam nos inimigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: Dispara flechas que perfuram inimigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: Arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: Lâmina perfurante. Pequena chance de executar um inimigo instantaneamente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: Dexecucionador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: Bastão de Fogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: Dispara bolas de fogo que explodem ao impactar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: Deixa um rastro de fogo atrás de você
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: Andarilho das Chamas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: Congela e causa dano aos inimigos ao seu redor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: Andarilho do Gelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: Invoca raios para fulminar inimigos próximos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: Cajado Relampejante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: Revólver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: Atira várias balas nos inimigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: Dispara mísseis teleguiados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: Foguete Solto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: Dispara balas perfurantes. Pode ser mira manual.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: Rifle de Sniper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: Prende-se a um inimigo próximo. Causa dano aos inimigos intermediários.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: Macarrão Espacial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: Golpes que atravessam múltiplos inimigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: Espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: Lança tornados, derrubando inimigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: Respiro do Dragão
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: Dispara um sopro feroz de dragão em cone contra inimigos próximos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: Chunkers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: Invoca pedregulhos que giram ao seu redor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: Frasco de Veneno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: Arremessa frascos tóxicos nos inimigos, causando dano em área e envenenando-os.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: Buraco Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: Dispara um buraco negro que suga os inimigos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: Katana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: Uma lâmina afiada que vai direto no inimigo mais próximo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: Minas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: Espalha minas ao teu redor que explodem quando os inimigos chegam perto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: Magia Sangrenta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: Lança magia do sangue. 5% de chance de aumentar o HP Máx ao derrotar inimigos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: Faca Sem Fio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: Joga facas inteligentes nos teus inimigos. Tecnologia sem fio tá fora de controle hoje em dia!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: Dado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: Jogue dado que causa 1–6 de dano. Tirar 6 aumenta permanentemente a Crit Chance da arma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: Fatia em ambas as direções. Causa dano extra quando seu HP está baixo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: Espada Corrompida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: Espada do Herói
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: Fatia vários inimigos e dispara um projétil cortante.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: Escopeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: Dispara um tiro espalhado, mais forte de perto. Dá pra mirar manualmente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: Foice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: Ataque em círculo ao seu redor. Eliminar inimigos de elite carrega um ataque mais forte.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

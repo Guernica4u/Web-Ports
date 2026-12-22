@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoWarn>CS0169;CS0649;CS0108;CS0114;CS8019;CS0162;CS0219;CS0414;CS1717</NoWarn>
+    <DefineConstants>UNITY_WEBGL;UNITY_2023_2_OR_NEWER;UNITY_6000_0_OR_NEWER;UNITY_STANDALONE_WIN;UNITY_EDITOR</DefineConstants>
+    <UnityManaged>C:\Program Files\Unity\Hub\Editor\2023.2.22f1\Editor\Data\Managed</UnityManaged>
+    <Plugins>C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\src\Megabonk\Assets\Plugins</Plugins>
+    <Scripts Condition="'$(Scripts)' == ''">C:\Documents 2.0\LarpCoding\Web ports\MegaBonk-WebPort\src\Megabonk\Assets\Scripts\Assembly-CSharp</Scripts>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Scripts)\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(UnityManaged)\UnityEngine\*.dll" />
+    <Reference Include="$(Plugins)\*.dll" />
+  </ItemGroup>
+</Project>

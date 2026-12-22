@@ -1,0 +1,203 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Enemies_th
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: th
+  m_SharedData: {fileID: 11400000, guid: 619d8d0009a229543b1fe36c4b6c6623, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 566766575616
+    m_Localized: โครงกระดูก
+    m_Metadata:
+      m_Items: []
+  - m_Id: 594281209856
+    m_Localized: โครงกระดูกทองคำ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3902114865152
+    m_Localized: โครงกระดูกเพิ่มพลัง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3938034884608
+    m_Localized: โครงกระดูกเกราะหนัก
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3974709878784
+    m_Localized: ภูติผี
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4001406623744
+    m_Localized: Chunkham จอมอัด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4086580355072
+    m_Localized: มัมมี่
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4109535780864
+    m_Localized: สไลม์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4128913465344
+    m_Localized: ก็อบลิน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4157971603456
+    m_Localized: ก็อบลินสายพลัง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4229799059456
+    m_Localized: ก็อบลินแทงค์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4364792733696
+    m_Localized: โครงกระดูกร้าง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4398623989760
+    m_Localized: โครงกระดูกเกราะร้าง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4267090616320
+    m_Localized: โกลเล็มหิน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304806899712
+    m_Localized: ผี
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7334636789760
+    m_Localized: ผีดำ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7454539358208
+    m_Localized: ผึ้ง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7441717370880
+    m_Localized: โกลเล็ม
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7431982391296
+    m_Localized: แมงมุมบูมเมอร์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7423182741504
+    m_Localized: Bark Vader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7409513504768
+    m_Localized: Chadbark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7389221462016
+    m_Localized: Lil Bark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007693176700928
+    m_Localized: โกเลมหินทราย
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007809996455936
+    m_Localized: แมงป่อง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007866476953600
+    m_Localized: แมงป่องยักษ์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007921246175232
+    m_Localized: วิสพ์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007937431994368
+    m_Localized: นักยิงกระบองเพชร
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007976862646272
+    m_Localized: แมงป่องใหญ่
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008016997941248
+    m_Localized: มัมมี่แท็งค์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008070651478016
+    m_Localized: มัมมี่โบราณ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008106424696832
+    m_Localized: ทัมเบิลโบน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008138800529408
+    m_Localized: อนูบิสจิ๋ว
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008140008488960
+    m_Localized: อนูบล้อออ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008140679577600
+    m_Localized: ผู้พิพากษาอนูบิส
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48625562158235648
+    m_Localized: ซอมบี้
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49706903801036800
+    m_Localized: บิ๊กบ๊อบ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54118234046201856
+    m_Localized: เจฟฟ์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51150267259944960
+    m_Localized: สตีฟสุดหลอน
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119284975206400
+    m_Localized: ไมค์
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119325286662144
+    m_Localized: เท็ด
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119326750474240
+    m_Localized: แกรี
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54819067645788160
+    m_Localized: โกสต์แฮมผู้ตาย
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57440319535448064
+    m_Localized: ราชากระดูก
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58140036527423488
+    m_Localized: ผีม่วง
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58140096325615616
+    m_Localized: ผีแดง
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

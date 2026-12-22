@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: AchievementsHats_uk
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: uk
+  m_SharedData: {fileID: 11400000, guid: faa8ae7c30fb7a141b06cd06199e1aef, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1454253097152151569
+  m_TableData:
+  - m_Id: 11059462144
+    m_Localized: Відкрийте подарунок, захований на {map}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544944737681408
+    m_Localized: Підірви {value} мікрохвильовок
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544947694665728
+    m_Localized: Купи {value} предметів у {rarity} {shady_guy}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544957190569984
+    m_Localized: Граючи за {character}, заверші фінальний бій з босом на {map} менш ніж за {value} секунд.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544959392579584
+    m_Localized: Граючи за {character}, отримай {value}x {item_name} за один забіг.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544961410039808
+    m_Localized: Отримай {value} ударів від {item1}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544965788893184
+    m_Localized: Граючи за {character}, переможи фінального боса рівня {tier} 3, маючи в інвентарі {value} {item1} і 1 {item2}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544989893558272
+    m_Localized: Отримай золоту зірку на всіх персонажах ({rank_level} 100).
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544992535969792
+    m_Localized: Граючи за {character}, підвищ {weapon1}, {weapon2} і {weapon3} до рівня {value}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7544996621221888
+    m_Localized: Знайди жаб на {map} {stage} {value}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7545001058795520
+    m_Localized: Граючи за {character}, переможи фінального боса мапи {map} 3, використовуючи {weapon1}, {weapon2}, {weapon3} і {weapon4}
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7545002438721536
+    m_Localized: Здійсни {value} вбивств на {map} за один забіг.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7545005437648896
+    m_Localized: Граючи за {character}, убий {value} ворогів за допомогою {weapon1}, перебуваючи в повітрі.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7545007031484416
+    m_Localized: Граючи за {character}, убий будь-якого боса або мінібоса менш ніж за {value} секунду.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7545009581621248
+    m_Localized: Граючи за {character}, убий {value} ворогів за допомогою {item1}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  - m_Id: 7545953262272512
+    m_Localized: Граючи за {character}, пройди {map} {stage} 1, активувавши щонайменше {value} вівтарів {shrine_name}.
+    m_Metadata:
+      m_Items:
+      - rid: 1454253097152151569
+  references:
+    version: 2
+    RefIds:
+    - rid: 1454253097152151569
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 00003293020000000080f05616ce1a000080300717ce1a000080303d19ce1a00008070c019ce1a000080b0381ace1a000080b03d1bce1a00008070da20ce1a000080f07721ce1a000080706b22ce1a000080f07323ce1a00008030c623ce1a000080f07824ce1a000080f0d724ce1a000080f06f25ce1a000080b02701cf1a00

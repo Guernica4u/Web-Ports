@@ -1,0 +1,203 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Enemies_it
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 619d8d0009a229543b1fe36c4b6c6623, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 566766575616
+    m_Localized: Scheletro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 594281209856
+    m_Localized: Scheletro Dorato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3902114865152
+    m_Localized: Scheletro XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3938034884608
+    m_Localized: Scheletro Corazzato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3974709878784
+    m_Localized: Ghoul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4001406623744
+    m_Localized: Chunkham il Terribile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4086580355072
+    m_Localized: Mummia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4109535780864
+    m_Localized: Melma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4128913465344
+    m_Localized: Goblin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4157971603456
+    m_Localized: Goblin Forzuto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4229799059456
+    m_Localized: Goblin Carrarmato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4364792733696
+    m_Localized: Scheletro Polveroso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4398623989760
+    m_Localized: Scheletro Corazzato Polveroso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4267090616320
+    m_Localized: Golem di Pietra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304806899712
+    m_Localized: Fantasma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7334636789760
+    m_Localized: Fantasma nero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7454539358208
+    m_Localized: Ape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7441717370880
+    m_Localized: Golem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7431982391296
+    m_Localized: Boomer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7423182741504
+    m_Localized: Corteccia Nera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7409513504768
+    m_Localized: Corteccia Chad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7389221462016
+    m_Localized: Pich Corteccia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007693176700928
+    m_Localized: Golem di Sabbia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007809996455936
+    m_Localized: Scorpione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007866476953600
+    m_Localized: Scorpione Gigante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007921246175232
+    m_Localized: Spirito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007937431994368
+    m_Localized: Cactus Spara-spara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15007976862646272
+    m_Localized: Scorpionone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008016997941248
+    m_Localized: Mummia Corazzata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008070651478016
+    m_Localized: Mummia Antica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008106424696832
+    m_Localized: Teschio Rotolante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008138800529408
+    m_Localized: Piccolo Anubis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008140008488960
+    m_Localized: Anubis Bro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15008140679577600
+    m_Localized: Grande Anubis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 48625562158235648
+    m_Localized: Zombie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 49706903801036800
+    m_Localized: Big Bob
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54118234046201856
+    m_Localized: Jeff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 51150267259944960
+    m_Localized: Steve lo Spettrale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119284975206400
+    m_Localized: Mike
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119325286662144
+    m_Localized: Ted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54119326750474240
+    m_Localized: Gary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54819067645788160
+    m_Localized: Ghostham il Morto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57440319535448064
+    m_Localized: Re scheletro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58140036527423488
+    m_Localized: Fantasma viola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 58140096325615616
+    m_Localized: Fantasma rosso
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_tr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: tr
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: Aura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: Etrafındaki düşmanlara zarar ver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: Aegis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: Gelen saldırıları engelleyip şok dalgaları oluşturur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: Balta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: Dönen baltalar fırlat, alan hasarı ver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: Bananarang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: Sahibine dönen muz fırlatır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: Kemik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: Düşmanlardan sekerek giden kemikler fırlatır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: Yay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: Düşmanları delip geçen oklar atar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: Dexecutioner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: Delip geçen bir bıçak. Düşmanı anında yok etme şansı.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: Ateş Asası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: Çarptığında patlayan ateş topları atar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: Ateş Yürüyen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: Ardında ateş izi bırakır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: Buz Yürüyen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: Etrafındaki düşmanları dondurur ve zarar verir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: Yıldırım Asası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: Yakındaki düşmanları yıldırımla çarpar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: Altıpatlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: Düşmanlara birden fazla mermi yağdırır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: Patavatsız Füze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: Hedefe kilitlenen füzeler fırlatır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: Keskin Nişancı Tüfeği
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: Delip geçen mermiler atar. Elle hedef alınabilir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: Uzay Makarası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: Yakındaki düşmana bağlanır. Aradaki düşmanlara hasar verir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: Kılıç
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: Birden fazla düşmanın içinden geçip biçer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: Hortum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: Hortumları gönderir, düşmanları savurur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: Alev Ejderhası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: Yakındaki düşmanlara doğru koni şeklinde vahşi bir ejderha nefesi püskürtür.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: Chunkers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: Çevrende dönen iri kayaları çağırırsın.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: Zehrli Şişe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: Düşmanlara zehirli şişeler fırlat, alan hasarı ver ve onları zehirle!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: Kara Delik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: Düşmanları içine çeken bir kara delik fırlat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: Katana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: Yakınındaki düşmana acımadan dalan keskin bir kılıç.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: Mayınlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: Yakınındaki düşmanlara sürpriz patlayıcı mayınlar yerleştir!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: Kana Büyüsü
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: Kana büyüsü çağır. Düşmanları öldürünce %5 ihtimalle Maks HP artırabilirsin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: Kablosuz Hançer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: Bu zeki hançerleri düşmanlarına fırlat. Kablosuz teknoloji artık çığırından çıktı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: Zar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: Zar at, ver 1–6 hasar. 6 atarsan silahın Crit Chance kalıcı artar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: Her iki yöne de saldırır. Az can kaldığında daha fazla hasar verir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: Yozlaşmış Kılıç
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: Kahraman Kılıcı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: Birden çok düşmanı keser ve kesici bir mermi fırlatır.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: Pompalı Tüfek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: Yakın mesafede daha güçlü olan saçma atışı yapar. Elle nişan alınabilir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: Tırpan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: Etrafında dairesel bir kes. Elit düşmanları öldürmek daha güçlü bir saldırı şarj eder.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

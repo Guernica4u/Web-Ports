@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Game_Moai_de
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 1d429d2b0a7d5d844b625d9207edae24, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 8114642944
+    m_Localized: Der Moai guckt weg und scheint still missbilligend.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 57334800384
+    m_Localized: 'Der Moai flüstert ein einziges Wort: ''Uff''.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65270423552
+    m_Localized: Der Moai hustet verlegen und vermeidet Augenkontakt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 79816269824
+    m_Localized: Der Moai mustert dich... und findet dich mäßig okay.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 107351875584
+    m_Localized: 'Der Moai flüstert ein einziges Wort: ''Geht so''.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 110858313728
+    m_Localized: Der Moai zuckt mit den Schultern. Eine faire und ausgewogene Bewertung.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 157616414720
+    m_Localized: Der Moai nickt anerkennend. Eine seltene Ehre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 160179134464
+    m_Localized: 'Der Moai flüstert ein einziges Wort: ''Nice''.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 163081592832
+    m_Localized: Der Moai fängt kurzzeitig an zu beatboxen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 224461037568
+    m_Localized: Der Moai macht einen Rückwärtssalto. Niemand wird dir das jemals glauben.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 227740983296
+    m_Localized: 'Der Moai flüstert ein einziges Wort: ''Krass''.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 231004151808
+    m_Localized: Der Moai zeigt dir einen Daumen hoch. Du wusstest nicht mal, dass er Daumen hat.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -622809992, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: Weapons_it
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: c6571565eb807c04a9403c04bbac37d3, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 12589965312
+    m_Localized: Aura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53480235008
+    m_Localized: Danneggia i nemici in un'area attorno a te
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270804477255680
+    m_Localized: Blocca gli attacchi in arrivo e lancia onde d'urto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270800496861184
+    m_Localized: Egida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270909796229120
+    m_Localized: Lancia asce rotanti che causano danni ad area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270905836806144
+    m_Localized: Ascia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271019322089472
+    m_Localized: Lancia banane che tornano indietro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 270977878171648
+    m_Localized: Bananarang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271076419149824
+    m_Localized: Ossa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271079220944896
+    m_Localized: Lancia ossa che rimbalzano sui nemici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271154714222592
+    m_Localized: Scaglia frecce che trapassano i nemici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271152474464256
+    m_Localized: Arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271214826987520
+    m_Localized: Una lama perforante. Piccola probabilità di esecuzione istantanea del nemico.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271213463838720
+    m_Localized: Dexecutioner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271314508816384
+    m_Localized: Bastone Infuocato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271316052320256
+    m_Localized: Spara palle di fuoco che esplodono all'impatto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271441491369984
+    m_Localized: Lascia una scia di fuoco dietro di te
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271401569984512
+    m_Localized: Camminatore di Fiamme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271547577901056
+    m_Localized: Congela e danneggia i nemici nell'area intorno a te
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271484050972672
+    m_Localized: Camminatore di Gelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271715467501568
+    m_Localized: Evoca fulmini per abbattere i nemici vicini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271714561531904
+    m_Localized: Bastone Fulminante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271898297212928
+    m_Localized: Rivoltella
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271899022827520
+    m_Localized: Spara più proiettili contro i nemici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271966257520640
+    m_Localized: Lancia missili a ricerca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 271965729038336
+    m_Localized: Razzo Scatenato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272151318601728
+    m_Localized: Spara proiettili perforanti. Può essere mirato manualmente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272111892144128
+    m_Localized: Fucile da Cecchino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272213037785088
+    m_Localized: Si attacca a un nemico nelle vicinanze. Danni ai nemici nel mezzo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272212484136960
+    m_Localized: Spaghetto Spaziale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272294805741568
+    m_Localized: Taglia attraverso più nemici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272290871484416
+    m_Localized: Spada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386203820032
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 272386933628928
+    m_Localized: Invia tornado che respingono i nemici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062290536800256
+    m_Localized: Soffio del Drago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4062294068404224
+    m_Localized: Sputa un feroce soffio di drago a cono verso i nemici vicini.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069450738016256
+    m_Localized: Chunkers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4069452801613824
+    m_Localized: Rocce pesanti che ruotano attorno a te!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052082560925696
+    m_Localized: Fiala Velenosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6052084360282112
+    m_Localized: Scaglia fiaschette tossiche ai nemici, causandogli danni ad area e avvelenandoli.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221335392256
+    m_Localized: Buco Nero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6799221805154304
+    m_Localized: Spara un buco nero che risucchia i nemici.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317353221193728
+    m_Localized: Katana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7317356060737536
+    m_Localized: Lama affilata che punta al nemico più vicino.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334134803038208
+    m_Localized: Miniere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8334136531091456
+    m_Localized: Lascia mine attorno a te che esplodono quando i nemici si avvicinano.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305554534137856
+    m_Localized: Magia del Sangue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9305582950547456
+    m_Localized: Evoca magia di sangue. 5% di probabilità di aumentare i PV massimi eliminando nemici.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446155648892928
+    m_Localized: Pugnale Wireless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9446300058779648
+    m_Localized: Lancia pugnali smart ai tuoi nemici. La tecnologia wireless ormai è impazzita!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477181917593600
+    m_Localized: Dadi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10477185243676672
+    m_Localized: Lancia dadi che infliggono 1–6 danni. Con un 6 aumenti permanentemente il Crit Chance dell’arma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223300956094464
+    m_Localized: Tira fendenti in entrambe le direzioni. Infligge più danni quando hai poca vita.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223296807927808
+    m_Localized: Spada Corrotta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223409408212992
+    m_Localized: Spada dell'Eroe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11223413757706240
+    m_Localized: Fa a pezzi più nemici e lancia un proiettile tagliente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310876139520000
+    m_Localized: Fucile a pompa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13310880816168960
+    m_Localized: Scarica colpi a ventaglio, più potente da vicino. Mirino manuale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081259954077696
+    m_Localized: Falce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59081283496706048
+    m_Localized: Colpisci in cerchio. Uccidere nemici élite carica un attacco più potente.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

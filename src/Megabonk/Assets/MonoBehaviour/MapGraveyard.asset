@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7010112928816c8375fa1aa589920bd, type: 3}
+  m_Name: MapGraveyard
+  m_EditorClassIdentifier:
+  isEnabled: 1
+  showInUnlocks: 1
+  canAlwaysToggle: 0
+  author:
+  price: 0
+  sortingPriority: 0
+  localizedName:
+    m_TableReference:
+      m_TableCollectionName: GUID:fdcc2246dda33fc48940435e5f1862b0
+    m_TableEntryReference:
+      m_KeyId: 48962979721510912
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  localizedDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:fdcc2246dda33fc48940435e5f1862b0
+    m_TableEntryReference:
+      m_KeyId: 48963091852034048
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  serializedLocalizationKeys: []
+  serializedLocalizationKeysName: []
+  stages:
+  - {fileID: 11400000, guid: 25f783f812384624dba8b94f8364bcfc, type: 2}
+  eMap: 8
+  icon: {fileID: 2800000, guid: 837277a0dd18fa141bda91b19ab734c8, type: 3}
+  mapIconBig: {fileID: 2800000, guid: 6b647ed7ca8ab9e4a8f748a25485b299, type: 3}
+  mapType: 0
+  achievementRequirement: {fileID: 11400000, guid: 708c4a9fe639eef408149f50b2b399bb, type: 2}
+  unlockOrder: 2
+  shrines:
+  - {fileID: 1709254077376921, guid: 37f04e510b1d2de43ab88e6ceae09682, type: 2}
+  - {fileID: 1709254077376921, guid: 7c763170bf11d1544b1cb4320ce28abd, type: 2}
+  - {fileID: 1709254077376921, guid: f56c3b006d9179c42b9e37305992cef1, type: 2}
+  - {fileID: 1709254077376921, guid: 71ab3a5d3be0c39429a8c5db58d63c22, type: 2}
+  - {fileID: 1709254077376921, guid: 1e1d830611fcb3d45afc2e72b4add8fa, type: 2}
+  - {fileID: 1709254077376921, guid: b58557ac33577524db8c2a7398f52ded, type: 2}
+  randomObjectsOverride:
+  - amount: 3
+    maxAmount: 5
+    checkRadius: 0.5
+    scaleMin: 1
+    scaleMax: 1
+    maxSlopeAngle: 90
+    upOffset: 0
+    prefabs:
+    - {fileID: 1709254077376921, guid: ff7867e192b4f5745b0f50226f1b4498, type: 2}
+    randomRotationVector: {x: 0, y: 0, z: 1}
+    alignWithNormal: 1
+  - amount: 50
+    maxAmount: 0
+    checkRadius: 0.5
+    scaleMin: 1.4
+    scaleMax: 1.4
+    maxSlopeAngle: 90
+    upOffset: 0
+    prefabs:
+    - {fileID: 1709254077376921, guid: c90a03d402831404ea95925092a8d6ae, type: 2}
+    randomRotationVector: {x: 0, y: 0, z: 1}
+    alignWithNormal: 1
+  - amount: 20
+    maxAmount: 0
+    checkRadius: 0.5
+    scaleMin: 1
+    scaleMax: 1
+    maxSlopeAngle: 90
+    upOffset: 0
+    prefabs:
+    - {fileID: 1709254077376921, guid: e296cd9db9b12f047bb87a2b5c5a40fb, type: 2}
+    randomRotationVector: {x: 0, y: 0, z: 1}
+    alignWithNormal: 1
+  - amount: 8
+    maxAmount: 0
+    checkRadius: 0.5
+    scaleMin: 1
+    scaleMax: 1
+    maxSlopeAngle: 90
+    upOffset: 0
+    prefabs:
+    - {fileID: 1709254077376921, guid: 741a822f7cb89fb44801b79af4554fe2, type: 2}
+    randomRotationVector: {x: 0, y: 0, z: 1}
+    alignWithNormal: 1
+  - amount: 1
+    maxAmount: 0
+    checkRadius: 0.5
+    scaleMin: 1
+    scaleMax: 1
+    maxSlopeAngle: 90
+    upOffset: 0
+    prefabs:
+    - {fileID: 1709254077376921, guid: 0618295e0f1f613458be28d02cc4e8ec, type: 2}
+    randomRotationVector: {x: 0, y: 0, z: 1}
+    alignWithNormal: 1
+  - amount: 15
+    maxAmount: 0
+    checkRadius: 1
+    scaleMin: 1.25
+    scaleMax: 1.5
+    maxSlopeAngle: 90
+    upOffset: 0
+    prefabs:
+    - {fileID: 1709254077376921, guid: 39283529d243d6545a757a5f1f5eb8ea, type: 2}
+    randomRotationVector: {x: 0, y: 0, z: 1}
+    alignWithNormal: 1
+  numShrinesMultiplier: 2
+  numChestsMultiplier: 1.5
+  numShrinesPotsAndOtherMultiplier: 1.5
+  stageDuration: 600
+  ambience: {fileID: 8300000, guid: 969f8e86109c4e74c9d395834db43a3d, type: 3}
+  musicTracks:
+  - {fileID: 11400000, guid: 63c2215565c546c449268b7fd38e8899, type: 2}
+  - {fileID: 11400000, guid: 076e1bdfa5e1ecc4ebee7f6eb8268e84, type: 2}
+  - {fileID: 11400000, guid: c97595f6fcd99c1459962f1086bbcfb3, type: 2}
+  - {fileID: 11400000, guid: b023b0e4efe1aea41a0bac32f9ee1a56, type: 2}
+  bossTrack: {fileID: 11400000, guid: 3d0bda8254affdd408cf96225be81265, type: 2}
+  isWaterDamaging: 0
+  finalStageMaterial: {fileID: 2100000, guid: b83bea52ba647114d83b9dba5be91fe2, type: 2}
+  references:
+    version: 2
+    RefIds: []
