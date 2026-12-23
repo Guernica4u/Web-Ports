@@ -1,0 +1,1 @@
+window.PACK_PARTS = {"base": "parts/", "totalSize": 302010976, "parts": [{"name": "index.pck.part1", "size": 83886080}, {"name": "index.pck.part2", "size": 83886080}, {"name": "index.pck.part3", "size": 83886080}, {"name": "index.pck.part4", "size": 50352736}]};

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Dome Keeper</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #05070d; }
+    body {
+      font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+      color: #e8e6f0;
+    }
+    #canvas {
+      position: fixed; inset: 0; display: block;
+      width: 100%; height: 100%;
+      background: #000; outline: none; touch-action: none;
+    }
+
+    /* Boot / loading screen: the game's own loading art, dimmed at the bottom. */
+    #boot {
+      position: fixed; inset: 0; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 24px;
+      background: #05070d url("loading.jpg") center / cover no-repeat;
+      transition: opacity .45s ease;
+    }
+    #boot::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(4, 6, 12, .05) 35%, rgba(4, 6, 12, .82) 100%);
+    }
+    #boot.hidden { opacity: 0; pointer-events: none; }
+
+    .panel {
+      position: relative;
+      width: min(560px, 92vw);
+      margin-bottom: min(6vh, 48px);
+      padding: 16px 20px 18px;
+      background: rgba(8, 10, 20, .64);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 14px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+    #bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f6b73c, #ffdf8a);
+      transition: width .2s ease;
+    }
+    .row {
+      display: flex; justify-content: space-between; gap: 12px;
+      margin-top: 10px; font-size: 13px; letter-spacing: .02em; color: #cfd2e2;
+    }
+    #pct { font-variant-numeric: tabular-nums; }
+    #detail { margin-top: 6px; min-height: 1.2em; font-size: 12px; color: #9aa0b5; word-break: break-word; }
+    #detail .error { color: #ff9a9a; font-size: 14px; white-space: pre-wrap; }
+    #detail .hints { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: #b9bed2; }
+    #detail .hints li { margin: 2px 0; }
+    #retry {
+      margin-top: 12px; padding: 7px 16px; font: inherit; font-size: 13px;
+      color: #1a1408; background: #f6b73c; border: 0; border-radius: 8px; cursor: pointer;
+    }
+    #retry:hover { background: #ffd06a; }
+
+    #fullscreen {
+      position: fixed; top: 12px; right: 12px; z-index: 3;
+      width: 36px; height: 36px; display: grid; place-items: center;
+      color: #e8e6f0; background: rgba(8, 10, 20, .55); border: 1px solid rgba(255,255,255,.14);
+      border-radius: 8px; cursor: pointer; font-size: 16px; line-height: 1;
+    }
+    #fullscreen:hover { background: rgba(30, 34, 52, .8); }
+
+    #sound-hint {
+      position: fixed; right: 14px; bottom: 14px; z-index: 3;
+      pointer-events: none;
+      padding: 7px 12px; border-radius: 999px;
+      font-size: 12px; color: #cfd2e2;
+      background: rgba(8, 10, 20, .7); border: 1px solid rgba(255,255,255,.12);
+      transition: opacity .3s ease;
+    }
+    #sound-hint.hidden { opacity: 0; }
+
+    noscript { position: fixed; inset: 0; display: grid; place-items: center; z-index: 4; background: #05070d; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="-1">Your browser does not support the canvas tag.</canvas>
+
+  <div id="boot">
+    <div class="panel">
+      <div class="bar"><div id="bar-fill"></div></div>
+      <div class="row"><span id="phase">Starting</span><span id="pct"></span></div>
+      <div id="detail"></div>
+      <button id="retry" hidden>Retry</button>
+    </div>
+  </div>
+
+  <button id="fullscreen" title="Fullscreen" aria-label="Fullscreen">&#x26F6;</button>
+  <div id="sound-hint" class="hidden">Click the game for sound</div>
+  <noscript>Dome Keeper needs JavaScript to run.</noscript>
+
+  <!-- Written by tools/package_web.py from the export's own index.html (optional). -->
+  <script src="godot-config.js"></script>
+  <!-- Written by tools/package_web.py when the pack is split into parts (optional). -->
+  <script src="pack-parts.js" onerror="window.PACK_PARTS = null"></script>
+  <!-- Cache-aware part loader: the second visit reads the pack from browser storage. -->
+  <script src="packloader.js"></script>
+  <!-- The Godot web export: 4.3 exposes a global Engine, 4.4+ is an ES module. -->
+  <script src="index.js"></script>
+  <!-- Clear loading errors (no WebGL2 / low memory / failed download). -->
+  <script src="loading_errors.js"></script>
+  <script src="boot.js"></script>
+</body>
+</html>
