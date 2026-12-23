@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07090c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307090c'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23ff9c1a'/%3E%3C/svg%3E">
+  <title>Clone Drone in the Danger Zone</title>
+  <link rel="stylesheet" href="TemplateData/webport.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+  </div>
+
+  <div id="loader">
+    <div class="loader-box">
+      <div class="loader-title">Clone Drone in the Danger Zone</div>
+      <div class="loader-sub">Browser port &middot; WebGL2</div>
+      <div class="bar" id="loader-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="bar-fill"></div></div>
+      <div class="loader-status" id="loader-status" aria-live="polite">Preparing&hellip;</div>
+      <div class="loader-detail" id="loader-detail"></div>
+      <noscript><div class="loader-detail">This game needs JavaScript.</div></noscript>
+    </div>
+  </div>
+
+  <div id="error" hidden role="alert">
+    <div class="error-box">
+      <div class="error-title">The game could not start</div>
+      <pre id="error-text"></pre>
+      <div class="error-actions">
+        <button type="button" id="error-reload">Reload</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toolbar">
+    <button type="button" id="menu-button" aria-label="Port menu" title="Port menu" aria-haspopup="true" aria-expanded="false">&#9881;</button>
+    <div id="menu" hidden>
+      <button type="button" data-action="fullscreen" id="fullscreen-button">Fullscreen</button>
+      <button type="button" data-action="export">Export saves&hellip;</button>
+      <button type="button" data-action="import">Import saves&hellip;</button>
+      <label><input type="checkbox" id="opt-touch"> Touch controls</label>
+      <label><input type="checkbox" id="opt-gamepad" checked> Gamepad mapping</label>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <div id="touch" hidden>
+    <div id="touch-stick" class="stick"><div class="stick-knob"></div></div>
+    <div id="touch-look"></div>
+    <div id="touch-buttons">
+      <button type="button" data-mouse="0" class="big">Attack</button>
+      <button type="button" data-mouse="2">Block</button>
+      <button type="button" data-key="Space">Jump</button>
+      <button type="button" data-key="ShiftLeft">Dash</button>
+      <button type="button" data-key="KeyF">Ability</button>
+      <button type="button" data-key="KeyE">Use</button>
+      <button type="button" data-key="KeyQ">Weapon</button>
+    </div>
+    <div id="touch-top">
+      <button type="button" data-key="Escape">Menu</button>
+      <button type="button" data-key="Tab">Stats</button>
+      <button type="button" data-key="KeyT">Transfer</button>
+    </div>
+  </div>
+
+  <script>
+    window.WEBPORT_CONFIG = {
+      buildUrl: "Build",
+      loaderUrl: "Build/web.loader.js",
+      dataUrl: "Build/web.data",
+      frameworkUrl: "Build/web.framework.js",
+      codeUrl: "Build/web.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Doborog",
+      productName: "Clone Drone in the Danger Zone",
+      productVersion: "1.9.0.115"
+    };
+  </script>
+  <script src="TemplateData/netshield.js"></script>
+  <script src="TemplateData/streamloader.js"></script>
+  <script src="TemplateData/saves.js"></script>
+  <script src="TemplateData/input.js"></script>
+  <script src="TemplateData/webport.js"></script>
+</body>
+</html>

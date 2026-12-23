@@ -1,0 +1,68 @@
+{
+  "ProductName": "Clone Drone in the Danger Zone",
+  "ProductId": "2300be8843b24d9a8abaa663a2b544f8",
+  "ProductVersion": "1.12.0.104",
+  "imported": true,
+  "Clients": [
+    {
+      "Value": {
+        "ClientId": "xyza7891z35fDJY0bR2rA9wM6cQNQF2l",
+        "ClientSecret": "2lNqdUPw0XXvMgoqkaDAEvFZo1nYjntlkksupyxrhDA",
+        "EncryptionKey": "490E660236EA17FABAB28A4D0810EEC7D14E6FA9B9F63630AD82B179E6566049"
+      },
+      "Name": "Client"
+    }
+  ],
+  "Environments": {
+    "Deployments": [
+      {
+        "Value": {
+          "SandboxId": {
+            "Value": "p-wph2eenkhdqvz7mzb47yppgxf4b638"
+          },
+          "DeploymentId": "160b033187904ad4adb890bf8712dd85"
+        },
+        "Name": "Dev Deployment"
+      },
+      {
+        "Value": {
+          "SandboxId": {
+            "Value": "p-5mmapw7rfkwqchgnnmrkmd4fs3zljg"
+          },
+          "DeploymentId": "1418da6f45104b1bb6a2efe6ba0cd290"
+        },
+        "Name": "Stage Deployment"
+      },
+      {
+        "Value": {
+          "SandboxId": {
+            "Value": "59d27ef047494b999bf0b04ddc471a07"
+          },
+          "DeploymentId": "04f48079362e4c55846f906c8ac48713"
+        },
+        "Name": "Live Deployment"
+      }
+    ],
+    "Sandboxes": [
+      {
+        "Value": {
+          "Value": "p-wph2eenkhdqvz7mzb47yppgxf4b638"
+        },
+        "Name": "Dev"
+      },
+      {
+        "Value": {
+          "Value": "p-5mmapw7rfkwqchgnnmrkmd4fs3zljg"
+        },
+        "Name": "Stage"
+      },
+      {
+        "Value": {
+          "Value": "59d27ef047494b999bf0b04ddc471a07"
+        },
+        "Name": "Live"
+      }
+    ]
+  },
+  "schemaVersion": "1.0"
+}

@@ -1,0 +1,25 @@
+{
+  "deployment": {
+    "SandboxId": {
+      "Value": "p-wph2eenkhdqvz7mzb47yppgxf4b638"
+    },
+    "DeploymentId": "160b033187904ad4adb890bf8712dd85"
+  },
+  "clientCredentials": {
+    "ClientId": "xyza7891z35fDJY0bR2rA9wM6cQNQF2l",
+    "ClientSecret": "2lNqdUPw0XXvMgoqkaDAEvFZo1nYjntlkksupyxrhDA",
+    "EncryptionKey": "490E660236EA17FABAB28A4D0810EEC7D14E6FA9B9F63630AD82B179E6566049"
+  },
+  "isServer": false,
+  "platformOptionsFlags": "None",
+  "authScopeOptionsFlags": "BasicProfile, FriendsList, Presence",
+  "integratedPlatformManagementFlags": "Disabled",
+  "tickBudgetInMilliseconds": 0,
+  "taskNetworkTimeoutSeconds": 0.0,
+  "threadAffinity": null,
+  "alwaysSendInputToOverlay": false,
+  "initialButtonDelayForOverlay": 0.0,
+  "repeatButtonDelayForOverlay": 0.0,
+  "toggleFriendsButtonCombination": "SpecialLeft",
+  "schemaVersion": "1.0"
+}

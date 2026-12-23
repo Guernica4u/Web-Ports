@@ -1,0 +1,54 @@
+{
+ "format": 1,
+ "created": 1798006864,
+ "files": {
+  "web.data": {
+   "size": 687428355,
+   "sha256": "5cc2ccbf3dca204eecc86a7daad054bf51c2381874d021143d3a067a4f0fd65d",
+   "mtime": 1798006567,
+   "encoding": "gzip",
+   "type": "application/octet-stream",
+   "parts": [
+    "web.data.5cc2ccbf3dca.gz.000",
+    "web.data.5cc2ccbf3dca.gz.001",
+    "web.data.5cc2ccbf3dca.gz.002",
+    "web.data.5cc2ccbf3dca.gz.003",
+    "web.data.5cc2ccbf3dca.gz.004",
+    "web.data.5cc2ccbf3dca.gz.005",
+    "web.data.5cc2ccbf3dca.gz.006",
+    "web.data.5cc2ccbf3dca.gz.007",
+    "web.data.5cc2ccbf3dca.gz.008",
+    "web.data.5cc2ccbf3dca.gz.009",
+    "web.data.5cc2ccbf3dca.gz.010",
+    "web.data.5cc2ccbf3dca.gz.011"
+   ],
+   "partSizes": [
+    50331648,
+    50331648,
+    50331648,
+    50331648,
+    50331648,
+    50331648,
+    50331648,
+    50331648,
+    50331648,
+    50331648,
+    50331648,
+    19409997
+   ]
+  },
+  "web.wasm": {
+   "size": 60583222,
+   "sha256": "496da22a0b4a2530b2a4ff8bb0e40ef2952c9916fa0c246cb9137541eb215731",
+   "mtime": 1798006567,
+   "encoding": "gzip",
+   "type": "application/wasm",
+   "parts": [
+    "web.wasm.496da22a0b4a.gz.000"
+   ],
+   "partSizes": [
+    17581933
+   ]
+  }
+ }
+}
